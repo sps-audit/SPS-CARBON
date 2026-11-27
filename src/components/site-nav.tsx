@@ -48,7 +48,7 @@ export const navSections: Section[] = [
       { label: "Selon votre secteur", href: "/solutions#entreprises", note: "Industrie, services, commerce, export" },
       { label: "Livrables et cadrage", href: "/solutions#livrables", note: "Ce que vous recevez, et quand" },
     ],
-    feature: { kicker: "Diagnostic express", title: "Cinq questions pour trouver votre point de départ.", href: "/outils#diagnostic", cta: "Faire le diagnostic", visual: "rings" },
+    feature: { kicker: "Livrables", title: "Un rapport, un plan d’action, un dossier prêt à être relu.", href: "/solutions#livrables", cta: "Voir les livrables", visual: "steps" },
   },
   {
     href: "/offres",
@@ -64,19 +64,6 @@ export const navSections: Section[] = [
     feature: { kicker: "Configurateur", title: "Composez votre périmètre en trois questions.", href: "/offres#composer", cta: "Composer mon périmètre", visual: "plans" },
   },
   {
-    href: "/outils",
-    label: "Outils",
-    short: "Calculateur express, vérificateur MACF, diagnostic",
-    intro: "Des outils gratuits, sans inscription, calculés dans votre navigateur.",
-    entries: [
-      { label: "Calculateur express", href: "/outils#calculateur", note: "Scopes 1 et 2, sources affichées" },
-      { label: "Vérificateur MACF / CBAM", href: "/outils#macf", note: "Vos exportations sont-elles concernées ?" },
-      { label: "Diagnostic express", href: "/outils#diagnostic", note: "Votre point de départ en 5 questions" },
-      { label: "Checklist des données", href: "/outils#checklist", note: "Les documents à réunir" },
-    ],
-    feature: { kicker: "Outil gratuit", title: "Estimez vos Scopes 1 et 2 à partir de vos factures.", href: "/outils#calculateur", cta: "Ouvrir le calculateur", visual: "calc" },
-  },
-  {
     href: "/cabinet",
     label: "Le cabinet",
     short: "SAFEPERFORM SOLUTIONS, QHSE et RSE à El Jadida",
@@ -89,22 +76,6 @@ export const navSections: Section[] = [
       { label: "Nos engagements", href: "/cabinet#engagements" },
     ],
     feature: { kicker: "El Jadida, Maroc", title: "Un cabinet marocain, au plus près de vos sites.", href: "/contact", cta: "Nous contacter", visual: "map" },
-  },
-  {
-    href: "/ressources",
-    label: "Ressources",
-    short: "Checklist des données et repères pratiques",
-    intro: "Des repères pratiques pour préparer vos données et lire un rapport carbone.",
-    entries: [
-      { label: "Normes carbone expliquées", href: "/normes" },
-      { label: "Méthodologie en six étapes", href: "/methodologie" },
-      { label: "Avant le premier inventaire", href: "/ressources#premier-inventaire" },
-      { label: "Scope 1, 2 et 3", href: "/ressources#scopes" },
-      { label: "Lire les données d’électricité", href: "/ressources#electricite" },
-      { label: "Carburants et combustibles", href: "/ressources#combustibles" },
-      { label: "Lire un rapport carbone", href: "/ressources#lire-un-rapport" },
-    ],
-    feature: { kicker: "Outil gratuit", title: "La checklist des données à réunir, selon votre activité.", href: "/ressources#checklist", cta: "Préparer mes données", visual: "sheet" },
   },
 ];
 

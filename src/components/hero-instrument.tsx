@@ -98,12 +98,12 @@ export function HeroInstrument() {
             Essayer la démonstration
           </a>
         </div>
-        <Link
-          href="/normes"
+        <div
           className="hero-calib"
           data-reveal="rise"
           style={{ ["--i" as string]: 6 }}
-          aria-label="Référentiels de la méthode : GHG Protocol, ISO 14064-1, MACF / CBAM et loi 09-08. Voir les normes expliquées."
+          role="note"
+          aria-label="Référentiels de la méthode : GHG Protocol, ISO 14064-1, MACF / CBAM et loi 09-08."
         >
           <span className="hero-calib-label">Référentiels</span>
           {["GHG Protocol", "ISO 14064-1", "MACF / CBAM", "Loi 09-08"].map((name) => (
@@ -111,7 +111,7 @@ export function HeroInstrument() {
               {name}
             </span>
           ))}
-        </Link>
+        </div>
       </div>
 
       <div className="hero-stage" ref={stage}>

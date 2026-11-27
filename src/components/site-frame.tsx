@@ -1,11 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "./icons";
 import { useLivingIcons } from "./living-icons";
-import { ProjectDialog } from "./project-dialog";
 import { MotionLayer } from "./motion-layer";
 import { SiteNav, navSections } from "./site-nav";
 import { PageTransition } from "./page-transition";
@@ -18,12 +17,9 @@ import { company } from "@/lib/company";
 import { SafeperformLogo } from "@/components/safeperform-logo";
 
 // Pages that end with their own call to action: the footer skips its closing call there.
-const ownCall = new Set(["/contact", "/plateforme", "/solutions", "/methodologie", "/cabinet", "/ressources"]);
+const ownCall = new Set(["/contact", "/plateforme", "/solutions", "/methodologie", "/cabinet"]);
 // Sign-in and account pages bring their own focused frame (components/auth).
 const focused = new Set(["/connexion", "/inscription"]);
-
-const SiteActions = createContext({ openChecklist: () => {} });
-export const useSiteActions = () => useContext(SiteActions);
 
 const footerColumns = [
   {
@@ -32,7 +28,6 @@ const footerColumns = [
       { href: "/plateforme", label: "Vue d’ensemble" },
       { href: "/plateforme#demonstration", label: "Démonstration" },
       { href: "/methodologie", label: "Méthodologie" },
-      { href: "/normes", label: "Normes carbone" },
     ],
   },
   {
@@ -44,23 +39,12 @@ const footerColumns = [
       { href: "/offres", label: "Comparer les offres" },
     ],
   },
-  {
-    title: "Outils gratuits",
-    links: [
-      { href: "/outils#calculateur", label: "Calculateur express" },
-      { href: "/outils#macf", label: "Vérificateur MACF" },
-      { href: "/outils#diagnostic", label: "Diagnostic express" },
-      { href: "/ressources", label: "Ressources" },
-    ],
-  },
 ];
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [expanded, setExpanded] = useState<number | null>(null);
-  const [dialog, setDialog] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const returnFocus = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   useLivingIcons();
 
@@ -94,15 +78,6 @@ export function SiteFrame({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [menu]);
 
-  function openChecklist() {
-    returnFocus.current = document.activeElement as HTMLElement;
-    setDialog(true);
-  }
-  function closeChecklist() {
-    setDialog(false);
-    requestAnimationFrame(() => returnFocus.current?.focus({ preventScroll: true }));
-  }
-
   const current = (href: string) => (pathname === href ? "page" : undefined);
 
   // Any link in the phone menu closes it. For an anchor on the current page the
@@ -121,7 +96,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 
   if (focused.has(pathname.replace(/\/$/, "") || "/")) {
     return (
-      <SiteActions.Provider value={{ openChecklist }}>
+      <>
         <MotionLayer />
         <PageTransition />
         <a className="skip-link" href="#main">
@@ -129,13 +104,12 @@ export function SiteFrame({ children }: { children: ReactNode }) {
         </a>
         {/* One frame for both pages, so switching between them never rebuilds it. */}
         <AuthShell>{children}</AuthShell>
-        <ProjectDialog open={dialog} onClose={closeChecklist} />
-      </SiteActions.Provider>
+      </>
     );
   }
 
   return (
-    <SiteActions.Provider value={{ openChecklist }}>
+    <>
       <MotionLayer />
       <PageTransition />
       <a className="skip-link" href="#main">
@@ -213,9 +187,6 @@ export function SiteFrame({ children }: { children: ReactNode }) {
                   Créer un espace entreprise
                 </Link>
               </div>
-              <Link href="/outils#diagnostic" className="m-alt" onClick={closeMenu}>
-                Faire le diagnostic express
-              </Link>
               <a href={`mailto:${company.email}`} className="m-mail">
                 {company.email}
               </a>
@@ -288,11 +259,6 @@ export function SiteFrame({ children }: { children: ReactNode }) {
               <li>
                 <Link href="/inscription">Créer un espace entreprise</Link>
               </li>
-              <li>
-                <button type="button" onClick={openChecklist}>
-                  Préparer mon inventaire
-                </button>
-              </li>
             </ul>
             <h3 className="footer-sub">Informations</h3>
             <ul>
@@ -323,7 +289,6 @@ export function SiteFrame({ children }: { children: ReactNode }) {
           <a href="#main">Retour en haut</a>
         </div>
       </footer>
-      <ProjectDialog open={dialog} onClose={closeChecklist} />
-    </SiteActions.Provider>
+    </>
   );
 }

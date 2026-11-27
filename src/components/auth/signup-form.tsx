@@ -266,8 +266,8 @@ export function SignupForm() {
           <Link href="/plateforme#demonstration" className="link">
             Essayer la démonstration
           </Link>
-          <Link href="/outils" className="link">
-            Outils gratuits
+          <Link href="/offres" className="link">
+            Voir les offres
           </Link>
         </div>
       </section>

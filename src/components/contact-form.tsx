@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { company } from "@/lib/company";
+import { platformDemo } from "@/lib/demo-case";
 import { deliver } from "@/lib/deliver";
 
 // Indexes are used in links (?sujet=N): keep the order, append new subjects at the end.
@@ -74,7 +75,7 @@ export function ContactForm() {
     if (stage === "reason") reasonHeading.current?.focus();
   }, [stage]);
 
-  // Context carried from the diagnostic express (?sujet=…&contexte=…), shown for review.
+  // Context carried in the link (?sujet=…&contexte=…), shown for review.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const raw = params.get("sujet");
@@ -430,9 +431,9 @@ export function ContactForm() {
                 Réserver un appel de 30 min
               </a>
             ) : null}
-            <Link className={company.bookingUrl ? "link" : "btn"} href="/outils">
-              Essayer les outils gratuits
-            </Link>
+            <a className={company.bookingUrl ? "link" : "btn"} href={platformDemo.url} target="_blank" rel="noopener">
+              Ouvrir la démonstration
+            </a>
           </div>
         </section>
       ) : (

@@ -36,7 +36,7 @@ Le site de présentation a un seul objectif : faire comprendre pourquoi choisir 
 
 - Offres : Bilan essentiel, Bilan complet et Accompagnement MACF. Options : sites supplémentaires, mise à jour annuelle, atelier plan d'action, formation, préparation à la vérification et lien avec les systèmes ISO.
 - **Aucun prix publié :** chaque mission est chiffrée après le cadrage.
-- Outils gratuits : calculateur express Scopes 1 et 2 (facteurs sourcés et modifiables) et vérificateur MACF / CBAM.
+- **Aucun outil ni contenu gratuit sur le site** (décision de la direction, 27 nov. 2026) : pas de calculateur, de vérificateur, de diagnostic, de checklist ni de page de ressources ou de normes. Le site présente la plateforme, les offres et le cabinet ; le conseil se donne en mission.
 - Le formulaire de contact prépare un brouillon d'e-mail vers contact@sps-carbon.ma. Il n'y a ni API d'envoi ni backend.
 - Espace client : la connexion et l'inscription existent, mais l'accès se fait sur invitation pendant le pilote. Aucune application n'est encore ouverte.
 - Terminologie : français d'abord ; « MACF » (avec CBAM entre parenthèses si utile), Scopes 1/2/3, GHG Protocol, ISO 14064-1. Ne pas présenter la méthode comme « Bilan Carbone® » (marque de l'ABC).

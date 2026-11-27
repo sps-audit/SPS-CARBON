@@ -41,8 +41,8 @@ export function StickyCta({ pathname, hidden }: { pathname: string; hidden: bool
 
   return (
     <div className={`sticky-cta ${visible ? "is-visible" : ""}`} aria-hidden={!visible} inert={!visible}>
-      <Link href="/outils" className="sticky-cta-alt">
-        Outils gratuits
+      <Link href="/plateforme" className="sticky-cta-alt">
+        La plateforme
       </Link>
       <Link href="/contact" className="btn btn-signal btn-small">
         Parlons de votre projet

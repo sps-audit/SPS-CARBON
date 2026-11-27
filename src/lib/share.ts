@@ -10,7 +10,7 @@ export const publicOrigin =
 
 // One card per page (public/images/partage), drawn in the site's own type and
 // colours; pages without their own card use the home card.
-export const shareCards = ["accueil", "plateforme", "solutions", "methodologie", "cabinet", "ressources", "offres", "outils", "normes", "contact"] as const;
+export const shareCards = ["accueil", "plateforme", "solutions", "methodologie", "cabinet", "offres", "contact"] as const;
 export type ShareCard = (typeof shareCards)[number];
 
 export function shareMetadata(

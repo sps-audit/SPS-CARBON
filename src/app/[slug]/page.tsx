@@ -23,7 +23,6 @@ const instruments: Record<string, InstrumentName> = {
   solutions: "solutions",
   methodologie: "methodologie",
   cabinet: "cabinet",
-  ressources: "ressources",
 };
 
 const contactPrompts: Record<
@@ -53,12 +52,6 @@ const contactPrompts: Record<
     description:
       "Une première mesure, une demande client ou une démarche QHSE et RSE à structurer : présentez votre besoin à SAFEPERFORM SOLUTIONS.",
     label: "Contacter le cabinet",
-  },
-  ressources: {
-    title: "Votre préparation soulève des questions ?",
-    description:
-      "Les premières données permettent souvent de préciser les étapes suivantes. Partagez votre contexte et les points à clarifier pour organiser votre démarche.",
-    label: "Échanger sur ma démarche",
   },
 };
 

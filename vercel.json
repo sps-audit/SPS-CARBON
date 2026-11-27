@@ -1,5 +1,37 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/outils",
+      "destination": "/plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/outils/",
+      "destination": "/plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/ressources",
+      "destination": "/plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/ressources/",
+      "destination": "/plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/normes",
+      "destination": "/methodologie",
+      "permanent": true
+    },
+    {
+      "source": "/normes/",
+      "destination": "/methodologie",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

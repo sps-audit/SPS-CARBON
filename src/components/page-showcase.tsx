@@ -4,19 +4,15 @@ import Link from "next/link";
 import { FeatureTour } from "./feature-tour";
 import { PlatformCapture } from "./platform-capture";
 import { Deliverables } from "./deliverables";
-import { Diagnostic } from "./diagnostic";
 import { ScopeChain } from "./scope-chain";
-import { SectorExplorer } from "./sector-explorer";
 import { Focus } from "./focus";
 import { ImportDemo } from "./import-demo";
-import { useSiteActions } from "./site-frame";
 import { demoSteps } from "@/lib/ambiance";
 import { demoCase, platformDemo } from "@/lib/demo-case";
 
 /*
- * Each inner page opens with something to try or look at before the reading:
- * the demo for the platform, the diagnostic for the solutions, the scopes for
- * the method, the way of working for the firm, the checklist for the resources.
+ * Each inner page opens with something to look at before the reading:
+ * the demonstration for the platform, the deliverables for the solutions.
  */
 function Head({ id, title, lead, split = true }: { id: string; title: string; lead: string; split?: boolean }) {
   return (
@@ -32,8 +28,6 @@ function Head({ id, title, lead, split = true }: { id: string; title: string; le
 }
 
 export function PageShowcase({ slug }: { slug: string }) {
-  const { openChecklist } = useSiteActions();
-
   if (slug === "plateforme")
     return (
       <>
@@ -92,19 +86,6 @@ export function PageShowcase({ slug }: { slug: string }) {
   if (slug === "solutions")
     return (
       <>
-        <section className="chapter page-showcase" id="diagnostic" aria-labelledby="showcase-title">
-          <div className="wrap diag-layout">
-            <Head
-              id="showcase-title"
-              split={false}
-              title="Quel parcours pour vous ?"
-              lead="Cinq questions, une minute : votre point de départ et les données à préparer. Les trois parcours sont détaillés juste après."
-            />
-            <div data-reveal="rise">
-              <Diagnostic />
-            </div>
-          </div>
-        </section>
         <section className="chapter s-tint" id="livrables" aria-labelledby="deliverables-title">
           <div className="wrap">
             <Head
@@ -134,28 +115,6 @@ export function PageShowcase({ slug }: { slug: string }) {
             lead="Le GHG Protocol range chaque émission dans un scope, selon sa relation avec votre organisation. Choisissez-en un : c’est la base du périmètre que la méthode construit ensuite."
           />
           <ScopeChain />
-        </div>
-      </section>
-    );
-
-  if (slug === "ressources")
-    return (
-      <section className="chapter page-showcase" id="checklist" aria-labelledby="showcase-title">
-        <div className="wrap">
-          <Head
-            id="showcase-title"
-            title="Préparez vos données."
-            lead="Choisissez votre secteur pour voir d’où viennent, en général, ses émissions. Puis créez la checklist des données à réunir, à télécharger ou à imprimer."
-          />
-          <div data-reveal="rise">
-            <SectorExplorer />
-          </div>
-          <div className="section-cta" data-reveal="rise">
-            <button type="button" className="btn" onClick={openChecklist}>
-              Créer ma checklist
-            </button>
-            <span className="t-meta">La liste des données à réunir, selon votre activité.</span>
-          </div>
         </div>
       </section>
     );

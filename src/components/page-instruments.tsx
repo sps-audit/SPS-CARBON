@@ -17,16 +17,13 @@ export type InstrumentName =
   | "solutions"
   | "methodologie"
   | "cabinet"
-  | "ressources"
   | "offres"
-  | "outils"
-  | "normes"
   | "contact";
 
 const i = (n: number) => ({ ["--i" as string]: n }) as CSSProperties;
 
 /* Instruments that show example figures: their plate wears the "données d'exemple" chip. */
-export const fictional: ReadonlySet<InstrumentName> = new Set(["plateforme", "solutions", "methodologie", "offres", "outils"]);
+export const fictional: ReadonlySet<InstrumentName> = new Set(["plateforme", "solutions", "methodologie", "offres"]);
 
 function Frame({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
@@ -124,28 +121,6 @@ function Cabinet() {
   );
 }
 
-function Ressources() {
-  const docs = ["Liste des sites", "Factures d’électricité", "Carburants et combustibles", "Registre des fluides", "Données de production", "Demande du client"];
-  return (
-    <Frame title="Préparer mon inventaire">
-      <ul className="pi-checks">
-        {docs.map((doc, n) => (
-          <li key={doc} style={i(n)} className={n < 4 ? "is-done" : ""}>
-            <span className="pi-box" />
-            {doc}
-          </li>
-        ))}
-      </ul>
-      <p className="pi-progress">
-        <span>
-          <i />
-        </span>
-        4 sur 6 réunis
-      </p>
-    </Frame>
-  );
-}
-
 function Offres() {
   const lines = [
     ["Formule", "Bilan complet"],
@@ -164,55 +139,6 @@ function Offres() {
         ))}
       </dl>
       <p className="pi-result">Proposition chiffrée après le cadrage</p>
-    </Frame>
-  );
-}
-
-function Outils() {
-  const lines = [
-    ["Électricité", "10 000 kWh", "0,551", "5,51 t"],
-    ["Gasoil", "1 200 L", "2,68", "3,22 t"],
-  ];
-  return (
-    <Frame title="Calculateur express">
-      <ul className="pi-receipt">
-        {lines.map(([source, quantity, factor, result], n) => (
-          <li key={source} style={i(n)}>
-            <span>{source}</span>
-            <span>{quantity}</span>
-            <b>×</b>
-            <span>{factor}</span>
-            <strong>{result}</strong>
-          </li>
-        ))}
-      </ul>
-      <p className="pi-total">
-        <span>Total, Scopes 1 et 2</span>
-        <strong className="readout">8,73 t</strong>
-      </p>
-    </Frame>
-  );
-}
-
-function Normes() {
-  const marks = [
-    { year: "2019", text: "Rapport ESG des sociétés cotées", tag: "Maroc" },
-    { year: "2023", text: "MACF, période transitoire", tag: "UE" },
-    { year: "2026", text: "MACF, période définitive", tag: "UE" },
-    { year: "2027", text: "Première déclaration annuelle", tag: "UE" },
-    { year: "2030", text: "Horizon de la CDN", tag: "Maroc" },
-  ];
-  return (
-    <Frame title="Repères">
-      <ol className="pi-ruler">
-        {marks.map((mark, n) => (
-          <li key={mark.year} style={i(n)}>
-            <strong>{mark.year}</strong>
-            <span>{mark.text}</span>
-            <em>{mark.tag}</em>
-          </li>
-        ))}
-      </ol>
     </Frame>
   );
 }
@@ -243,10 +169,7 @@ const instruments: Record<InstrumentName, () => ReactNode> = {
   solutions: Solutions,
   methodologie: Methodologie,
   cabinet: Cabinet,
-  ressources: Ressources,
   offres: Offres,
-  outils: Outils,
-  normes: Normes,
   contact: Contact,
 };
 

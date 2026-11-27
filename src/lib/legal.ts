@@ -50,7 +50,7 @@ export const legalPages: EditorialPage[] = [
         id: "objet",
         title: "Objet du site",
         body: [
-          "Le site présente l’approche SPS-CARBON, ses parcours d’accompagnement et des ressources pour préparer une démarche carbone. Il permet de préparer une demande de contact et de consulter une démonstration illustrative.",
+          "Le site présente la plateforme SPS-CARBON, ses offres et le cabinet qui la porte. Il permet de préparer une demande de contact et d’ouvrir la démonstration de la plateforme.",
           "Le site ne permet pas de créer un compte client, de souscrire un abonnement, de commander ou de payer en ligne. Le périmètre, les livrables, les délais et les conditions d’une mission sont à préciser dans une proposition adaptée au besoin exprimé.",
         ],
       },
@@ -59,7 +59,6 @@ export const legalPages: EditorialPage[] = [
         title: "Contenus et droits de réutilisation",
         body: [
           "Les textes, visuels, marques et autres éléments du site restent soumis aux droits de leurs titulaires respectifs. Les références à des méthodes ou à des organismes ne constituent pas une affiliation, une certification ou une approbation du projet.",
-          "Les ressources proposées au téléchargement sont destinées à faciliter la préparation interne d’un projet. Leur utilisation doit respecter les indications qui les accompagnent et les droits applicables.",
           `Pour signaler une erreur ou demander une autorisation de réutilisation, vous pouvez écrire à ${company.email}.`,
         ],
       },
@@ -149,7 +148,7 @@ export const legalPages: EditorialPage[] = [
         id: "evolution",
         title: "Navigation et évolution du service",
         body: [
-          "Le site n’intègre pas d’outil publicitaire ni de mesure d’audience. Ses ressources sont disponibles sans inscription. La page Cookies précise le périmètre technique de ce constat.",
+          "Le site n’intègre pas d’outil publicitaire ni de mesure d’audience. La page Cookies précise le périmètre technique de ce constat.",
           direct
             ? "L’ajout de comptes clients, d’imports de fichiers ou d’autres services tiers nécessitera une nouvelle information adaptée aux traitements réels. Les références CNDP correspondantes seront indiquées après accomplissement et vérification des démarches applicables."
             : "L’ajout d’un formulaire serveur, de comptes clients, d’imports de fichiers ou de services tiers nécessitera une nouvelle information adaptée aux traitements réels. Les références CNDP correspondantes seront indiquées après accomplissement et vérification des démarches applicables.",
@@ -176,7 +175,7 @@ export const legalPages: EditorialPage[] = [
         id: "fonctionnement",
         title: "Ce qui se passe dans votre navigateur",
         body: [
-          "Le code du site n’ajoute pas de cookie publicitaire ou analytique. Les ressources proposées peuvent être téléchargées sans créer de compte ni communiquer une adresse électronique.",
+          "Le code du site n’ajoute pas de cookie publicitaire ou analytique.",
           direct
             ? `Le formulaire de contact envoie votre demande par ${company.formService} lorsque vous le choisissez ; il ne dépose pas de cookie publicitaire ou analytique. Ces actions ne constituent pas un outil de suivi publicitaire.`
             : "Les champs de contact servent à préparer un brouillon dans la page. La copie du message utilise votre presse-papiers à votre demande ; l’ouverture de la messagerie vous laisse décider de l’envoi. Ces actions ne constituent pas un outil de suivi publicitaire.",
@@ -205,7 +204,7 @@ export const legalPages: EditorialPage[] = [
     kicker: "Conditions d’utilisation",
     title: "Le cadre d’utilisation de cette présentation.",
     description:
-      "Des repères pour consulter les contenus, utiliser les ressources et comprendre les limites de la démonstration.",
+      "Des repères pour consulter les contenus et comprendre les limites de la démonstration.",
     sections: [
       {
         id: "version",
@@ -217,10 +216,10 @@ export const legalPages: EditorialPage[] = [
       },
       {
         id: "informations",
-        title: "Contenus, méthodes et ressources",
+        title: "Contenus et méthode",
         body: [
-          "Les contenus visent à faciliter la compréhension et la préparation d’une démarche carbone. Leur utilisation doit tenir compte de votre organisation, de vos données et des exigences applicables à votre situation. Les ressources constituent un point de départ à adapter au périmètre de votre projet.",
-          "Une checklist, un exemple ou une description méthodologique ne constitue pas à lui seul un audit, une certification ou une vérification indépendante des émissions. Les caractéristiques et livrables d’un accompagnement doivent être convenus avant son exécution.",
+          "Les contenus présentent la plateforme, la méthode et les offres de SPS-CARBON. Ils ne remplacent pas l’analyse de votre situation, menée lors du cadrage d’une mission.",
+          "Un exemple ou une description méthodologique ne constitue pas à lui seul un audit, une certification ou une vérification indépendante des émissions. Les caractéristiques et livrables d’un accompagnement doivent être convenus avant son exécution.",
         ],
       },
       {

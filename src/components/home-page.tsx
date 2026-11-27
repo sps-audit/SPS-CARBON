@@ -10,7 +10,6 @@ import { PhasePlate } from "./phase-plate";
 import { AudiencePicker } from "./audience-picker";
 import { WhyUs } from "./why-us";
 import { Focus } from "./focus";
-import { useSiteActions } from "./site-frame";
 import { offerPlate, phasePlate } from "@/lib/plates";
 import { demoCase, platformDemo } from "@/lib/demo-case";
 
@@ -27,7 +26,7 @@ const comparison = [
 const faq: { q: string; a: ReactNode }[] = [
   {
     q: "Que puis-je découvrir aujourd’hui ?",
-    a: "La plateforme elle-même, en démonstration avec une entreprise fictive, des outils gratuits (calculateur express, vérificateur MACF, diagnostic) et une checklist adaptée à votre activité. Les missions sont menées dès maintenant par nos consultants avec la méthode SPS-CARBON ; l’accès à la plateforme avec vos données ouvre sur invitation, dans le cadre du programme pilote 2026.",
+    a: "La plateforme elle-même, ouverte en démonstration sur une entreprise fictive. Les missions sont menées dès maintenant par nos consultants avec la méthode SPS-CARBON ; l’accès à la plateforme avec vos données ouvre sur invitation, dans le cadre du programme pilote 2026.",
   },
   {
     q: "Quelles données faut-il pour commencer ?",
@@ -50,10 +49,7 @@ const faq: { q: string; a: ReactNode }[] = [
     a: (
       <>
         Le GHG Protocol pour le classement en Scopes 1, 2 et 3, l’ISO 14064-1 pour la quantification et la déclaration,
-        le règlement (UE) 2023/956 pour le MACF, et la loi 09-08 pour les données personnelles.{" "}
-        <Link href="/normes" className="link">
-          Toutes les normes carbone, expliquées
-        </Link>
+        le règlement (UE) 2023/956 pour le MACF, et la loi 09-08 pour les données personnelles.
       </>
     ),
   },
@@ -67,16 +63,7 @@ const faq: { q: string; a: ReactNode }[] = [
   },
 ];
 
-const tools = [
-  { href: "/outils#calculateur", name: "Calculateur express", text: "Vos Scopes 1 et 2 à partir de vos factures, chaque facteur sourcé.", visual: ["12 400 L", "×", "2,68", "=", "33,2 t"] },
-  { href: "/outils#macf", name: "Vérificateur MACF", text: "Vos exportations vers l’UE sont-elles concernées par le CBAM ?", visual: ["Code NC", "→", "Concerné"] },
-  { href: "/outils#diagnostic", name: "Diagnostic express", text: "Cinq questions pour trouver votre point de départ.", visual: ["5 questions", "→", "Votre parcours"] },
-];
-
-
-
 export function HomePage() {
-  const { openChecklist } = useSiteActions();
   return (
     <main id="main" className="home">
       <HeroInstrument />
@@ -213,28 +200,6 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="tools-strip" id="outils" aria-labelledby="tools-title">
-            <h3 id="tools-title" className="tools-strip-title">
-              Ou commencez gratuitement, sans inscription.
-            </h3>
-            <ul data-reveal="stagger">
-              {tools.map((tool) => (
-                <li key={tool.href}>
-                  <Link href={tool.href} className="tool-row">
-                    <span className="tool-row-visual" aria-hidden="true">
-                      {tool.visual.map((part, n) => (
-                        <span key={n} className={n === tool.visual.length - 1 ? "is-out" : ["×", "=", "→"].includes(part) ? "is-op" : ""}>
-                          {part}
-                        </span>
-                      ))}
-                    </span>
-                    <strong>{tool.name}</strong>
-                    <span className="tool-row-text">{tool.text}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
@@ -247,12 +212,6 @@ export function HomePage() {
             <p className="t-lead" data-reveal="rise">
               {phasePlate.lead}
             </p>
-            <div className="section-cta" data-reveal="rise">
-              <button type="button" className="btn" onClick={openChecklist}>
-                Créer ma checklist de données
-              </button>
-              <span className="t-meta">La liste des documents à réunir, selon votre activité.</span>
-            </div>
           </div>
           <div data-reveal="rise">
             <PhasePlate />
