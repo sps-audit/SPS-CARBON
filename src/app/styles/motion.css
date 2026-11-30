@@ -7,35 +7,7 @@
 
 @layer motion {
   @media (prefers-reduced-motion: no-preference) {
-    /* Tracé: a heading is drawn in, word after word, by a soft edge slanted
-       at the angle of the logo's cuts, as a pen traces a measured line. No
-       blur: the letters are sharp from the first pixel that appears. */
-    html.js [data-reveal="focus"] .fw {
-      display: inline-block;
-      /* Room for accents and descenders inside the mask, layout unchanged. */
-      padding: 0.2em 0.06em;
-      margin: -0.2em -0.06em;
-      -webkit-mask-image: linear-gradient(118deg, #000 38%, transparent 50%);
-      mask-image: linear-gradient(118deg, #000 38%, transparent 50%);
-      -webkit-mask-size: 300% 100%;
-      mask-size: 300% 100%;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      -webkit-mask-position: 100% 0;
-      mask-position: 100% 0;
-      transform: translateY(0.06em);
-      transition:
-        -webkit-mask-position 720ms var(--ease-out),
-        mask-position 720ms var(--ease-out),
-        transform 720ms var(--ease-out);
-      transition-delay: calc(var(--fd, 0ms) + var(--w, 0) * 40ms);
-    }
-
-    html.js [data-reveal="focus"].is-in .fw {
-      -webkit-mask-position: 0 0;
-      mask-position: 0 0;
-      transform: none;
-    }
+    /* Headings are still (v12): no word-by-word reveal, see focus.tsx. */
 
     /* Quiet focus-in for text blocks and groups. */
     html.js [data-reveal="rise"],
@@ -78,12 +50,6 @@
 
     /* First screen: the hero plays on first paint and never waits for the
        scripts to load. Same reveals as below, driven by CSS animations. */
-    html.js .hero [data-reveal="focus"] .fw {
-      transition: none;
-      animation: trace-in 720ms var(--ease-out) both;
-      animation-delay: calc(var(--fd, 0ms) + var(--w, 0) * 40ms);
-    }
-
     html.js .hero [data-reveal="rise"] {
       transition: none;
       animation: rise-in 520ms var(--ease-out) both;
@@ -98,19 +64,6 @@
     html.js .hero [data-reveal="scan"]::after {
       animation: scan-line 900ms var(--ease-io) forwards;
       animation-delay: var(--scan-delay, 0ms);
-    }
-
-    @keyframes trace-in {
-      from {
-        -webkit-mask-position: 100% 0;
-        mask-position: 100% 0;
-        transform: translateY(0.06em);
-      }
-      to {
-        -webkit-mask-position: 0 0;
-        mask-position: 0 0;
-        transform: none;
-      }
     }
 
     @keyframes rise-in {

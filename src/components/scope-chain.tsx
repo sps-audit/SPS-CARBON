@@ -12,7 +12,7 @@ const scopes = [
   {
     id: 1,
     label: "Vos opérations",
-    title: "Ce que vous émettez directement.",
+    title: "Ce que vous émettez directement",
     description:
       "Combustibles brûlés sur site, véhicules que vous contrôlez, procédés industriels, fuites de fluides frigorigènes : les sources présentes dans vos murs et votre flotte.",
     examples: ["Chaudières, fours et groupes électrogènes", "Flotte de véhicules", "Procédés et fluides frigorigènes"],
@@ -20,7 +20,7 @@ const scopes = [
   {
     id: 2,
     label: "Votre énergie",
-    title: "L’énergie que vous achetez.",
+    title: "L’énergie que vous achetez",
     description:
       "Électricité, chaleur, vapeur ou froid achetés puis consommés. La quantité, la période et le facteur d’émission retenu donnent son sens au calcul.",
     examples: ["Électricité achetée", "Chaleur et vapeur", "Froid acheté"],
@@ -28,7 +28,7 @@ const scopes = [
   {
     id: 3,
     label: "Votre chaîne de valeur",
-    title: "L’impact au-delà de vos murs.",
+    title: "L’impact au-delà de vos murs",
     description:
       "Achats, transport, déchets, déplacements, utilisation et fin de vie des produits. Le GHG Protocol définit quinze catégories ; on retient celles qui comptent pour votre activité.",
     examples: ["Achats de biens et services", "Transport amont et aval", "Déplacements, déchets, fin de vie"],

@@ -16,7 +16,7 @@ export default function ContactPage() {
     <main id="main" className="page">
       <PageHead
         crumb="Contact"
-        title="Votre démarche commence par une conversation."
+        title="Votre démarche commence par une conversation"
         lead="Un premier inventaire, une demande client ou des données à structurer : parlons de votre activité et des décisions que vous souhaitez éclairer."
         instrument="contact"
       />

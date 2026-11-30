@@ -9,11 +9,11 @@ import "./styles/home.css";
 import "./styles/pages.css";
 import "./styles/product.css";
 import "./styles/plates.css";
-import "./styles/import.css";
 import "./styles/contact.css";
 import "./styles/auth.css";
 import "./styles/motion.css";
 import "./styles/phone.css";
+import "./styles/direction.css";
 import { SiteFrame } from "@/components/site-frame";
 import { publicOrigin, shareMetadata } from "@/lib/share";
 import { THEME_BOOT, THEME_COLORS } from "@/lib/theme";
@@ -27,6 +27,18 @@ const mona = localFont({
   display: "swap",
   preload: true,
   declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+});
+
+// Archivo (SIL Open Font License 1.1, The Archivo Project Authors), the
+// typeface of the SPS-CARBON wordmark, named by the brand kit as the website
+// headline face. One variable file, width 62 to 125 and weight 100 to 900,
+// subset to Latin and French (src/app/fonts/OFL-Archivo.txt).
+const archivo = localFont({
+  src: [{ path: "./fonts/Archivo-VF.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-archivo",
+  display: "swap",
+  preload: true,
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 export const metadata: Metadata = {
@@ -50,7 +62,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={mona.variable} data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="fr" className={`${mona.variable} ${archivo.variable}`} data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>

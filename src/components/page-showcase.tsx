@@ -1,28 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { FeatureTour } from "./feature-tour";
 import { PlatformCapture } from "./platform-capture";
 import { Deliverables } from "./deliverables";
 import { ScopeChain } from "./scope-chain";
-import { Focus } from "./focus";
-import { ImportDemo } from "./import-demo";
+import { Screen } from "./screen";
 import { demoSteps } from "@/lib/ambiance";
 import { demoCase, platformDemo } from "@/lib/demo-case";
+import { gallery, screens } from "@/lib/screens";
 
 /*
  * Each inner page opens with something to look at before the reading:
- * the demonstration for the platform, the deliverables for the solutions.
+ * the demonstration and the real screens for the platform, the deliverables
+ * for the solutions, the three scopes for the method. Few words: one line
+ * under each title, or none (v12, the CEO's review).
  */
-function Head({ id, title, lead, split = true }: { id: string; title: string; lead: string; split?: boolean }) {
+function Head({ id, title, lead }: { id: string; title: string; lead?: string }) {
   return (
-    <div className={`head ${split ? "is-split" : ""}`}>
-      <Focus className="t-h2" id={id}>
+    <div className={`head ${lead ? "is-split" : ""}`}>
+      <h2 className="t-h2" id={id}>
         {title}
-      </Focus>
-      <p className="t-lead" data-reveal="rise">
-        {lead}
-      </p>
+      </h2>
+      {lead && <p className="t-lead">{lead}</p>}
     </div>
   );
 }
@@ -35,8 +34,8 @@ export function PageShowcase({ slug }: { slug: string }) {
           <div className="wrap">
             <Head
               id="showcase-title"
-              title="Voyez-la fonctionner."
-              lead={`Voici la plateforme elle-même, pas une maquette : trois écrans du bilan 2025 de ${demoCase.name}, une entreprise fictive. Ouvrez la démonstration pour aller plus loin.`}
+              title="Voyez-la fonctionner"
+              lead={`La plateforme elle-même, pas une maquette : le bilan ${demoCase.current.year} de ${demoCase.name}, une entreprise fictive.`}
             />
             {/* What to do in the demonstration, then three real screens on their plate (soft light). */}
             <div className="demo-stage" data-reveal="rise">
@@ -50,34 +49,30 @@ export function PageShowcase({ slug }: { slug: string }) {
               </ol>
               <PlatformCapture tabs ambiance="lumiere" sizes="(max-width: 1360px) 100vw, 1320px" />
               <div className="section-cta">
-                <a href={platformDemo.url} className="btn" target="_blank" rel="noopener">
+                <a href={platformDemo.url} className="btn btn-signal" target="_blank" rel="noopener">
                   {platformDemo.cta}
+                  <span className="sr-only"> (nouvel onglet)</span>
                 </a>
                 <span className="t-meta">{platformDemo.note}</span>
               </div>
             </div>
           </div>
         </section>
-        <section className="chapter page-import" id="import" aria-labelledby="import-title">
+        <section className="chapter s-tint" id="ecrans" aria-labelledby="gallery-title">
           <div className="wrap">
-            <Head
-              id="import-title"
-              title="Déposez, la collecte démarre."
-              lead="Glissez une facture ou un export : il rejoint la collecte et attend le contrôle qualité. Dans cette démonstration, votre fichier reste dans votre navigateur."
-            />
-            <div data-reveal="rise">
-              <ImportDemo />
-            </div>
-          </div>
-        </section>
-        <section className="chapter s-tint" id="modules" aria-labelledby="modules-title">
-          <div className="wrap">
-            <Head
-              id="modules-title"
-              title="Six modules, un seul fil."
-              lead="De la demande de données au dossier partagé : chaque module reprend ce que le précédent a produit, sans ressaisie."
-            />
-            <FeatureTour />
+            <Head id="gallery-title" title="Le bilan, écran par écran" />
+            <ul className="gallery">
+              {gallery.map((id) => (
+                <li key={id}>
+                  <figure>
+                    <div className="gallery-frame">
+                      <Screen id={id} sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 640px" />
+                    </div>
+                    <figcaption>{screens[id].label}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </>
@@ -90,15 +85,14 @@ export function PageShowcase({ slug }: { slug: string }) {
           <div className="wrap">
             <Head
               id="deliverables-title"
-              title="Ce que vous recevez."
-              lead="Des documents que votre direction lit, que vos clients comprennent et qu’un vérificateur peut relire."
+              title="Ce que vous recevez"
+              lead="Des documents que votre direction lit et qu’un vérificateur peut relire."
             />
             <Deliverables />
             <div className="section-cta" data-reveal="rise">
               <Link href="/offres" className="btn">
                 Comparer les offres
               </Link>
-              <span className="t-meta">Ce que chaque formule inclut, et les options pour composer votre périmètre.</span>
             </div>
           </div>
         </section>
@@ -111,8 +105,8 @@ export function PageShowcase({ slug }: { slug: string }) {
         <div className="wrap">
           <Head
             id="showcase-title"
-            title="Tout part des trois scopes."
-            lead="Le GHG Protocol range chaque émission dans un scope, selon sa relation avec votre organisation. Choisissez-en un : c’est la base du périmètre que la méthode construit ensuite."
+            title="Tout part des trois scopes"
+            lead="Le GHG Protocol range chaque émission dans un scope. Choisissez-en un."
           />
           <ScopeChain />
         </div>

@@ -6,7 +6,7 @@
  * tokens. Shapes are soft: the logo's softened hexagon sets the tone.
  */
 
-@layer tokens, base, layout, controls, chrome, sections, components, motion, utilities;
+@layer tokens, base, layout, controls, chrome, sections, components, motion, utilities, direction;
 
 @layer tokens {
   :root {

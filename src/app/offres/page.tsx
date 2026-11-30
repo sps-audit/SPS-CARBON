@@ -13,30 +13,23 @@ const description =
 
 export const metadata: Metadata = { title, description, ...shareMetadata(title, description, "offres") };
 
-const faq = [
+/* Questions on the offers, as Q./R., all open (never an accordion). Answers describe the service. */
+const questions = [
   {
     q: "Pourquoi les prix ne sont-ils pas affichés ?",
-    a: "Deux entreprises de même taille peuvent avoir des besoins très différents : un site ou dix, des factures réunies ou à rechercher, un rapport interne ou un dossier pour un client européen. Après le cadrage, vous recevez une proposition chiffrée qui détaille chaque élément.",
+    a: "Un site ou dix, des factures réunies ou à rechercher, un rapport interne ou un dossier client : la proposition chiffrée suit le cadrage.",
   },
   {
     q: "Peut-on commencer par les Scopes 1 et 2, puis élargir ?",
-    a: "Oui. Le bilan essentiel pose une base solide. Le Scope 3 s’ajoute ensuite catégorie par catégorie, en reprenant le même périmètre et les mêmes données.",
+    a: "Oui. Le Scope 3 s’ajoute ensuite catégorie par catégorie, sur le même périmètre et les mêmes données.",
   },
   {
     q: "Le MACF demande-t-il un bilan complet de l’entreprise ?",
-    a: "Non. Le MACF porte sur les émissions intrinsèques des marchandises concernées, calculées à l’échelle de l’installation et du produit. C’est un travail distinct de l’inventaire de l’organisation, même si les deux partagent une partie des données.",
-  },
-  {
-    q: "Combien de temps dure une mission ?",
-    a: "Cela dépend surtout de la disponibilité des données et du nombre de sites. Le calendrier est fixé lors du cadrage, avec les étapes et les personnes à mobiliser de votre côté.",
-  },
-  {
-    q: "Les résultats sont-ils certifiés ?",
-    a: "La traçabilité facilite la revue mais ne constitue pas une certification. Une vérification indépendante nécessite un organisme et une mission distincts. L’option « Préparation à la vérification » organise le dossier pour cet organisme.",
+    a: "Non. Il porte sur les émissions des produits exportés, à l’échelle de l’installation : un travail distinct du bilan, qui en partage une partie des données.",
   },
   {
     q: "Que se passe-t-il après le premier bilan ?",
-    a: "Les actions prioritaires sont suivies avec leurs responsables. La mise à jour annuelle reprend le même périmètre pour mesurer le chemin parcouru et expliquer les écarts d’une année sur l’autre.",
+    a: "Les actions sont suivies avec leurs responsables, et la mise à jour annuelle reprend le même périmètre.",
   },
 ];
 
@@ -78,8 +71,8 @@ export default function OffresPage() {
     <main id="main" className="page">
       <PageHead
         crumb="Offres"
-        title="Trouvez la formule qui vous convient."
-        lead="Trois formules, des options selon votre besoin, et une proposition chiffrée après un cadrage clair. Comparez, composez votre périmètre, puis envoyez votre demande."
+        title="Trouvez la formule qui vous convient"
+        lead="Trois formules, des options selon votre besoin, une proposition chiffrée après le cadrage."
         instrument="offres"
       >
         <div className="page-head-actions">
@@ -96,7 +89,7 @@ export default function OffresPage() {
         <div className="wrap">
           <Head
             id="plans-title"
-            title="Trois formules."
+            title="Trois formules"
             lead="Chaque mission démarre par un cadrage. Le prix dépend de vos sites, de vos données et des livrables attendus."
           />
           <div className="offer-cards" data-reveal="stagger">
@@ -132,7 +125,7 @@ export default function OffresPage() {
         <div className="wrap">
           <Head
             id="compare-plans-title"
-            title="Comparer les formules."
+            title="Comparer les formules"
             lead="Ce que chaque formule mesure, la méthode appliquée, les documents que vous recevez et l’accompagnement prévu."
           />
           <PlanCompare names={plans.map((plan) => plan.name)} featured={Math.max(0, plans.findIndex((plan) => plan.featured))}>
@@ -190,7 +183,7 @@ export default function OffresPage() {
 
       <section className="chapter s-tint" id="options" aria-labelledby="options-title">
         <div className="wrap">
-          <Head id="options-title" title="Des options selon votre besoin." lead="À ajouter à n’importe quelle formule, au moment du cadrage ou plus tard." />
+          <Head id="options-title" title="Des options selon votre besoin" lead="À ajouter à n’importe quelle formule, au moment du cadrage ou plus tard." />
           <ul className="option-grid" data-reveal="stagger">
             {options.map((option) => (
               <li key={option.id}>
@@ -206,7 +199,7 @@ export default function OffresPage() {
         <div className="wrap">
           <Head
             id="builder-title"
-            title="Composez votre périmètre."
+            title="Composez votre périmètre"
             lead="Trois questions, quelques options : la formule adaptée s’affiche, avec une demande déjà rédigée pour notre équipe."
           />
           <div data-reveal="rise">
@@ -219,7 +212,7 @@ export default function OffresPage() {
         <div className="wrap trust-grid">
           <div className="head">
             <Focus className="t-h2" id="price-title">
-              Comment est fixé le prix.
+              Comment est fixé le prix
             </Focus>
             <p className="t-lead" data-reveal="rise">
               Quatre éléments déterminent la proposition. Vous la recevez après le cadrage, détaillée ligne par ligne. Aucun
@@ -237,28 +230,34 @@ export default function OffresPage() {
         </div>
       </section>
 
-      <section className="chapter faq-chapter" aria-labelledby="offres-faq-title">
-        <div className="wrap faq-grid">
-          <div className="faq-side">
-            <Focus className="t-h2" id="offres-faq-title">
-              Questions sur les offres.
-            </Focus>
-            <div className="faq-ask" data-reveal="rise">
+      <section className="chapter" id="questions" aria-labelledby="offres-qa-title">
+        <div className="wrap qa-grid">
+          <div className="qa-side">
+            <h2 className="t-h2" id="offres-qa-title">
+              Questions sur les offres
+            </h2>
+            <div className="faq-ask">
               <p className="faq-ask-title">Un besoin particulier ?</p>
-              <p>Plusieurs filiales, un appel d’offres, une échéance proche : décrivez-le, nous adaptons le cadrage.</p>
+              <p>Plusieurs filiales, un appel d’offres, une échéance proche : nous adaptons le cadrage.</p>
               <Link href="/contact" className="btn btn-small">
                 Décrire mon besoin
               </Link>
             </div>
           </div>
-          <div className="faq" data-reveal="rise">
-            {faq.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
+          <dl className="qa">
+            {questions.map((item) => (
+              <div key={item.q} className="qa-item">
+                <dt>
+                  <span aria-hidden="true">Q.</span>
+                  {item.q}
+                </dt>
+                <dd>
+                  <span aria-hidden="true">R.</span>
+                  <span>{item.a}</span>
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
     </main>

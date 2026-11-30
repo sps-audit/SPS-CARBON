@@ -21,24 +21,25 @@ const ownCall = new Set(["/contact", "/plateforme", "/solutions", "/methodologie
 // Sign-in and account pages bring their own focused frame (components/auth).
 const focused = new Set(["/connexion", "/inscription"]);
 
-const footerColumns = [
-  {
-    title: "La plateforme",
-    links: [
-      { href: "/plateforme", label: "Vue d’ensemble" },
-      { href: "/plateforme#demonstration", label: "Démonstration" },
-      { href: "/methodologie", label: "Méthodologie" },
-    ],
-  },
-  {
-    title: "Solutions et offres",
-    links: [
-      { href: "/solutions#inventaire-essentiel", label: "Bilan essentiel" },
-      { href: "/solutions#chaine-de-valeur", label: "Bilan complet" },
-      { href: "/solutions#cbam", label: "Accompagnement MACF" },
-      { href: "/offres", label: "Comparer les offres" },
-    ],
-  },
+/*
+ * The footer's index: two ruled lines, never columns of links (the direction
+ * read the dark footer of link columns as a generated-site tell, 27 Nov 2026).
+ */
+const footerPages = [
+  { href: "/plateforme", label: "La plateforme" },
+  { href: "/methodologie", label: "Méthodologie" },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/offres", label: "Offres" },
+  { href: "/cabinet", label: "Le cabinet" },
+  { href: "/contact", label: "Contact" },
+  { href: "/connexion", label: "Espace client" },
+];
+
+const footerLegal = [
+  { href: "/mentions-legales", label: "Mentions légales" },
+  { href: "/confidentialite", label: "Confidentialité" },
+  { href: "/cookies", label: "Cookies" },
+  { href: "/conditions-utilisation", label: "Conditions d’utilisation" },
 ];
 
 export function SiteFrame({ children }: { children: ReactNode }) {
@@ -207,11 +208,11 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 
       <StickyCta pathname={pathname} hidden={menu} />
 
-      <footer className={`site-footer s-night ${ownCall.has(pathname) ? "is-compact" : ""}`}>
+      <footer className={`site-footer ${ownCall.has(pathname) ? "is-compact" : ""}`}>
         {!ownCall.has(pathname) && (
           <Closing
             className="wrap footer-closing"
-            title="Votre premier inventaire commence par un échange."
+            title="Votre premier inventaire commence par un échange"
             lead="Présentez votre activité, vos sites et votre objectif. Nous définissons avec vous le bon périmètre, avant tout engagement."
             action={{ href: "/contact", label: "Parlons de votre projet" }}
             mail={company.email}
@@ -232,50 +233,26 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             </a>
             <address>{company.address}</address>
           </div>
-          {footerColumns.map((column) => (
-            <div key={column.title}>
-              <h3>{column.title}</h3>
-              <ul>
-                {column.links.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div>
-            <h3>Le cabinet</h3>
-            <ul>
-              <li>
-                <Link href="/cabinet">SAFEPERFORM SOLUTIONS</Link>
-              </li>
-              <li>
-                <Link href="/contact">Contact</Link>
-              </li>
-              <li>
-                <Link href="/connexion">Espace client</Link>
-              </li>
-              <li>
-                <Link href="/inscription">Créer un espace entreprise</Link>
-              </li>
+          <nav className="footer-index" aria-label="Pages du site">
+            <ul className="footer-pages">
+              {footerPages.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} aria-current={current(item.href)}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-            <h3 className="footer-sub">Informations</h3>
-            <ul>
-              <li>
-                <Link href="/mentions-legales">Mentions légales</Link>
-              </li>
-              <li>
-                <Link href="/confidentialite">Confidentialité</Link>
-              </li>
-              <li>
-                <Link href="/cookies">Cookies</Link>
-              </li>
-              <li>
-                <Link href="/conditions-utilisation">Conditions d’utilisation</Link>
-              </li>
+            <ul className="footer-legal">
+              {footerLegal.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} aria-current={current(item.href)}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
         </div>
         <div className="wrap footer-base">
           <span>© 2026 SAFEPERFORM SOLUTIONS SARL AU</span>

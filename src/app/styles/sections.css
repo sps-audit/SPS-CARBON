@@ -362,21 +362,7 @@
     }
   }
 
-  /* ---------- FAQ ---------- */
-  .faq-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: 2.5rem var(--col-gap);
-    align-items: start;
-  }
-
-  .faq-side {
-    position: sticky;
-    top: calc(var(--header) + 2rem);
-    display: grid;
-    gap: 2rem;
-  }
-
+  /* ---------- A question to ask, beside the Q./R. lists ---------- */
   .faq-ask {
     display: grid;
     justify-items: start;
@@ -397,15 +383,6 @@
     font-size: var(--t-body);
   }
 
-  @media (max-width: 1000px) {
-    .faq-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .faq-side {
-      position: static;
-    }
-  }
 }
 
 /* Offers page: the line under a formula's name (the home offers moved to plates.css). */

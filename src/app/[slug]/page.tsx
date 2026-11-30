@@ -30,7 +30,7 @@ const contactPrompts: Record<
   { title: string; description: string; label: string }
 > = {
   plateforme: {
-    title: "Partons de vos données et de vos usages.",
+    title: "Partons de vos données et de vos usages",
     description:
       "Présentez votre activité et les difficultés rencontrées dans votre collecte. Cet échange permet de préciser les besoins auxquels la démarche SPS-CARBON doit répondre.",
     label: "Présenter mon besoin",
@@ -42,13 +42,13 @@ const contactPrompts: Record<
     label: "Discuter de mon projet",
   },
   methodologie: {
-    title: "Construisons un périmètre qui a du sens.",
+    title: "Construisons un périmètre qui a du sens",
     description:
       "Votre organisation, votre activité et l’usage prévu des résultats déterminent la démarche. Décrivez votre contexte pour préparer un cadrage adapté.",
     label: "Préparer mon cadrage",
   },
   cabinet: {
-    title: "Échangeons sur vos enjeux carbone.",
+    title: "Échangeons sur vos enjeux carbone",
     description:
       "Une première mesure, une demande client ou une démarche QHSE et RSE à structurer : présentez votre besoin à SAFEPERFORM SOLUTIONS.",
     label: "Contacter le cabinet",
@@ -144,7 +144,7 @@ export default async function EditorialPage({ params }: EditorialPageProps) {
             ))}
 
             {contactPrompt && (
-              <section className="page-closing s-night" aria-labelledby="page-contact-title">
+              <section className="page-closing" aria-labelledby="page-contact-title">
                 <Closing
                   headingId="page-contact-title"
                   title={contactPrompt.title}

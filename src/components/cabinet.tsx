@@ -24,7 +24,7 @@ export function CabinetShowcase() {
         <div className="wrap">
           <Head
             id="cab-trades-title"
-            title="Former, accompagner, auditer."
+            title="Former, accompagner, auditer"
             lead="Un organisme de formation et un cabinet de conseil, d’audit et d’accompagnement en systèmes de management : qualité, sécurité des denrées alimentaires, santé et sécurité au travail, environnement, développement durable, RSE et gestion de projets."
           />
           <div className="cab-trades" data-reveal="stagger">
@@ -52,7 +52,7 @@ export function CabinetShowcase() {
         <div className="wrap">
           <Head
             id="cab-sectors-title"
-            title="Une approche adaptée à votre secteur."
+            title="Une approche adaptée à votre secteur"
             lead="Les contraintes et les priorités varient d’une activité à l’autre. SAFEPERFORM SOLUTIONS adapte ses interventions au contexte de l’entreprise, aux pratiques de ses équipes et aux exigences de son secteur."
           />
           <ul className="cab-sectors" data-reveal="stagger">
@@ -67,7 +67,7 @@ export function CabinetShowcase() {
         <div className="wrap">
           <Head
             id="cab-team-title"
-            title="La direction et l’équipe."
+            title="La direction et l’équipe"
             lead="Des consultants issus du terrain QHSE, qui forment, accompagnent et auditent eux-mêmes les missions du cabinet."
           />
           <div className="cab-team" data-reveal="stagger">
@@ -92,7 +92,7 @@ export function CabinetShowcase() {
         <div className="wrap">
           <Head
             id="cab-values-title"
-            title="Notre manière de travailler."
+            title="Notre manière de travailler"
             lead="Une expertise accessible, une attention au terrain et une relation fondée sur la confiance."
           />
           <dl className="cab-values" data-reveal="stagger">
@@ -143,10 +143,10 @@ export function CabinetEnd() {
           </article>
         </div>
 
-        <section className="page-closing s-night" aria-labelledby="cab-closing-title">
+        <section className="page-closing" aria-labelledby="cab-closing-title">
           <Closing
             headingId="cab-closing-title"
-            title="Échangeons sur les besoins de votre entreprise."
+            title="Échangeons sur les besoins de votre entreprise"
             lead="Formation, audit, accompagnement QHSE, démarche RSE ou projet carbone : présentez votre contexte et vos priorités pour préparer un premier échange avec notre équipe."
             action={{ href: "/contact", label: "Contacter le cabinet" }}
           />

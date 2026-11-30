@@ -82,26 +82,27 @@ export function HeroInstrument() {
 
   return (
     <section className="hero" aria-labelledby="hero-title">
+      {/* v12: the title set on the left, never centred (the direction's review, 27 Nov 2026). */}
       <div className="wrap hero-head">
-        <Focus as="h1" id="hero-title" className="t-display hero-title" delay={120}>
-          Votre bilan carbone, enfin pilotable.
+        <Focus as="h1" id="hero-title" className="t-display hero-title">
+          Votre bilan carbone, enfin pilotable
         </Focus>
-        <p className="t-lead hero-lead" data-reveal="rise" style={{ ["--i" as string]: 4 }}>
-          Collecte, contrôle, calcul des Scopes 1, 2 et 3 et plan d’action dans un seul espace, pour les entreprises au Maroc,
-          avec l’appui d’un cabinet QHSE et RSE.
-        </p>
-        <div className="hero-actions" data-reveal="rise" style={{ ["--i" as string]: 5 }}>
-          <Link className="btn" href="/contact">
-            Parlons de votre projet
-          </Link>
-          <a className="btn btn-quiet" href={platformDemo.url} target="_blank" rel="noopener">
-            Essayer la démonstration
-          </a>
+        <div className="hero-side">
+          <p className="t-lead hero-lead">
+            Collecte, contrôle, calcul et plan d’action dans un seul espace, avec un cabinet QHSE et RSE marocain à vos côtés.
+          </p>
+          <div className="hero-actions">
+            <Link className="btn btn-signal" href="/contact">
+              Parlons de votre projet
+            </Link>
+            <a className="btn btn-quiet" href={platformDemo.url} target="_blank" rel="noopener">
+              Essayer la démonstration
+              <span className="sr-only"> (nouvel onglet)</span>
+            </a>
+          </div>
         </div>
         <div
           className="hero-calib"
-          data-reveal="rise"
-          style={{ ["--i" as string]: 6 }}
           role="note"
           aria-label="Référentiels de la méthode : GHG Protocol, ISO 14064-1, MACF / CBAM et loi 09-08."
         >

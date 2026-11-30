@@ -1,0 +1,574 @@
+/*
+ * v12 (30 Nov 2026): the "planches" design of v9, with the reviews of the
+ * direction (27 Nov) and the CEO (28 Nov) applied to it.
+ * - Stronger, not paler: darker reading ink, bold Archivo headlines, real
+ *   images. The light version stays light: no large petrol surface, dark only
+ *   in small touches (buttons, marks); the dark version is dark (the user,
+ *   30 Nov 2026).
+ * - Headlines in Archivo, the brand kit's headline face; Mona Sans for text.
+ * - Real images: the platform's own 4K screens on the plates.
+ * - Not "generated": no mega menu, no frosted bar, a hero set on the left,
+ *   still headings, questions as Q./R., a footer without link columns.
+ * Its own layer, last, so it sets the finish over the older layers.
+ * Map: docs/design/website-v12-planches-revues.md.
+ */
+
+@layer direction {
+  :root {
+    --font-display: var(--font-archivo), var(--font);
+  }
+
+  /* Reading ink: darker in the light version (the pale look was mostly grey text). */
+  html:not([data-theme="dark"]) {
+    --ink-2: #22393f;
+    --ink-3: #4a6066;
+  }
+
+  /* ---------- Headlines in Archivo ---------- */
+  .t-display,
+  .t-h1,
+  .t-h2,
+  .t-h3,
+  .specimen h3,
+  .phase-title,
+  .gallery figcaption,
+  .board-legend strong {
+    font-family: var(--font-display);
+  }
+
+  .t-display {
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.032em;
+    line-height: 0.98;
+  }
+
+  .t-h1 {
+    font-weight: 680;
+    font-stretch: 110%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .t-h2 {
+    font-size: clamp(2rem, 1.25rem + 2.7vw, 3.7rem);
+    font-weight: 660;
+    font-stretch: 108%;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .t-h3 {
+    font-weight: 640;
+    font-stretch: 104%;
+    letter-spacing: -0.02em;
+  }
+
+  .t-lead {
+    color: var(--ink-2);
+  }
+
+  /* ---------- Header: an opaque bar, never frosted glass ---------- */
+  .site-header-inner {
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-2);
+  }
+
+  .site-header.is-scrolled .site-header-inner {
+    background: var(--surface);
+  }
+
+  /* ---------- Hero: the title on the left, never centred ---------- */
+  .hero-head {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    align-items: end;
+    gap: 1.5rem var(--col-gap);
+    text-align: left;
+  }
+
+  .hero-title {
+    max-width: 10.5em;
+  }
+
+  .hero-side {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .hero-lead {
+    max-width: 30em;
+    text-align: left;
+  }
+
+  .hero-actions,
+  .hero-calib {
+    justify-content: flex-start;
+  }
+
+  /* The references run under the whole head, on one line on a desktop. */
+  .hero-calib {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 1001px) {
+    .hero-head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .hero-side {
+      padding-bottom: 0.6rem;
+    }
+  }
+
+  /* ---------- Real screens ---------- */
+  .screen {
+    display: block;
+  }
+
+  .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The 4K captures exist in light only: in the dark version they are dimmed a
+     step so they sit in the page instead of glaring (dark captures to come). */
+  html[data-theme="dark"] .screen img {
+    filter: brightness(0.84) contrast(1.04);
+  }
+
+  /* A screen under the bezel: no inner padding, the capture fills the card. */
+  .capture-bezel .bezel-card {
+    line-height: 0;
+  }
+
+  /* Home, the five modules: the module's screen centred on its plate. */
+  .showcase-plate .plate-body {
+    display: grid;
+    place-items: center;
+    padding: 3.5rem clamp(0.75rem, 0.2rem + 2.4vw, 2.75rem) clamp(0.75rem, 0.2rem + 2.4vw, 2.75rem);
+  }
+
+  .showcase-screen {
+    width: 100%;
+  }
+
+  .showcase-plate .plate-face {
+    min-height: clamp(24rem, 18rem + 12vw, 32rem);
+  }
+
+  /* Inner page heads: a real screen on the page's plate. */
+  .head-plate.is-screen .plate-face {
+    min-height: 0;
+  }
+
+  .head-plate.is-screen .plate-body {
+    padding: 3.5rem clamp(0.75rem, 0.3rem + 1.8vw, 2rem) clamp(0.75rem, 0.3rem + 1.8vw, 2rem);
+  }
+
+  .page-head:not(.is-plain) .page-title {
+    font-size: clamp(2.3rem, 1.3rem + 2.9vw, 4.1rem);
+  }
+
+  @media (min-width: 1001px) {
+    .page-head:has(.head-plate.is-screen) .page-head-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    }
+  }
+
+  /* A name never broken at its hyphen. */
+  .nobr {
+    white-space: nowrap;
+  }
+
+  /* "Pourquoi SPS-CARBON": the ISO report, a real screen, given the wide column. */
+  @media (min-width: 901px) {
+    .why-row.is-flip {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  .why-screen {
+    margin: 0;
+  }
+
+  .why-screen-frame {
+    overflow: hidden;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -32px rgba(6, 33, 41, 0.4);
+  }
+
+  .why-screen figcaption {
+    margin-top: 0.8rem;
+    color: var(--ink-3);
+    font-size: var(--t-meta);
+  }
+
+  /* The platform page: the bilan, screen by screen. */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 1rem + 2vw, 3rem) var(--col-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery figure {
+    margin: 0;
+  }
+
+  .gallery-frame {
+    overflow: hidden;
+    border-radius: var(--r-m);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line-2), 0 24px 50px -28px rgba(6, 33, 41, 0.4);
+  }
+
+  .gallery figcaption {
+    margin-top: 0.8rem;
+    font-size: 1.05rem;
+    font-weight: 640;
+    font-stretch: 106%;
+    letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 760px) {
+    .gallery {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- The demonstration: the real dashboard, annotated ---------- */
+  .board-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+    gap: clamp(2rem, 1rem + 3vw, 4.5rem);
+    align-items: center;
+  }
+
+  .board-copy {
+    display: grid;
+    gap: 1.75rem;
+    align-content: start;
+  }
+
+  .board-plate .plate-body {
+    padding: 3.25rem clamp(0.6rem, 0.1rem + 2.2vw, 2.5rem) clamp(0.6rem, 0.1rem + 2.2vw, 2.5rem);
+  }
+
+  .board-shot {
+    position: relative;
+  }
+
+  .board-marks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .board-marks li {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+    height: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+    border-radius: 50%;
+    background: var(--signal-fill);
+    color: var(--petrol);
+    box-shadow: 0 0 0 3px rgba(6, 33, 41, 0.55);
+    font-size: var(--t-meta);
+    font-weight: 700;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .board-legend {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .board-legend li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 0.85rem;
+    row-gap: 0.2rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .board-legend-n {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--signal-fill);
+    color: var(--petrol);
+    font-size: var(--t-meta);
+    font-weight: 700;
+  }
+
+  .board-legend strong {
+    font-size: 1.05rem;
+    font-weight: 640;
+    font-stretch: 104%;
+    color: var(--ink);
+  }
+
+  .board-legend li > span:last-child {
+    color: var(--ink-2);
+    font-size: var(--t-small);
+    line-height: 1.5;
+  }
+
+  .board-roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--col-gap);
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    padding-top: 1.5rem;
+    list-style: none;
+    border-top: 1px solid var(--line-2);
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+
+  .board-roles li {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .board-roles strong {
+    color: var(--ink);
+    font-weight: 640;
+  }
+
+  @media (max-width: 1000px) {
+    .board-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .board-copy {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .board-roles {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  /* Under the offers: one quiet link to the full comparison, no boxed sentence. */
+  .offers-more {
+    justify-content: flex-start;
+    margin-top: 1.5rem;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  /* ---------- Questions: Q./R., all open, never an accordion ---------- */
+  .qa-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+
+  .qa-side {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+
+  @media (min-width: 901px) {
+    .qa-side {
+      position: sticky;
+      top: calc(var(--header) + 2rem);
+    }
+  }
+
+  .qa {
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .qa-item {
+    padding: 1.35rem 0 1.45rem;
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  .qa dt,
+  .qa dd {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    margin: 0;
+  }
+
+  .qa dt {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+    font-weight: 640;
+    font-stretch: 104%;
+    letter-spacing: -0.015em;
+  }
+
+  .qa dd {
+    margin-top: 0.55rem;
+    color: var(--ink-2);
+    font-size: var(--t-body);
+    line-height: 1.58;
+  }
+
+  .qa dt > span:first-child,
+  .qa dd > span:first-child {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .qa dt > span:first-child {
+    color: var(--signal);
+  }
+
+  .qa dd > span:first-child {
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 900px) {
+    .qa-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- Footer: light in the light version, dark in the dark one ---------- */
+  .site-footer {
+    background: var(--paper-2);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 var(--line);
+  }
+
+  .footer-closing {
+    border-bottom-color: var(--line);
+  }
+
+  .footer-company p,
+  .footer-company address {
+    color: var(--ink-2);
+  }
+
+  .footer-mail {
+    color: var(--ink);
+  }
+
+  .footer-base {
+    border-top-color: var(--line);
+    color: var(--ink-3);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer-base a:hover {
+      color: var(--ink);
+    }
+  }
+
+  /* The company, then two ruled lines of pages. */
+  .footer-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .footer-index {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .footer-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.75rem;
+    margin: 0;
+    padding: 1.1rem 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer-index a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--d-2) var(--ease);
+  }
+
+  .footer-pages a {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+    font-weight: 620;
+    font-stretch: 106%;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-legal a {
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+
+  /* Viridian = where you are / act. */
+  .footer-index a[aria-current="page"] {
+    color: var(--signal);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer-index a:hover {
+      color: var(--signal);
+    }
+  }
+
+  /* ---------- Page ends with their own call: a light panel (dark in the dark version, base.css) ---------- */
+  html:not([data-theme="dark"]) .page-closing {
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-2);
+  }
+
+  /* ---------- 404: the field under a veil of the page's own paper ---------- */
+  .not-found::after {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--paper) 94%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 80%, transparent) 45%,
+      color-mix(in srgb, var(--paper) 20%, transparent) 100%
+    );
+  }
+
+  .not-found-code {
+    color: var(--signal);
+  }
+
+  @media (max-width: 1000px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Touch: the footer's links are at least 44 px tall. */
+  @media (pointer: coarse) {
+    .footer-index a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+}

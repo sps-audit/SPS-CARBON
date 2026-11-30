@@ -13,7 +13,7 @@ import type { AmbianceName } from "@/lib/ambiance";
  * shown is downloaded (both are lazy, the hidden one never enters the screen).
  * With `tabs`, the visitor switches between three real screens.
  */
-function Shot({ id, theme, alt, sizes }: { id: CaptureId; theme: "clair" | "sombre"; alt: string; sizes: string }) {
+export function Shot({ id, theme, alt, sizes }: { id: CaptureId; theme: "clair" | "sombre"; alt: string; sizes: string }) {
   const base = `/images/plateforme/${id}-${theme}`;
   const set = (ext: string) => `${base}-1200.${ext} 1200w, ${base}-2000.${ext} 2000w`;
   return (

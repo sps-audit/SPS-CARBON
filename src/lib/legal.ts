@@ -10,7 +10,7 @@ export const legalPages: EditorialPage[] = [
   {
     slug: "mentions-legales",
     kicker: "Informations légales",
-    title: "Identifier l’entreprise derrière SPS-CARBON.",
+    title: "Identifier l’entreprise derrière SPS-CARBON",
     description:
       "Les coordonnées de l’éditeur, l’objet du site et les informations utiles concernant ses contenus.",
     sections: [
@@ -67,7 +67,7 @@ export const legalPages: EditorialPage[] = [
   {
     slug: "confidentialite",
     kicker: "Protection des données",
-    title: "Comprendre l’utilisation de vos informations.",
+    title: "Comprendre l’utilisation de vos informations",
     description:
       "Le fonctionnement du contact, les finalités des échanges et les moyens d’exercer vos droits au titre de la loi marocaine n° 09-08.",
     sections: [
@@ -159,7 +159,7 @@ export const legalPages: EditorialPage[] = [
   {
     slug: "cookies",
     kicker: "Cookies et navigation",
-    title: "Une présentation sans traceurs publicitaires.",
+    title: "Une présentation sans traceurs publicitaires",
     description:
       "Ce que fait le site dans votre navigateur, et ce qu’il ne fait pas.",
     sections: [
@@ -202,7 +202,7 @@ export const legalPages: EditorialPage[] = [
   {
     slug: "conditions-utilisation",
     kicker: "Conditions d’utilisation",
-    title: "Le cadre d’utilisation de cette présentation.",
+    title: "Le cadre d’utilisation de cette présentation",
     description:
       "Des repères pour consulter les contenus et comprendre les limites de la démonstration.",
     sections: [

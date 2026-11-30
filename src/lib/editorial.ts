@@ -15,7 +15,7 @@ export const editorialPages: EditorialPage[] = [
   {
     slug: "plateforme",
     kicker: "La plateforme SPS-CARBON",
-    title: "De la donnée de terrain à une décision éclairée.",
+    title: "De la donnée de terrain à une décision éclairée",
     description:
       "SPS-CARBON relie la collecte, la méthode et le pilotage carbone dans un même espace, avec l’appui de SAFEPERFORM SOLUTIONS. Chaque résultat reste compréhensible, traçable et utile à l’entreprise.",
     sections: [
@@ -102,7 +102,7 @@ export const editorialPages: EditorialPage[] = [
   {
     slug: "solutions",
     kicker: "Solutions & accompagnement",
-    title: "Le bon périmètre pour le bon besoin.",
+    title: "Le bon périmètre pour le bon besoin",
     description:
       "Premier inventaire, chaîne de valeur ou demande d’un client européen : chaque objectif appelle des données, une méthode et des livrables précis. Les parcours SPS-CARBON se construisent à partir de cette réalité.",
     sections: [
@@ -195,7 +195,7 @@ export const editorialPages: EditorialPage[] = [
   {
     slug: "methodologie",
     kicker: "Méthode & traçabilité",
-    title: "Un résultat solide se construit à chaque étape.",
+    title: "Un résultat solide se construit à chaque étape",
     description:
       "Définir, collecter, contrôler, calculer et interpréter : la méthode proposée par SPS-CARBON relie les données d’activité à une lecture documentée des émissions et des leviers d’action.",
     sections: [
@@ -282,7 +282,7 @@ export const editorialPages: EditorialPage[] = [
   {
     slug: "cabinet",
     kicker: "Le cabinet",
-    title: "SAFEPERFORM SOLUTIONS, le cabinet à l’origine de SPS-CARBON.",
+    title: "SAFEPERFORM SOLUTIONS, le cabinet à l’origine de SPS-CARBON",
     description:
       "Implanté à El Jadida, SAFEPERFORM SOLUTIONS SARL AU accompagne les entreprises dans leurs démarches de management QHSE et de responsabilité sociétale. Le cabinet associe formation, conseil et audit pour aider les équipes à comprendre leurs exigences, organiser leurs pratiques et progresser. SPS-CARBON prolonge cette démarche dans la comptabilité carbone, pour relier les données environnementales aux décisions de l’entreprise.",
     sections: [
