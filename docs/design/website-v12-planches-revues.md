@@ -36,6 +36,22 @@ the light version, the footer and page-end panels included, and the annotated da
 the theme (light capture in light, dark capture in dark; only the shown one is downloaded). The
 "stronger" the CEO asked for comes from the darker ink, the bold Archivo titles and the real screens.
 
+## v13 (30 Nov 2026, same day): clean panels and the offers rebuilt
+
+The user asked for one style across site, platform, e-mails and documents, "like Shopify,
+Cloudflare, Anthropic, OpenAI", and chose **clean panels**. The rules are in `sps-style.md`.
+
+- Every photo plate became a calm panel (`--paper-2`, one hairline): modules, demonstration, page
+  heads, mission, close, hero stage, sign-in pages, 404. Print marks, plate numbers, grain and the
+  `ambiance` images are gone (`public/images/ambiance` deleted).
+- Offers: one block for home and `/offres` (`plan-columns.tsx`): three equal columns, each with
+  *Pour vous si*, *Vous recevez*, the next step; the complete formula is named and edged, not raised.
+  `/offres` then says what every formula includes once, compares only what differs, lists the
+  options, shows how a mission starts next to the four price drivers, the formula finder, Q./R.
+- Fixed on the way: the "nothing free" commit had deleted `tools.css`, which also held the styles of
+  the offers table and finder; they are rewritten in `offers.css`. About 1 900 lines of dead CSS
+  (old relevé, sources map, audiences, comparison, specimen cards) are removed.
+
 ## Files
 
 - `src/app/styles/direction.css`: the review's finish, its own layer, last.
