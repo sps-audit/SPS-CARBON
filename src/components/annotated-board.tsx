@@ -42,7 +42,7 @@ export const boardNotes = [
 
 export function AnnotatedBoard() {
   return (
-    <Plate ambiance="lumiere" sizes="(max-width: 1000px) 100vw, 860px" demo demoLabel={plateEdge.demoCase} className="board-plate">
+    <Plate demo demoLabel={plateEdge.demoCase} className="board-plate">
       <Bezel className="capture-bezel">
         <div className="board-shot">
           <Shot id={board.id} theme="clair" alt={`${board.alt} Bilan ${demoCase.current.year}.`} sizes="(max-width: 1000px) 92vw, 820px" />

@@ -80,17 +80,7 @@ export function PlateShowcase() {
         </div>
       </div>
       <div className="showcase-stage" role="tabpanel" id="module-panel" aria-labelledby={`module-tab-${m.id}`}>
-        <Plate
-          key={m.id}
-          ambiance={m.ambiance}
-          sizes="(max-width: 1000px) 100vw, 820px"
-          number={active + 1}
-          demo
-          demoLabel={plateEdge.demoCase}
-          grid={m.grid}
-          night={m.night}
-          className={`showcase-plate is-${m.id}`}
-        >
+        <Plate key={m.id} demo demoLabel={plateEdge.demoCase} className={`showcase-plate is-${m.id}`}>
           <Bezel className="showcase-screen capture-bezel">
             <Screen id={m.screen} sizes="(max-width: 1000px) 92vw, 760px" />
           </Bezel>

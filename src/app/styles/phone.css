@@ -138,118 +138,12 @@
       display: none;
     }
 
-    /* Profiles: every choice visible, as soft chips. */
-    .audience-tabs {
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      overflow: visible;
-      border-bottom: 0;
-    }
-
-    .audience-tabs button {
-      min-height: 2.75rem;
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      box-shadow: inset 0 0 0 1px var(--line-2);
-      color: var(--ink-2);
-      font-size: var(--t-small);
-    }
-
-    .audience-tabs button[aria-selected="true"] {
-      background: var(--ink);
-      box-shadow: none;
-      color: var(--paper);
-    }
-
-    /* Comparison: one card per criterion, our answer highlighted. */
-    .compare-wrap {
-      overflow: visible;
-      background: none;
-      box-shadow: none;
-    }
-
-    .compare,
-    .compare tbody {
-      display: block;
-      min-width: 0;
-    }
-
-    .compare thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
-    .compare tr {
-      display: grid;
-      gap: 0.15rem;
-      margin-bottom: 0.75rem;
-      padding: 1.1rem 1.15rem;
-      border-radius: var(--r-l);
-      background: var(--surface);
-      box-shadow: 0 0 0 1px var(--line), var(--shadow-1);
-    }
-
-    .compare th,
-    .compare td {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.35rem 0;
-      border: 0;
-    }
-
-    .compare tbody th {
-      margin-bottom: 0.35rem;
-      font-size: var(--t-body);
-    }
-
-    .compare td::before {
-      content: attr(data-label);
-      flex: none;
-      color: var(--ink-3);
-      font-weight: 500;
-    }
-
-    .compare td {
-      text-align: right;
-    }
-
-    .compare .is-us {
-      margin: 0.35rem -0.6rem 0;
-      padding: 0.6rem;
-      border-radius: var(--r-s);
-    }
-
-    .compare .is-us::before {
-      color: var(--signal);
-      font-weight: 640;
-    }
-
-    /* Le relevé: each still is as tall as its picture, no empty glass. */
-    .rv-glass {
-      min-height: 0;
-    }
-
     /* Hero: the goal card covers the axis, so the axis gives way. */
     .hd-years {
       display: none;
     }
 
-    /* Le relevé, first step: the invoice, then its context underneath,
-       instead of labels laid over the document. */
-    .rv-meta {
-      position: relative;
-      inset: auto;
-      grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
-      width: 100%;
-      margin-top: 0.85rem;
-    }
-
     /* Figures never break between the number and its unit. */
-    .rv-plan-k .readout,
     .readout {
       white-space: nowrap;
     }

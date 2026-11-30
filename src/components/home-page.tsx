@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HeroInstrument } from "./hero-instrument";
 import { PlateShowcase } from "./plate-showcase";
 import { AnnotatedBoard, boardNotes } from "./annotated-board";
-import { OfferPlate } from "./offer-plate";
+import { PlanColumns } from "./plan-columns";
 import { PhasePlate } from "./phase-plate";
 import { WhyUs } from "./why-us";
 import { offerPlate, phasePlate } from "@/lib/plates";
@@ -119,12 +119,10 @@ export function HomePage() {
             </h2>
             <p className="t-lead">{offerPlate.lead}</p>
           </div>
-          <div data-reveal="rise">
-            <OfferPlate />
-          </div>
+          <PlanColumns />
           <div className="offers-more">
-            <Link href="/offres" className="btn btn-quiet btn-small">
-              Comparer les formules
+            <Link href="/offres#inclus" className="link">
+              Ce qui est inclus partout, et ce qui change d’une formule à l’autre
             </Link>
           </div>
         </div>

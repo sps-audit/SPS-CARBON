@@ -5,8 +5,8 @@ import { PlatformCapture } from "./platform-capture";
 import { Deliverables } from "./deliverables";
 import { ScopeChain } from "./scope-chain";
 import { Screen } from "./screen";
-import { demoSteps } from "@/lib/ambiance";
-import { demoCase, platformDemo } from "@/lib/demo-case";
+
+import { demoCase, demoSteps, platformDemo } from "@/lib/demo-case";
 import { gallery, screens } from "@/lib/screens";
 
 /*
@@ -47,7 +47,7 @@ export function PageShowcase({ slug }: { slug: string }) {
                   </li>
                 ))}
               </ol>
-              <PlatformCapture tabs ambiance="lumiere" sizes="(max-width: 1360px) 100vw, 1320px" />
+              <PlatformCapture tabs sizes="(max-width: 1360px) 100vw, 1320px" />
               <div className="section-cta">
                 <a href={platformDemo.url} className="btn btn-signal" target="_blank" rel="noopener">
                   {platformDemo.cta}

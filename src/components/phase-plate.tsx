@@ -12,7 +12,7 @@ import { phasePlate as pp } from "@/lib/plates";
 export function PhasePlate() {
   const total = steps.length;
   return (
-    <Plate ambiance="clairiere" shape="haut" sizes="(max-width: 1000px) 100vw, 640px" number={7} className="phase-plate">
+    <Plate className="phase-plate">
       <ol className="phase-stack">
         {steps.map((step, n) => (
           <Bezel as="li" key={step.title} className="phase">

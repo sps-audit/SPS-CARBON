@@ -67,3 +67,6 @@ export const captures = [
   { id: "plan", label: "Plan de réduction", alt: "Plan de réduction de Conserverie Atlas dans SPS-CARBON : 1 589 tCO₂e restent à trouver pour atteindre l’objectif 2030." },
 ] as const;
 export type CaptureId = (typeof captures)[number]["id"];
+
+/** Demonstration on /plateforme: the three things to try, listed above the real screens. */
+export const demoSteps = ["Choisissez un rôle : cliente, consultante ou vérificateur", "Ouvrez le bilan 2025", "Suivez une donnée de la saisie au rapport"];

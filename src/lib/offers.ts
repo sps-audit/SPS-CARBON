@@ -9,10 +9,16 @@ export type PlanId = "essentiel" | "complet" | "macf";
 export type Plan = {
   id: PlanId;
   name: string;
+  /** The name on the phone switch of the comparison (one word). */
+  short: string;
   scope: string;
   forWho: string;
+  /** "Pour vous si…": the situation in the client's words. */
+  forYou: string;
   text: string;
   items: string[];
+  /** What the client receives, in concrete terms (the plan columns). */
+  deliverables: string[];
   href: string;
   featured?: boolean;
   badge?: string;
@@ -24,20 +30,37 @@ export const plans: Plan[] = [
   {
     id: "essentiel",
     name: "Bilan essentiel",
+    short: "Essentiel",
     scope: "Scopes 1 et 2",
     forWho: "Un premier bilan, sans équipe environnement dédiée.",
+    forYou: "C’est votre premier bilan, ou vous voulez d’abord mesurer vos sites et votre énergie.",
     text: "Vos opérations et votre énergie : combustibles, véhicules, procédés, électricité. La base de toute démarche carbone.",
     items: ["Périmètre et collecte guidée", "Calculs et hypothèses documentés", "Restitution à la direction"],
+    deliverables: [
+      "Vos émissions directes et celles de votre électricité, site par site",
+      "Chaque tonne reliée à sa facture et à son facteur",
+      "Vos premières priorités de réduction",
+      "Le rapport et sa présentation à la direction",
+    ],
     href: "/solutions#inventaire-essentiel",
     subject: 0,
   },
   {
     id: "complet",
     name: "Bilan complet",
+    short: "Complet",
     scope: "Scopes 1, 2 et 3",
     forWho: "Répondre à vos clients et agir sur toute la chaîne de valeur.",
+    forYou: "Un client, une banque ou votre direction vous demande l’empreinte complète, achats et transports compris.",
     text: "Toute la chaîne de valeur : achats, transport, déchets, déplacements. Avec les catégories qui comptent vraiment pour vous.",
     items: ["Examen des quinze catégories", "Collecte auprès des contributeurs", "Plan de réduction priorisé"],
+    deliverables: [
+      "Tout le bilan essentiel",
+      "Les quinze catégories du Scope 3 examinées, les significatives calculées",
+      "La collecte auprès de vos fournisseurs et sous-traitants",
+      "Un plan de réduction priorisé",
+      "Des réponses argumentées aux questionnaires de vos clients",
+    ],
     href: "/solutions#chaine-de-valeur",
     featured: true,
     badge: "Le plus complet",
@@ -46,10 +69,18 @@ export const plans: Plan[] = [
   {
     id: "macf",
     name: "Accompagnement MACF",
+    short: "MACF",
     scope: "Export vers l’UE",
     forWho: "Transmettre des données fiables à votre client européen.",
+    forYou: "Vous exportez vers l’Union européenne des produits concernés par le MACF, et votre importateur vous demande vos données.",
     text: "Pour les marchandises concernées par le CBAM : les données de production à transmettre à votre client européen.",
     items: ["Analyse des produits concernés", "Données de production et intrants", "Dossier technique"],
+    deliverables: [
+      "La liste de vos produits concernés, par code douanier",
+      "Les émissions de chaque produit, calculées à l’installation",
+      "Vos données de production et d’intrants, contrôlées",
+      "Le dossier technique à remettre à votre client européen",
+    ],
     href: "/solutions#cbam",
     subject: 2,
   },
@@ -96,6 +127,27 @@ export const comparisonGroups: { title: string; rows: { label: string; cells: [C
     ],
   },
 ];
+
+/* What every formula includes: said once, not repeated in each column. */
+export const included = [
+  { title: "Un cadrage", text: "Le périmètre, la période et les données à réunir, fixés avec vous avant de commencer." },
+  { title: "Une collecte guidée", text: "Site par site, chaque contributeur sait quoi fournir et pour quand." },
+  { title: "Un contrôle avant calcul", text: "Doublons, unités, écarts : les données sont vérifiées avant d’entrer dans le bilan." },
+  { title: "Un calcul traçable", text: "Facteurs, sources et hypothèses écrits noir sur blanc, prêts pour une relecture." },
+  { title: "Un consultant à chaque étape", text: "Un consultant SafePerform suit votre mission, de la collecte à la restitution." },
+  { title: "Une restitution à la direction", text: "Les résultats, leurs limites et les priorités, présentés à ceux qui décident." },
+];
+
+/* The comparison keeps only the rows where the formulas differ; the rest is in `included`. */
+export const differences = comparisonGroups
+  .map((group) => ({ ...group, rows: group.rows.filter((row) => !row.cells.every((cell) => cell === true)) }))
+  .filter((group) => group.rows.length > 0);
+
+/* How a mission starts: from the first call to the written proposal (steps 1 and 2 of lib/steps.ts). */
+export const start = {
+  title: "Du premier appel à la proposition",
+  lead: "Vous savez ce que vous payez avant de vous engager.",
+};
 
 export type Option = { id: string; name: string; text: string };
 

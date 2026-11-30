@@ -126,6 +126,23 @@
     }
   }
 
+  /* The dashboard and its cards sit on a calm panel, not on a photograph (v13). */
+  .hero-backdrop {
+    background: var(--paper-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-backdrop::after {
+    display: none;
+  }
+
+  /* A text header that opens on its content (the offers page). */
+  .page-head.is-wide .page-head-grid {
+    max-width: 66rem;
+  }
+
   /* ---------- Real screens ---------- */
   .screen {
     display: block;
@@ -370,14 +387,6 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
     }
-  }
-
-  /* Under the offers: one quiet link to the full comparison, no boxed sentence. */
-  .offers-more {
-    justify-content: flex-start;
-    margin-top: 1.5rem;
-    padding: 0;
-    box-shadow: none;
   }
 
   /* ---------- Questions: Q./R., all open, never an accordion ---------- */

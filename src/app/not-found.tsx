@@ -1,12 +1,9 @@
 import Link from "next/link";
-import { Ambiance } from "@/components/ambiance";
 
 export default function NotFound() {
   return (
     <main id="main" className="page not-found">
-      {/* A field in motion: the page you looked for has moved on. */}
-      <Ambiance name="champ" className="not-found-amb" eager />
-      <div className="wrap not-found-inner" data-reveal="rise">
+      <div className="wrap not-found-inner">
         <p className="not-found-code readout" aria-hidden="true">
           404
         </p>

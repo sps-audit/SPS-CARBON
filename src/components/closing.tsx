@@ -45,7 +45,7 @@ export function Closing({
             )}
           </div>
         </div>
-        <Plate ambiance="jade" sizes="(max-width: 1000px) 100vw, 640px" className="closing-plate">
+        <Plate className="closing-plate">
           <Bezel className="closing-card">
             <p className="pf-kicker">
               {fx.kicker} <span>{fx.aside}</span>

@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Focus } from "@/components/focus";
 import { OfferBuilder } from "@/components/offer-builder";
 import { PageHead } from "@/components/page-head";
+import { PlanColumns } from "@/components/plan-columns";
 import { PlanCompare } from "@/components/plan-compare";
-import { comparisonGroups, options, plans, priceDrivers, type Cell } from "@/lib/offers";
+import { differences, included, options, plans, priceDrivers, start, type Cell } from "@/lib/offers";
+import { steps } from "@/lib/steps";
 import { shareMetadata } from "@/lib/share";
 
 const title = "Offres | SPS-CARBON";
 const description =
-  "Bilan essentiel (Scopes 1 et 2), bilan complet (Scopes 1, 2 et 3) ou accompagnement MACF : comparez les formules SPS-CARBON, ajoutez des options et composez votre périmètre.";
+  "Bilan essentiel (Scopes 1 et 2), bilan complet (Scopes 1, 2 et 3) ou accompagnement MACF : ce que chaque formule vous apporte, ce qui est inclus partout, et comment se fixe le prix.";
 
 export const metadata: Metadata = { title, description, ...shareMetadata(title, description, "offres") };
+
+/*
+ * /offres (v13, 30 Nov 2026): the page answers a buyer's questions in the
+ * order they come. Which formula is for me (the three columns), what comes
+ * with every formula (said once), where they differ (only the rows that
+ * differ), what can be added, how a mission starts and how the price is set,
+ * then a short guide for the undecided and the last questions.
+ */
 
 /* Questions on the offers, as Q./R., all open (never an accordion). Answers describe the service. */
 const questions = [
@@ -53,138 +62,108 @@ function Mark({ cell }: { cell: Cell }) {
   return <span className="pt-note">{cell}</span>;
 }
 
-function Head({ id, title, lead }: { id: string; title: string; lead: string }) {
+function Head({ id, title, lead }: { id: string; title: string; lead?: string }) {
   return (
-    <div className="head is-split">
-      <Focus className="t-h2" id={id}>
+    <div className={`head ${lead ? "is-split" : ""}`}>
+      <h2 className="t-h2" id={id}>
         {title}
-      </Focus>
-      <p className="t-lead" data-reveal="rise">
-        {lead}
-      </p>
+      </h2>
+      {lead && <p className="t-lead">{lead}</p>}
     </div>
   );
 }
 
 export default function OffresPage() {
   return (
-    <main id="main" className="page">
+    <main id="main" className="page offers-page">
       <PageHead
         crumb="Offres"
-        title="Trouvez la formule qui vous convient"
-        lead="Trois formules, des options selon votre besoin, une proposition chiffrée après le cadrage."
-        instrument="offres"
+        title="Trois formules, selon ce que vous devez mesurer"
+        lead="Chacune commence par un cadrage, est menée avec nos consultants et se termine par un bilan que votre direction peut présenter et défendre."
+        wide
       >
         <div className="page-head-actions">
-          <Link className="btn" href="#composer">
-            Composer mon périmètre
+          <Link className="btn" href="/contact">
+            Demander un cadrage
           </Link>
-          <Link className="link" href="#comparer">
-            Comparer les formules
+          <Link className="link" href="#composer">
+            Trouver ma formule en trois questions
           </Link>
         </div>
       </PageHead>
 
-      <section className="chapter s-tint" id="formules" aria-labelledby="plans-title">
+      <section className="chapter is-tight offers-plans" id="formules" aria-label="Les formules">
         <div className="wrap">
-          <Head
-            id="plans-title"
-            title="Trois formules"
-            lead="Chaque mission démarre par un cadrage. Le prix dépend de vos sites, de vos données et des livrables attendus."
-          />
-          <div className="offer-cards" data-reveal="stagger">
-            {plans.map((plan) => (
-              <article key={plan.id} className={`offer-card spot ${plan.featured ? "is-featured" : ""}`}>
-                <div className="offer-top">
-                  <span className="offer-scope">{plan.scope}</span>
-                  {plan.badge && <span className="offer-badge">{plan.badge}</span>}
-                </div>
-                <h3 className="t-h3">{plan.name}</h3>
-                <p className="offer-for">{plan.forWho}</p>
-                <p>{plan.text}</p>
-                <ul className="check-list">
-                  {plan.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <div className="offer-actions">
-                  <Link href={`/contact?sujet=${plan.subject}`} className={`btn btn-small ${plan.featured ? "" : "btn-quiet"}`}>
-                    Choisir cette formule
-                  </Link>
-                  <Link href={plan.href} className="link" aria-label={`En savoir plus : ${plan.name}`}>
-                    En savoir plus
-                  </Link>
-                </div>
-              </article>
+          <PlanColumns />
+        </div>
+      </section>
+
+      <section className="chapter s-tint" id="inclus" aria-labelledby="included-title">
+        <div className="wrap">
+          <Head id="included-title" title="Dans chaque formule" lead="Ce socle ne change pas d’une formule à l’autre." />
+          <ul className="included">
+            {included.map((item) => (
+              <li key={item.title}>
+                <span className="included-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="m5 12 4 4L19 6" />
+                  </svg>
+                </span>
+                <strong>{item.title}</strong>
+                <span>{item.text}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       <section className="chapter" id="comparer" aria-labelledby="compare-plans-title">
         <div className="wrap">
-          <Head
-            id="compare-plans-title"
-            title="Comparer les formules"
-            lead="Ce que chaque formule mesure, la méthode appliquée, les documents que vous recevez et l’accompagnement prévu."
-          />
-          <PlanCompare names={plans.map((plan) => plan.name)} featured={Math.max(0, plans.findIndex((plan) => plan.featured))}>
-          <div className="plan-table-wrap" data-reveal="rise">
-            <table className="plan-table">
-              <caption className="sr-only">Comparaison des trois formules SPS-CARBON</caption>
-              <thead>
-                <tr>
-                  <td />
-                  {plans.map((plan) => (
-                    <th scope="col" key={plan.id} className={plan.featured ? "is-featured" : ""}>
-                      <strong>{plan.name}</strong>
-                      <small>{plan.scope}</small>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              {comparisonGroups.map((group) => (
-                <tbody key={group.title}>
-                  <tr className="pt-group">
-                    <th scope="colgroup" colSpan={4}>
-                      <span>{group.title}</span>
-                    </th>
+          <Head id="compare-plans-title" title="Ce qui change d’une formule à l’autre" />
+          <PlanCompare names={plans.map((plan) => plan.short)} featured={Math.max(0, plans.findIndex((plan) => plan.featured))}>
+            <div className="plan-table-wrap">
+              <table className="plan-table">
+                <caption className="sr-only">Différences entre les trois formules SPS-CARBON</caption>
+                <thead>
+                  <tr>
+                    <td />
+                    {plans.map((plan) => (
+                      <th scope="col" key={plan.id} className={plan.featured ? "is-featured" : ""}>
+                        <strong>{plan.name}</strong>
+                        <small>{plan.scope}</small>
+                      </th>
+                    ))}
                   </tr>
-                  {group.rows.map((row) => (
-                    <tr key={row.label}>
-                      <th scope="row">{row.label}</th>
-                      {row.cells.map((cell, n) => (
-                        <td key={n} className={plans[n].featured ? "is-featured" : ""}>
-                          <Mark cell={cell} />
-                        </td>
-                      ))}
+                </thead>
+                {differences.map((group) => (
+                  <tbody key={group.title}>
+                    <tr className="pt-group">
+                      <th scope="colgroup" colSpan={4}>
+                        {group.title}
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              ))}
-              <tfoot>
-                <tr>
-                  <td />
-                  {plans.map((plan) => (
-                    <td key={plan.id} className={plan.featured ? "is-featured" : ""}>
-                      <Link href={`/contact?sujet=${plan.subject}`} className="link">
-                        Demander une proposition
-                      </Link>
-                    </td>
-                  ))}
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+                    {group.rows.map((row) => (
+                      <tr key={row.label}>
+                        <th scope="row">{row.label}</th>
+                        {row.cells.map((cell, n) => (
+                          <td key={n} className={plans[n].featured ? "is-featured" : ""}>
+                            <Mark cell={cell} />
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+            </div>
           </PlanCompare>
-          <p className="plan-scroll-hint">Faites glisser le tableau pour voir les trois formules.</p>
         </div>
       </section>
 
       <section className="chapter s-tint" id="options" aria-labelledby="options-title">
         <div className="wrap">
-          <Head id="options-title" title="Des options selon votre besoin" lead="À ajouter à n’importe quelle formule, au moment du cadrage ou plus tard." />
-          <ul className="option-grid" data-reveal="stagger">
+          <Head id="options-title" title="Des options, à ajouter à n’importe quelle formule" />
+          <ul className="option-list">
             {options.map((option) => (
               <li key={option.id}>
                 <h3>{option.name}</h3>
@@ -195,38 +174,52 @@ export default function OffresPage() {
         </div>
       </section>
 
-      <section className="chapter" id="composer" aria-labelledby="builder-title">
-        <div className="wrap">
-          <Head
-            id="builder-title"
-            title="Composez votre périmètre"
-            lead="Trois questions, quelques options : la formule adaptée s’affiche, avec une demande déjà rédigée pour notre équipe."
-          />
-          <div data-reveal="rise">
-            <OfferBuilder />
+      <section className="chapter" id="prix" aria-labelledby="price-title">
+        <div className="wrap start-grid">
+          <div>
+            <Head id="price-title" title={start.title} lead={start.lead} />
+            <ol className="start-steps">
+              {steps.slice(0, 2).map((step, n) => (
+                <li key={step.title}>
+                  <span className="start-n" aria-hidden="true">
+                    {n + 1}
+                  </span>
+                  <strong>{step.title}</strong>
+                  <span>{step.get}</span>
+                </li>
+              ))}
+              <li>
+                <span className="start-n" aria-hidden="true">
+                  3
+                </span>
+                <strong>La mission démarre</strong>
+                <span>Sur la plateforme, avec vos contributeurs et votre consultant.</span>
+              </li>
+            </ol>
+          </div>
+          <div className="price-panel">
+            <p className="price-panel-title">La proposition dépend de quatre éléments</p>
+            <dl>
+              {priceDrivers.map((driver) => (
+                <div key={driver.title}>
+                  <dt>{driver.title}</dt>
+                  <dd>{driver.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="price-panel-note">Aucun abonnement n’est vendu sur ce site.</p>
           </div>
         </div>
       </section>
 
-      <section className="chapter s-tint" id="prix" aria-labelledby="price-title">
-        <div className="wrap trust-grid">
-          <div className="head">
-            <Focus className="t-h2" id="price-title">
-              Comment est fixé le prix
-            </Focus>
-            <p className="t-lead" data-reveal="rise">
-              Quatre éléments déterminent la proposition. Vous la recevez après le cadrage, détaillée ligne par ligne. Aucun
-              abonnement n’est vendu sur ce site.
-            </p>
-          </div>
-          <dl className="spec" data-reveal="stagger">
-            {priceDrivers.map((driver) => (
-              <div key={driver.title}>
-                <dt>{driver.title}</dt>
-                <dd>{driver.text}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className="chapter s-tint" id="composer" aria-labelledby="builder-title">
+        <div className="wrap">
+          <Head
+            id="builder-title"
+            title="Vous hésitez ? Trois questions suffisent"
+            lead="La formule adaptée s’affiche, avec une demande déjà rédigée pour notre équipe."
+          />
+          <OfferBuilder />
         </div>
       </section>
 

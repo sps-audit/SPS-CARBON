@@ -4,35 +4,45 @@ import { PageInstrument, type InstrumentName } from "./page-instruments";
 import { SafeperformLogo } from "./safeperform-logo";
 import { Plate, Bezel } from "./plate";
 import { Screen } from "./screen";
-import { pageAmbiance } from "@/lib/ambiance";
 import { pageScreens, screens } from "@/lib/screens";
 import { plateEdge } from "@/lib/plates";
 
+/* The line written under each page's panel, never on it. */
+const panelNotes: Record<InstrumentName, string> = {
+  plateforme: "Collecte, contrôle et calcul dans un seul espace",
+  solutions: "Trois parcours, toujours précédés d’un cadrage",
+  methodologie: "Chaque tonne remonte à sa source",
+  cabinet: "El Jadida, au plus près de vos sites",
+  contact: "Un premier échange, sans engagement",
+  offres: "Une proposition chiffrée après le cadrage",
+};
+
 /*
  * One header for every inner page: breadcrumb, a still title, the lead,
- * optional actions or a status line, and the page's plate (the "planches"
- * method of the home page, docs/design/website-v9-planches.md). Since v12
- * (30 Nov 2026) the header stands on petrol, and the platform, solutions,
- * offers and method pages show a real screen of the platform on their plate
+ * optional actions or a status line, and the page's panel. The platform,
+ * solutions and method pages show a real screen of the platform there
  * (src/lib/screens.ts); the firm and contact pages keep their own fragment.
- * Legal pages pass no instrument and get a quieter, text-only header on paper.
+ * Pages that pass no instrument (offers, legal pages) get a text header:
+ * `wide` gives it the full measure for a page that opens on its content.
  */
 export function PageHead({
   crumb,
   title,
   lead,
   instrument,
+  wide = false,
   children,
 }: {
   crumb: string;
   title: string;
   lead: string;
   instrument?: InstrumentName;
+  wide?: boolean;
   children?: ReactNode;
 }) {
   const screen = instrument ? pageScreens[instrument] : undefined;
   return (
-    <header className={`page-head ${instrument ? "" : "is-plain"}`}>
+    <header className={`page-head ${instrument ? "" : "is-plain"} ${wide ? "is-wide" : ""}`}>
       <div className="wrap page-head-grid">
         <div className="page-head-copy">
           <nav className="crumbs" aria-label="Fil d’Ariane">
@@ -52,30 +62,17 @@ export function PageHead({
         {instrument && (
           <div className="page-head-visual">
             {screen ? (
-              /* The page's plate holding a real screen of the platform, under the bezel. */
-              <Plate
-                ambiance={pageAmbiance[instrument].name}
-                sizes="(max-width: 1000px) 90vw, 640px"
-                demo
-                demoLabel={plateEdge.demoCase}
-                className="head-plate is-screen"
-              >
+              <Plate demo demoLabel={plateEdge.demoCase} className="head-plate is-screen">
                 <Bezel className="capture-bezel">
                   <Screen id={screen} sizes="(max-width: 1000px) 86vw, 600px" eager />
                 </Bezel>
               </Plate>
             ) : (
-              /* The page's plate: its image, the fragment under the bezel. */
-              <Plate
-                ambiance={pageAmbiance[instrument].name}
-                shape="haut"
-                sizes="(max-width: 1000px) 90vw, 560px"
-                className="head-plate"
-              >
+              <Plate className="head-plate">
                 <PageInstrument name={instrument} />
               </Plate>
             )}
-            <p className="plate-caption">{screen ? screens[screen].label : pageAmbiance[instrument].note}</p>
+            <p className="plate-caption">{screen ? screens[screen].label : panelNotes[instrument]}</p>
           </div>
         )}
       </div>

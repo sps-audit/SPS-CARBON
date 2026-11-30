@@ -9,8 +9,8 @@ import { AuthTabs, type AuthRoute } from "./auth-tabs";
 
 /*
  * A focused frame for the sign-in and account pages: no site navigation and
- * no footer call. The backdrop fills the window, light travels slowly over
- * it, and the form sits in the middle on frosted glass.
+ * no footer call. A calm page in the site’s paper,
+ * and the form in the middle on its card.
  *
  * The frame is mounted once for both pages (see site-frame.tsx), so switching
  * between "Connexion" and "Créer un espace" keeps the backdrop, the card and

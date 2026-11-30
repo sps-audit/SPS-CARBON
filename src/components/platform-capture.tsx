@@ -4,10 +4,9 @@ import { useState } from "react";
 import { Plate, Bezel } from "./plate";
 import { captures, type CaptureId } from "@/lib/demo-case";
 import { plateEdge } from "@/lib/plates";
-import type { AmbianceName } from "@/lib/ambiance";
 
 /*
- * The real platform on a plate (24 Nov 2026): captures of SPS-CARBON itself,
+ * The real platform on a panel (24 Nov 2026): captures of SPS-CARBON itself,
  * taken at twice the pixel density from the platform's demonstration, never
  * redrawn. The light and dark captures follow the site's theme; only the one
  * shown is downloaded (both are lazy, the hidden one never enters the screen).
@@ -27,12 +26,10 @@ export function Shot({ id, theme, alt, sizes }: { id: CaptureId; theme: "clair" 
 
 export function PlatformCapture({
   tabs = false,
-  ambiance = "lumiere",
   sizes = "(max-width: 1000px) 100vw, 1100px",
   className = "",
 }: {
   tabs?: boolean;
-  ambiance?: AmbianceName;
   sizes?: string;
   className?: string;
 }) {
@@ -49,7 +46,7 @@ export function PlatformCapture({
           ))}
         </div>
       )}
-      <Plate ambiance={ambiance} sizes={sizes} demo demoLabel={plateEdge.demoCase} className="capture-plate">
+      <Plate demo demoLabel={plateEdge.demoCase} className="capture-plate">
         <Bezel className="capture-bezel">
           {list.map((c) => (
             <div key={c.id} className="capture-frame" hidden={c.id !== shown}>

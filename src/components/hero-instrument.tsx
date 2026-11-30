@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
-import { Ambiance } from "./ambiance";
 import { Focus } from "./focus";
 import { Reading } from "./reading";
 import { demoCase, demoChecks, demoLine, demoActions, platformDemo } from "@/lib/demo-case";
@@ -116,10 +115,8 @@ export function HeroInstrument() {
       </div>
 
       <div className="hero-stage" ref={stage}>
-        {/* The glass is set on a field of soft green: the frost reads as glass. */}
-        <div className="hero-backdrop">
-          <Ambiance name="voile" eager sizes="(max-width: 900px) 100vw, 1320px" />
-        </div>
+        {/* The dashboard and its cards sit on a calm panel (v13: no photograph). */}
+        <div className="hero-backdrop" />
         <div className="hero-deck" aria-hidden="true">
           <div className="hero-deck-glass" data-reveal="scan" style={{ ["--scan-delay" as string]: "380ms" }}>
             <div className="hd-side">
