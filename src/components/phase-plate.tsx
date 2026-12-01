@@ -1,55 +1,37 @@
-import { Plate, Bezel } from "./plate";
 import { steps } from "@/lib/steps";
 import { phasePlate as pp } from "@/lib/plates";
 
 /*
- * Home, "Comment se déroule une mission": the five steps as stacked phase
- * cards on the palest plate. Each card says where it sits ("Étape 2 sur 5"),
- * shows the same five-point track with its own point lit (viridian: where you
- * are), what the client brings and receives, and what comes next. No
- * durations: the calendar is fixed during the scoping call.
+ * Home, "Comment se déroule une mission": the five steps as a ledger, the
+ * platform's reading style (v14, 1 Dec 2026): one row per step, named columns
+ * for what the client brings and what they receive, hairlines between rows.
+ * No card, no shadow. No durations: the calendar is fixed during the scoping call.
  */
 export function PhasePlate() {
-  const total = steps.length;
   return (
-    <Plate className="phase-plate">
-      <ol className="phase-stack">
+    <table className="schedule">
+      <caption className="sr-only">Les cinq étapes d’une mission SPS-CARBON</caption>
+      <thead>
+        <tr>
+          <th scope="col">Étape</th>
+          <th scope="col">{pp.give}</th>
+          <th scope="col">{pp.get}</th>
+        </tr>
+      </thead>
+      <tbody>
         {steps.map((step, n) => (
-          <Bezel as="li" key={step.title} className="phase">
-            <p className="phase-k">
-              {pp.step(n + 1, total)}
-            </p>
-            <h3 className="phase-title">{step.title}</h3>
-            <ol className="phase-track" aria-hidden="true">
-              {steps.map((s, k) => (
-                <li key={s.title} className={k < n ? "is-done" : k === n ? "is-here" : ""}>
-                  <i />
-                  <span>{s.title}</span>
-                </li>
-              ))}
-            </ol>
-            <dl className="phase-io">
-              <div>
-                <dt>{pp.give}</dt>
-                <dd>{step.give}</dd>
-              </div>
-              <div>
-                <dt>{pp.get}</dt>
-                <dd>{step.get}</dd>
-              </div>
-            </dl>
-            <p className="phase-foot">
-              {n < total - 1 ? (
-                <>
-                  <span>{pp.next}</span> {steps[n + 1].title}
-                </>
-              ) : (
-                pp.last
-              )}
-            </p>
-          </Bezel>
+          <tr key={step.title}>
+            <th scope="row">
+              <span className="schedule-n" aria-hidden="true">
+                {String(n + 1).padStart(2, "0")}
+              </span>
+              {step.title}
+            </th>
+            <td data-label={pp.give}>{step.give}</td>
+            <td data-label={pp.get}>{step.get}</td>
+          </tr>
         ))}
-      </ol>
-    </Plate>
+      </tbody>
+    </table>
   );
 }

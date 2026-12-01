@@ -1,0 +1,433 @@
+/*
+ * The ledger (v14, 1 Dec 2026): no "windows". The user found the floating white
+ * cards with shadows generated-looking and asked for another idea across the
+ * whole site. The answer is the platform's own reading style, already approved
+ * there (22 Nov 2026): content sits on the page between hairlines, a block opens
+ * with a 2 px rule, lists are ledgers with named columns, screens are shown flat
+ * with one fine border. No card, no drop shadow, no tinted box behind content.
+ * The site and the platform now read as one product. Rules: docs/design/sps-style.md.
+ * Last file of the last layer: it settles the finish over everything before it.
+ * Kept on purpose: the hero's glass dashboard (restored by the user on 18 Nov),
+ * the header bar and its drop-down menu, form controls.
+ */
+
+@layer direction {
+  /* ---------- Panels: the product sits on the page ---------- */
+  .plate-face {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .plate .plate-body {
+    padding: 0;
+  }
+
+  .plate .plate-face,
+  .showcase-plate .plate-face,
+  .head-plate .plate-face {
+    min-height: 0;
+  }
+
+  .showcase-stage,
+  .showcase-plate,
+  .showcase-plate .plate-face,
+  .showcase-plate .plate-body {
+    height: auto;
+  }
+
+  .showcase-plate .plate-body {
+    display: block;
+  }
+
+  /* The "fictional company" chip becomes a caption line above the screen. */
+  .plate-edge {
+    position: static;
+    margin: 0 0 0.75rem;
+  }
+
+  .plate-edge .demo-chip {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ink-3);
+    font-size: var(--t-meta);
+  }
+
+  /* A frame around a product piece: nothing but what it holds. */
+  .bezel-card {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* Real screens: flat, one fine border, the corners of the platform's windows. */
+  .capture-bezel .bezel-card,
+  .why-screen-frame,
+  .gallery-frame,
+  .screens-frame {
+    overflow: hidden;
+    border-radius: var(--r-s);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line-2);
+  }
+
+  /* ---------- Home: the five modules ---------- */
+  .showcase {
+    align-items: start;
+  }
+
+  .showcase-sheet {
+    gap: 1.75rem;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .showcase-sheet::before {
+    display: none;
+  }
+
+  .showcase-keys {
+    gap: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .key {
+    min-height: 3.25rem;
+    padding: 0 0.25rem 0 0.9rem;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -1px 0 var(--line);
+    color: var(--ink-2);
+    font-size: var(--t-body);
+  }
+
+  /* Where you are: a viridian edge, the row in full ink. */
+  .key[aria-selected="true"] {
+    background: none;
+    box-shadow: inset 3px 0 0 var(--signal-fill), inset 0 -1px 0 var(--line);
+    color: var(--ink);
+    font-weight: 620;
+  }
+
+  .showcase-caption {
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* ---------- Home: why SPS-CARBON ---------- */
+  .why-ui,
+  .why-map {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .why-ui-head {
+    padding: 0 0 0.85rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .why-review {
+    gap: 0;
+  }
+
+  .why-review li {
+    padding: 0.95rem 0;
+    border-radius: 0;
+    background: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .why-review-comment {
+    margin-top: 1.1rem;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 2px 0 0 var(--line-3);
+  }
+
+  .why-map {
+    border-top: 2px solid var(--ink);
+    padding-top: 0.5rem;
+  }
+
+  /* ---------- The demonstration ---------- */
+  .board-legend {
+    border-top: 2px solid var(--ink);
+  }
+
+  /* ---------- The mission: one row per step ---------- */
+  .schedule {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid var(--ink);
+    font-size: var(--t-small);
+  }
+
+  .schedule th,
+  .schedule td {
+    padding: 1.15rem 1.5rem 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .schedule thead th {
+    padding-block: 0.8rem;
+    color: var(--ink-3);
+    font-size: var(--t-meta);
+    font-weight: 640;
+    letter-spacing: 0.02em;
+  }
+
+  .schedule tbody th {
+    width: 30%;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 660;
+    font-stretch: 104%;
+  }
+
+  .schedule td {
+    color: var(--ink-2);
+  }
+
+  .schedule-n {
+    display: inline-block;
+    min-width: 2.2rem;
+    color: var(--signal);
+    font-family: var(--font);
+    font-size: var(--t-meta);
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 760px) {
+    .schedule thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .schedule tr,
+    .schedule th,
+    .schedule td {
+      display: block;
+    }
+
+    .schedule tr {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .schedule th,
+    .schedule td {
+      width: auto !important;
+      padding: 0.25rem 0;
+      border: 0;
+    }
+
+    .schedule td::before {
+      content: attr(data-label) " · ";
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+  }
+
+  /* ---------- The close ---------- */
+  .closing-ledger {
+    width: 100%;
+  }
+
+  .closing-ledger .pf-kicker {
+    flex-wrap: wrap;
+    gap: 0.15rem 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--ink);
+    margin: 0;
+  }
+
+  .closing-ledger .pf-kicker span {
+    text-align: left;
+  }
+
+  .closing-list {
+    border-top: 0;
+  }
+
+  .page-closing,
+  html[data-theme="dark"] .page-closing,
+  html:not([data-theme="dark"]) .page-closing {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 2px solid var(--ink);
+  }
+
+  /* ---------- Offers ---------- */
+  .plans {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 2px solid var(--ink);
+    overflow: visible;
+  }
+
+  .plan.is-featured {
+    background: none;
+  }
+
+  .plan-inner {
+    padding: 1.5rem clamp(1rem, 0.5rem + 1.5vw, 2rem) 0;
+  }
+
+  .plan:first-child .plan-inner {
+    padding-left: 0;
+  }
+
+  .plan:last-child .plan-inner {
+    padding-right: 0;
+  }
+
+  @media (max-width: 960px) {
+    .plan .plan-inner {
+      padding: 1.5rem 0 1.75rem;
+    }
+  }
+
+  .plan-table-wrap {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 2px solid var(--ink);
+  }
+
+  .plan-table .pt-group th {
+    background: none;
+  }
+
+  .plan-table .is-featured {
+    background: none;
+  }
+
+  .plan-table th:first-child {
+    padding-left: 0;
+  }
+
+  .option-list {
+    gap: 0 var(--col-gap);
+  }
+
+  .option-list li {
+    padding: 1.1rem 0 1.3rem;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .price-panel {
+    padding: 0.9rem 0 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 2px solid var(--ink);
+  }
+
+  .builder-result,
+  .builder-result.is-ready {
+    padding: 1.1rem 0 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 2px solid var(--ink);
+  }
+
+  .builder-result.is-ready {
+    border-top-color: var(--signal-fill);
+  }
+
+  .builder-hint {
+    padding: 0 0 0 0.9rem;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 2px 0 0 var(--check-fill);
+  }
+
+  /* ---------- Questions, status lines ---------- */
+  .faq-ask {
+    padding: 1rem 0 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .page-status {
+    padding: 0.9rem 0 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 1px solid var(--line-2);
+  }
+
+  /* ---------- Inner pages ---------- */
+  .pi-steps li {
+    padding: 0.8rem 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -1px 0 var(--line);
+  }
+
+  .deliv-doc,
+  .scope-chain,
+  .cab-trades,
+  .cab-trade,
+  .cab-sectors li,
+  .cab-values > div,
+  .cab-contacts article,
+  .cab-person,
+  .contact-form {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .deliv-doc,
+  .cab-trade,
+  .cab-values > div,
+  .cab-contacts article,
+  .cab-person {
+    padding-inline: 0;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .cab-sectors li {
+    padding-inline: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .scope-chain,
+  .cab-trades,
+  .contact-form {
+    padding-inline: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .scope-link.is-on {
+    box-shadow: inset 0 0 0 1.5px var(--lane);
+  }
+}

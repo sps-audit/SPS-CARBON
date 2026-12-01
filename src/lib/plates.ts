@@ -96,13 +96,10 @@ export const firstExchange = {
   note: "Quelques lignes suffisent pour ce premier contact.",
 };
 
-/* The mission as stacked phase cards. */
+/* The mission as a ledger (components/phase-plate.tsx). */
 export const phasePlate = {
   title: "Comment se déroule une mission",
   lead: "Du premier échange au suivi annuel : à chaque étape, ce que vous apportez et ce que vous recevez.",
-  step: (n: number, total: number) => `Étape ${n} sur ${total}`,
   give: "Vous apportez",
   get: "Vous recevez",
-  next: "Ensuite",
-  last: "Le bilan suivant reprend la même méthode.",
 };

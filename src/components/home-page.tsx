@@ -129,16 +129,14 @@ export function HomePage() {
       </section>
 
       <section className="chapter s-tint phase-chapter" id="deroulement" aria-labelledby="process-title">
-        <div className="wrap phase-grid">
-          <div className="phase-side">
+        <div className="wrap">
+          <div className="head is-split">
             <h2 className="t-h2" id="process-title">
               {phasePlate.title}
             </h2>
             <p className="t-lead">{phasePlate.lead}</p>
           </div>
-          <div data-reveal="rise">
-            <PhasePlate />
-          </div>
+          <PhasePlate />
         </div>
       </section>
 

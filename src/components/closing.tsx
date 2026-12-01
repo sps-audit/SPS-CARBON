@@ -1,14 +1,11 @@
 import Link from "next/link";
-import { Plate, Bezel } from "./plate";
 import { firstExchange as fx } from "@/lib/plates";
 
 /*
- * The close of every page (24 Nov 2026), in the "planches" method: the call is
- * written beside the plate, and the plate (the jade blur, the calmest image of
- * the set) holds one real fragment under the bezel: what to prepare for the
- * first exchange. Nothing moves: no reveal, no drawn line, no travelling light.
- * It adapts to its own width (container query), so the same piece closes the
- * footer and the page ends that bring their own call.
+ * The close of every page: the call, and beside it what to prepare for the
+ * first exchange as a ruled list (v14, 1 Dec 2026: the ledger, no card).
+ * Nothing moves. It adapts to its own width (container query), so the same
+ * piece closes the footer and the page ends that bring their own call.
  */
 export function Closing({
   title,
@@ -45,22 +42,20 @@ export function Closing({
             )}
           </div>
         </div>
-        <Plate className="closing-plate">
-          <Bezel className="closing-card">
-            <p className="pf-kicker">
-              {fx.kicker} <span>{fx.aside}</span>
-            </p>
-            <ol className="closing-list">
-              {fx.items.map((item, n) => (
-                <li key={item}>
-                  <span aria-hidden="true">{String(n + 1).padStart(2, "0")}</span>
-                  {item}
-                </li>
-              ))}
-            </ol>
-            <p className="closing-note">{fx.note}</p>
-          </Bezel>
-        </Plate>
+        <div className="closing-ledger">
+          <p className="pf-kicker">
+            {fx.kicker} <span>{fx.aside}</span>
+          </p>
+          <ol className="closing-list">
+            {fx.items.map((item, n) => (
+              <li key={item}>
+                <span aria-hidden="true">{String(n + 1).padStart(2, "0")}</span>
+                {item}
+              </li>
+            ))}
+          </ol>
+          <p className="closing-note">{fx.note}</p>
+        </div>
       </div>
     </div>
   );

@@ -15,6 +15,7 @@ import "./styles/auth.css";
 import "./styles/motion.css";
 import "./styles/phone.css";
 import "./styles/direction.css";
+import "./styles/ledger.css";
 import { SiteFrame } from "@/components/site-frame";
 import { publicOrigin, shareMetadata } from "@/lib/share";
 import { THEME_BOOT, THEME_COLORS } from "@/lib/theme";
