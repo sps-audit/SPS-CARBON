@@ -30,9 +30,13 @@ Principles behind it (no tricks, no false urgency):
 
 - Pages are light in the light version and dark in the dark version. Dark only in small touches
   in the light version (a button, a mark), never a large band.
-- Surfaces: `--paper` (page), `--paper-2` (a quiet panel), `--surface` (a card that holds content).
-  A panel has one hairline (`--line`), soft corners from the radius tokens, no texture, no photograph.
-- Product pieces (screens, cards) sit on a panel in a frame: opaque, one hairline, one soft shadow.
+- **The ledger, never a window** (1 Dec 2026, the user: floating white cards with shadows look
+  generated). Content sits on the page itself: a block opens with a 2 px rule in the ink, rows
+  are separated by hairlines (`--line`), lists are ledgers with named columns. This is the
+  platform's own reading style (22 Nov 2026), so site and platform read as one product.
+- No card, no drop shadow, no tinted box behind content, no photograph. Real screens are shown
+  flat with one fine border and the corners of the platform's windows (`--r-s`).
+- Kept on purpose: the hero's glass dashboard, the header bar and its drop-down menu, form controls.
 - Colour always means something: viridian = where you are / act; green, amber, red = good, to check,
   problem; scope colours only in charts. No decorative gradient, glow or blurred photograph.
 

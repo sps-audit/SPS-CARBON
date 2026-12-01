@@ -52,6 +52,17 @@ Cloudflare, Anthropic, OpenAI", and chose **clean panels**. The rules are in `sp
   the offers table and finder; they are rewritten in `offers.css`. About 1 900 lines of dead CSS
   (old relevé, sources map, audiences, comparison, specimen cards) are removed.
 
+## v14 (1 Dec 2026): the ledger, and the drop-down menu back
+
+- The user found the floating white cards with shadows "AI-looking and ugly" everywhere on the
+  site (the review card, the ISO card, the map card, cards on photos) and asked for a new idea.
+  The answer is the ledger (`ledger.css`): content on the page between hairlines, 2 px rules to
+  open a block, tables with named columns, screens flat with one fine border. It is the
+  platform's approved reading style, so both products now read alike.
+- The mission is a table (step, what you bring, what you receive); the close is a ruled list.
+- The drop-down menu of the top bar is back, as the user asked (its v9 code, without the removed
+  pages). The direction had flagged it in its 27 Nov review; the user chose to keep it.
+
 ## Files
 
 - `src/app/styles/direction.css`: the review's finish, its own layer, last.
