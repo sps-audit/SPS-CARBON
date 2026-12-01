@@ -13,7 +13,7 @@
 /** The platform's demonstration: the real application, with fictional data kept in the browser. */
 export const platformDemo = {
   /* "?demo": the platform greets a visitor as a demonstration, not as an invited client. */
-  url: "https://sps-carbon-app.vercel.app/#/connexion?demo",
+  url: "/espace/#/connexion?demo", // the platform, on this site's address (vercel.json)
   cta: "Ouvrir la démonstration",
   note: "Sans inscription. Les données restent dans votre navigateur.",
 };

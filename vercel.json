@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/espace",
+      "destination": "/espace/",
+      "permanent": false
+    },
+    {
       "source": "/outils",
       "destination": "/plateforme",
       "permanent": true
@@ -32,9 +37,15 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/espace/:path*",
+      "destination": "https://sps-carbon-app.vercel.app/:path*"
+    }
+  ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!espace/).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",

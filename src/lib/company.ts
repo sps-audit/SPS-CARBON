@@ -16,8 +16,9 @@ export const company = {
   formService: "Web3Forms",
   // Optional booking page (Cal.com, Calendly, Google Agenda…). Empty: hidden.
   bookingUrl: "",
-  // Address of the client application once it is open (for example
-  // "https://app.sps-carbon.ma"). Empty: the sign-in page explains that
-  // client spaces open by invitation during the pilot programme.
-  appUrl: "",
+  // Address of the client application. Since 1 Dec 2026 the platform is served
+  // on this site's own address, under /espace/ (rewrite in vercel.json to the
+  // sps-carbon-app project): one link for the site and the platform.
+  // Empty: the sign-in page explains that client spaces open by invitation.
+  appUrl: "/espace/#/connexion",
 };
