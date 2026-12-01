@@ -13,7 +13,7 @@
 /** The platform's demonstration: the real application, with fictional data kept in the browser. */
 export const platformDemo = {
   /* "?demo": the platform greets a visitor as a demonstration, not as an invited client. */
-  url: "/espace/#/connexion?demo", // the platform, on this site's address (vercel.json)
+  url: "https://espace.carbone.safe-perform.com/#/connexion?demo", // the platform's own address
   cta: "Ouvrir la démonstration",
   note: "Sans inscription. Les données restent dans votre navigateur.",
 };

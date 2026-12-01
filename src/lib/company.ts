@@ -16,9 +16,10 @@ export const company = {
   formService: "Web3Forms",
   // Optional booking page (Cal.com, Calendly, Google Agenda…). Empty: hidden.
   bookingUrl: "",
-  // Address of the client application. Since 1 Dec 2026 the platform is served
-  // on this site's own address, under /espace/ (rewrite in vercel.json to the
-  // sps-carbon-app project): one link for the site and the platform.
+  // Address of the client application (1 Dec 2026). The platform has its own
+  // origin, espace.carbone.safe-perform.com (Vercel project sps-carbon-app), so
+  // the site's scripts never share the browser storage that holds a session;
+  // carbone.safe-perform.com/espace redirects there (vercel.json): one link.
   // Empty: the sign-in page explains that client spaces open by invitation.
-  appUrl: "/espace/#/connexion",
+  appUrl: "https://espace.carbone.safe-perform.com/#/connexion",
 };

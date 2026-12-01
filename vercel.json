@@ -3,7 +3,12 @@
   "redirects": [
     {
       "source": "/espace",
-      "destination": "/espace/",
+      "destination": "https://espace.carbone.safe-perform.com/",
+      "permanent": false
+    },
+    {
+      "source": "/espace/:path*",
+      "destination": "https://espace.carbone.safe-perform.com/:path*",
       "permanent": false
     },
     {
@@ -37,15 +42,9 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/espace/:path*",
-      "destination": "https://sps-carbon-app.vercel.app/:path*"
-    }
-  ],
   "headers": [
     {
-      "source": "/((?!espace/).*)",
+      "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
