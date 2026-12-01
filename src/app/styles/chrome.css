@@ -216,6 +216,15 @@
     color: var(--ink);
   }
 
+  /* The page you are on, at rest: its own soft pill (the gliding mark takes over while a panel is open). */
+  .mega-item > a[aria-current="page"] {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  .mega-nav.is-open .mega-item > a[aria-current="page"]:not(.is-hot) {
+    background: none;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .mega-item > a:hover {
       color: var(--ink);
@@ -231,6 +240,10 @@
     border-radius: 999px;
     background: color-mix(in srgb, var(--ink) 7%, transparent);
     pointer-events: none;
+    transition: opacity var(--d-2) var(--ease);
+  }
+
+  .mega-mark.is-gliding {
     transition:
       transform var(--d-3) var(--ease-out),
       width var(--d-3) var(--ease-out),
@@ -352,29 +365,48 @@
     }
   }
 
+  /* The featured entry: the real thing (a screen of the platform, the firm's logo), then its line. */
   .mega-feature {
     position: relative;
     display: grid;
-    align-content: end;
+    align-content: start;
     gap: 0.4rem;
-    min-height: 15rem;
-    padding: 1.25rem;
-    border-radius: var(--r-l);
-    overflow: hidden;
-    background: var(--night);
-    color: var(--night-ink);
+    padding: 0;
+    color: var(--ink);
     text-decoration: none;
-    isolation: isolate;
+  }
+
+  .mega-visual {
+    display: block;
+    margin-bottom: 0.6rem;
+    overflow: hidden;
+    border-radius: var(--r-s);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line-2);
+  }
+
+  .mega-visual .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .mega-visual.is-logo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: var(--paper-2);
+    --sp-h: 4.5rem;
   }
 
   .mega-feature-kicker {
-    color: var(--night-ink-3);
+    color: var(--ink-3);
     font-size: var(--t-meta);
     font-weight: 560;
   }
 
   .mega-feature strong {
-    font-size: var(--t-large);
+    font-size: var(--t-body);
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.015em;
@@ -384,7 +416,7 @@
     justify-self: start;
     margin-top: 0.5rem;
     padding-bottom: 2px;
-    color: var(--viridian);
+    color: var(--signal);
     font-size: var(--t-small);
     font-weight: 580;
     background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
@@ -395,177 +427,6 @@
     .mega-feature:hover .mega-feature-cta {
       background-size: 100% 1px;
     }
-  }
-
-  /* Small instruments inside the featured entry */
-  .mv {
-    position: absolute;
-    z-index: -1;
-    inset: 1.25rem 1.25rem auto;
-    height: 6.5rem;
-  }
-
-  .mv-screen {
-    display: flex;
-    align-items: flex-end;
-    gap: 6px;
-    padding: 0 4px;
-    border-bottom: 1px solid var(--night-line-2);
-  }
-
-  .mv-screen i {
-    flex: 1;
-    border-radius: 3px 3px 0 0;
-    background: linear-gradient(var(--viridian), rgba(37, 198, 145, 0.35));
-    transform-origin: 50% 100%;
-  }
-
-  .mega-panel.is-active .mv-screen i {
-    animation: mv-bar var(--d-4) var(--ease-out) both;
-    animation-delay: calc(var(--i) * 40ms);
-  }
-
-  @keyframes mv-bar {
-    from {
-      transform: scaleY(0.1);
-    }
-  }
-
-  .mv-rings i {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    border-radius: 50%;
-    border: 1px solid var(--night-line-2);
-    transform: translate(-50%, -50%);
-  }
-
-  .mv-rings i:nth-child(1) {
-    width: 2.25rem;
-    height: 2.25rem;
-    background: var(--viridian);
-    border: 0;
-  }
-
-  .mv-rings i:nth-child(2) {
-    width: 4.5rem;
-    height: 4.5rem;
-  }
-
-  .mv-rings i:nth-child(3) {
-    width: 6.5rem;
-    height: 6.5rem;
-    border-style: dashed;
-  }
-
-  .mv-plans {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .mv-plans span {
-    display: grid;
-    gap: 4px;
-    width: 2.4rem;
-  }
-
-  .mv-plans i {
-    height: 1.05rem;
-    border-radius: 4px;
-    background: rgba(37, 198, 145, 0.3);
-  }
-
-  .mv-plans span:last-child i {
-    background: var(--viridian);
-  }
-
-  .mv-calc {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: var(--t-ui);
-    font-weight: 560;
-  }
-
-  .mv-calc span,
-  .mv-calc strong {
-    padding: 0.45rem 0.6rem;
-    border-radius: 8px;
-    box-shadow: inset 0 0 0 1px var(--night-line-2);
-  }
-
-  .mv-calc strong {
-    background: var(--viridian);
-    color: var(--petrol);
-    box-shadow: none;
-  }
-
-  .mv-calc b {
-    color: var(--night-ink-3);
-    font-weight: 400;
-  }
-
-  .mv-map svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  .mv-map path {
-    fill: none;
-    stroke: var(--night-line-2);
-    stroke-width: 1.5;
-  }
-
-  .mv-map circle {
-    fill: var(--viridian);
-  }
-
-  .mv-sheet {
-    display: grid;
-    align-content: center;
-    gap: 9px;
-    padding: 0 1rem;
-  }
-
-  .mv-sheet i {
-    position: relative;
-    height: 0.55rem;
-    border-radius: 3px;
-    margin-left: 1.4rem;
-    background: var(--night-line-2);
-  }
-
-  .mv-sheet i::before {
-    content: "";
-    position: absolute;
-    left: -1.4rem;
-    top: 50%;
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 3px;
-    transform: translateY(-50%);
-    background: var(--viridian);
-  }
-
-  .mv-sheet i:nth-child(n + 3)::before {
-    background: transparent;
-    box-shadow: inset 0 0 0 1px var(--night-line-2);
-  }
-
-  .mv-steps {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .mv-steps i {
-    width: 0.7rem;
-    height: 0.7rem;
-    border-radius: 50%;
-    background: var(--viridian);
   }
 
   .mega-backdrop {

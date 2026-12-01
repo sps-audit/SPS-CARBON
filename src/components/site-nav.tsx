@@ -2,12 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Screen } from "./screen";
+import { SafeperformLogo } from "./safeperform-logo";
+import type { ScreenId } from "@/lib/screens";
 
 /*
  * Desktop navigation: a gliding indicator and a panel that drops from the
- * header bar for each section, with its contents and a featured entry drawn as
- * a small instrument. Keyboard: focusing a top link opens its panel; Tab
- * continues into the panel; Escape closes.
+ * header bar for each section (the user asked for it back on 1 Dec 2026), with
+ * its contents and a featured entry that shows the real thing: a screen of the
+ * platform, or the firm's logo. Keyboard: focusing a top link opens its panel;
+ * Tab continues into the panel; Escape closes.
  */
 
 type Entry = { label: string; href: string; note?: string };
@@ -18,7 +22,8 @@ type Section = {
   intro: string;
   numbered?: boolean;
   entries: Entry[];
-  feature: { kicker: string; title: string; href: string; cta: string; visual: "screen" | "rings" | "steps" | "map" | "sheet" | "plans" | "calc" };
+  /** The featured entry: a real screen of the platform, or the firm's logo. */
+  feature: { kicker: string; title: string; href: string; cta: string; visual: ScreenId | "cabinet" };
 };
 
 export const navSections: Section[] = [
@@ -34,7 +39,7 @@ export const navSections: Section[] = [
       { label: "Pilotage et plan d’action", href: "/plateforme#pilotage", note: "Des priorités, pas seulement un total" },
       { label: "Méthodologie", href: "/methodologie", note: "Six étapes, GHG Protocol et ISO 14064-1" },
     ],
-    feature: { kicker: "Démonstration", title: "Explorez l’espace client avec des données fictives.", href: "/plateforme#demonstration", cta: "Essayer la démonstration", visual: "screen" },
+    feature: { kicker: "Démonstration", title: "Explorez l’espace client avec des données fictives", href: "/plateforme#demonstration", cta: "Essayer la démonstration", visual: "tableau-de-bord" },
   },
   {
     href: "/solutions",
@@ -48,7 +53,7 @@ export const navSections: Section[] = [
       { label: "Selon votre secteur", href: "/solutions#entreprises", note: "Industrie, services, commerce, export" },
       { label: "Livrables et cadrage", href: "/solutions#livrables", note: "Ce que vous recevez, et quand" },
     ],
-    feature: { kicker: "Livrables", title: "Un rapport, un plan d’action, un dossier prêt à être relu.", href: "/solutions#livrables", cta: "Voir les livrables", visual: "steps" },
+    feature: { kicker: "Livrables", title: "Un rapport, un plan d’action, un dossier prêt à être relu", href: "/solutions#livrables", cta: "Voir les livrables", visual: "rapport-iso" },
   },
   {
     href: "/offres",
@@ -61,7 +66,7 @@ export const navSections: Section[] = [
       { label: "Options", href: "/offres#options", note: "Sites, formation, vérification…" },
       { label: "Comment est fixé le prix", href: "/offres#prix", note: "Quatre éléments, aucun abonnement" },
     ],
-    feature: { kicker: "Configurateur", title: "Composez votre périmètre en trois questions.", href: "/offres#composer", cta: "Composer mon périmètre", visual: "plans" },
+    feature: { kicker: "Configurateur", title: "Composez votre périmètre en trois questions", href: "/offres#composer", cta: "Composer mon périmètre", visual: "plan-reduction" },
   },
   {
     href: "/cabinet",
@@ -75,72 +80,21 @@ export const navSections: Section[] = [
       { label: "Travailler avec vos équipes", href: "/cabinet#collaboration" },
       { label: "Nos engagements", href: "/cabinet#engagements" },
     ],
-    feature: { kicker: "El Jadida, Maroc", title: "Un cabinet marocain, au plus près de vos sites.", href: "/contact", cta: "Nous contacter", visual: "map" },
+    feature: { kicker: "El Jadida, Maroc", title: "Un cabinet marocain, au plus près de vos sites", href: "/contact", cta: "Nous contacter", visual: "cabinet" },
   },
 ];
 
 function Visual({ kind }: { kind: Section["feature"]["visual"] }) {
-  if (kind === "screen")
+  if (kind === "cabinet")
     return (
-      <div className="mv mv-screen">
-        {[52, 70, 46, 84, 64, 90, 58].map((h, i) => (
-          <i key={i} style={{ height: `${h}%`, ["--i" as string]: i }} />
-        ))}
-      </div>
-    );
-  if (kind === "rings")
-    return (
-      <div className="mv mv-rings">
-        <i />
-        <i />
-        <i />
-      </div>
-    );
-  if (kind === "plans")
-    return (
-      <div className="mv mv-plans">
-        {[2, 3, 4].map((n, i) => (
-          <span key={n} style={{ ["--i" as string]: i }}>
-            {Array.from({ length: n }, (_, k) => (
-              <i key={k} />
-            ))}
-          </span>
-        ))}
-      </div>
-    );
-  if (kind === "calc")
-    return (
-      <div className="mv mv-calc">
-        <span>kWh</span>
-        <b>×</b>
-        <span>facteur</span>
-        <b>=</b>
-        <strong>tCO₂e</strong>
-      </div>
-    );
-  if (kind === "steps")
-    return (
-      <div className="mv mv-steps">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <i key={i} style={{ ["--i" as string]: i }} />
-        ))}
-      </div>
-    );
-  if (kind === "map")
-    return (
-      <div className="mv mv-map">
-        <svg viewBox="0 0 120 80">
-          <path d="M8 76 C 30 60, 40 52, 58 40 S 84 18, 112 6" />
-          <circle cx="66" cy="34" r="4" />
-        </svg>
-      </div>
+      <span className="mega-visual is-logo" aria-hidden="true">
+        <SafeperformLogo full />
+      </span>
     );
   return (
-    <div className="mv mv-sheet">
-      {[0, 1, 2, 3].map((i) => (
-        <i key={i} style={{ ["--i" as string]: i }} />
-      ))}
-    </div>
+    <span className="mega-visual" aria-hidden="true">
+      <Screen id={kind} sizes="320px" />
+    </span>
   );
 }
 
@@ -149,15 +103,17 @@ export function SiteNav({ pathname }: { pathname: string }) {
   const [previous, setPrevious] = useState<number | null>(null);
   const [panelHeight, setPanelHeight] = useState(0);
   const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
+  // The mark glides only once the visitor has pointed at a link (never on load).
+  const [glide, setGlide] = useState(false);
   const nav = useRef<HTMLElement>(null);
   const panels = useRef<(HTMLDivElement | null)[]>([]);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const closeTimer = useRef(0);
   const quietFocus = useRef(false);
-  const currentIndex = navSections.findIndex((section) => section.href === pathname);
 
   function show(index: number) {
     window.clearTimeout(closeTimer.current);
+    setGlide(true);
     setPrevious(open);
     setOpen(index);
   }
@@ -167,10 +123,12 @@ export function SiteNav({ pathname }: { pathname: string }) {
   }
 
   // Indicator follows the open item, rests on the current page. Measured again
-  // once the web font has loaded and whenever the window is resized.
+  // whenever the links or the bar change size (a web font arriving late widens
+  // the links after the first measure), and once the fonts are ready.
   useEffect(() => {
     const measure = () => {
-      const index = open ?? (currentIndex >= 0 ? currentIndex : null);
+      // Only while a panel is open: at rest the current page is marked by CSS, with no measure to go stale.
+      const index = open;
       const link = index !== null ? links.current[index] : null;
       // Measured against the header bar, which also positions the panels.
       const host = nav.current?.closest<HTMLElement>(".site-header-inner") ?? null;
@@ -185,12 +143,16 @@ export function SiteNav({ pathname }: { pathname: string }) {
     measure();
     let alive = true;
     document.fonts?.ready.then(() => alive && measure());
+    const watched = [nav.current, nav.current?.closest(".site-header-inner")].filter((el): el is HTMLElement => el instanceof HTMLElement);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => measure());
+    watched.forEach((el) => observer?.observe(el));
     window.addEventListener("resize", measure);
     return () => {
       alive = false;
+      observer?.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, [open, currentIndex]);
+  }, [open]);
 
   useEffect(() => {
     if (open === null) return;
@@ -285,10 +247,11 @@ export function SiteNav({ pathname }: { pathname: string }) {
             </div>
           </div>
         ))}
+        {/* Shown while a panel is open; it glides from one link to the next. */}
         <span
-          className="mega-mark"
+          className={`mega-mark ${glide && previous !== null ? "is-gliding" : ""}`}
           aria-hidden="true"
-          style={mark ? { transform: `translateX(${mark.x}px)`, width: `${mark.w}px`, opacity: 1 } : { opacity: 0 }}
+          style={mark && open !== null ? { transform: `translateX(${mark.x}px)`, width: `${mark.w}px`, opacity: 1 } : { opacity: 0 }}
         />
       </nav>
       <div className="mega-backdrop" aria-hidden="true" style={{ ["--ph" as string]: `${panelHeight}px` }} />
