@@ -72,10 +72,9 @@ export const screens: Record<ScreenId, { label: string; alt: string }> = {
 /* The real screen at the head of each inner page (the firm and contact pages keep their own figure). */
 export const pageScreens: Partial<Record<string, ScreenId>> = {
   plateforme: "flux-emissions",
-  solutions: "rapport-iso",
-  offres: "plan-reduction",
+  solutions: "tableau-de-bord",
   methodologie: "facteurs-emission",
 };
 
 /* The platform page's gallery: the bilan, screen by screen. */
-export const gallery: ScreenId[] = ["tableau-de-bord", "justificatifs", "ecarts", "verification", "macf-cbam", "attestation"];
+export const gallery: ScreenId[] = ["tableau-de-bord", "justificatifs", "ecarts", "verification", "macf-cbam", "rapport-iso"];

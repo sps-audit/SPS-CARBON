@@ -62,7 +62,7 @@ export function PageHead({
         {instrument && (
           <div className="page-head-visual">
             {screen ? (
-              <Plate demo demoLabel={plateEdge.demoCase} className="head-plate is-screen">
+              <Plate className="head-plate is-screen">
                 <Bezel className="capture-bezel">
                   <Screen id={screen} sizes="(max-width: 1000px) 86vw, 600px" eager />
                 </Bezel>
@@ -72,7 +72,9 @@ export function PageHead({
                 <PageInstrument name={instrument} />
               </Plate>
             )}
-            <p className="plate-caption">{screen ? screens[screen].label : panelNotes[instrument]}</p>
+            <p className="plate-caption">
+              {screen ? `${screens[screen].label} · capture de la plateforme, ${plateEdge.demoCase.toLowerCase()}` : panelNotes[instrument]}
+            </p>
           </div>
         )}
       </div>

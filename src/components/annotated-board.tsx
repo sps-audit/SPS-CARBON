@@ -15,8 +15,8 @@ const board = captures[0];
 
 export const boardNotes = [
   {
-    x: 90.2,
-    y: 4.4,
+    x: 95,
+    y: 9.4,
     title: "Soumettre au consultant",
     text: "La collecte prête, le bilan part en revue chez la consultante SafePerform.",
   },
@@ -27,7 +27,7 @@ export const boardNotes = [
     text: "Recalculés à chaque saisie, comparés à l’année de référence.",
   },
   {
-    x: 33.5,
+    x: 20.6,
     y: 59.2,
     title: "Fiabilité et incertitude",
     text: "À côté du total : chaque chiffre dit ce qu’il vaut.",
@@ -42,7 +42,7 @@ export const boardNotes = [
 
 export function AnnotatedBoard() {
   return (
-    <Plate demo demoLabel={plateEdge.demoCase} className="board-plate">
+    <Plate className="board-plate">
       <Bezel className="capture-bezel">
         <div className="board-shot">
           <Shot id={board.id} theme="clair" alt={`${board.alt} Bilan ${demoCase.current.year}.`} sizes="(max-width: 1000px) 92vw, 820px" />
@@ -56,6 +56,7 @@ export function AnnotatedBoard() {
           </ol>
         </div>
       </Bezel>
+      <p className="plate-caption">Tableau de bord · capture de la plateforme, {plateEdge.demoCase.toLowerCase()}</p>
     </Plate>
   );
 }

@@ -46,7 +46,7 @@ export function PlatformCapture({
           ))}
         </div>
       )}
-      <Plate demo demoLabel={plateEdge.demoCase} className="capture-plate">
+      <Plate className="capture-plate">
         <Bezel className="capture-bezel">
           {list.map((c) => (
             <div key={c.id} className="capture-frame" hidden={c.id !== shown}>
@@ -56,6 +56,9 @@ export function PlatformCapture({
           ))}
         </Bezel>
       </Plate>
+      <p className="plate-caption">
+        {captures.find((c) => c.id === shown)?.label} · capture de la plateforme, {plateEdge.demoCase.toLowerCase()}
+      </p>
     </div>
   );
 }

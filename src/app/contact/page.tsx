@@ -18,7 +18,7 @@ export default function ContactPage() {
         crumb="Contact"
         title="Votre démarche commence par une conversation"
         lead="Un premier inventaire, une demande client ou des données à structurer : parlons de votre activité et des décisions que vous souhaitez éclairer."
-        instrument="contact"
+        wide
       />
 
       <div className="chapter is-tight contact-body s-tint">
