@@ -63,6 +63,21 @@ Cloudflare, Anthropic, OpenAI", and chose **clean panels**. The rules are in `sp
 - The drop-down menu of the top bar is back, as the user asked (its v9 code, without the removed
   pages). The direction had flagged it in its 27 Nov review; the user chose to keep it.
 
+## v14.1 (1 Dec 2026): true-size review and fixes
+
+Every page was checked in full-page screenshots at 1440 px (headless Chrome) and on a phone
+(browser device mode), not on shrunken previews. Fixed:
+- Deliverables (Solutions): the drawn documents overlapped; now a ledger of the four documents,
+  each showing its real screen (report, emission factors, reduction plan, MACF).
+- Page heads: the screen floated in empty padding with its label far above; now a tight caption
+  under the screen. Contact's head no longer repeats the form's steps.
+- Menu: the featured card showed meaningless dots; it shows a real screen (or the firm's logo).
+  The current page is marked by CSS, so the highlight can no longer land on the wrong link.
+- Rhythm: sections closer together, section titles a step smaller than page titles, text-only
+  heads aligned on the content's left edge, the hero's empty grey panel removed.
+- Demo marks moved off the platform's text; the gallery's old attestation capture (with the old
+  green photo) replaced by the ISO report.
+
 ## Files
 
 - `src/app/styles/direction.css`: the review's finish, its own layer, last.
