@@ -63,12 +63,12 @@ export const screenLedgers = {
   calcul: {
     title: "Calcul traçable",
     kind: "screen",
-    columns: ["Donnée d’activité", "Unité", "Facteur d’émission", "Pièce"],
+    columns: ["Donnée d’activité", "Facteur d’émission", "Unité", "Pièce"],
     rows: [
-      { cells: ["Électricité achetée", "kWh", "Électricité du réseau, FM6E v17", "Facture"] },
-      { cells: ["Gazole", "litre", "Combustion du gazole, FM6E v17", "Relevé"] },
-      { cells: ["Gaz naturel", "kWh PCI", "Combustion et amont, FM6E v17", "Facture"] },
-      { cells: ["Fluide frigorigène", "kg", "PRG du fluide, GIEC", "Rapport"] },
+      { cells: ["Électricité achetée", "Électricité du réseau, FM6E v17", "kWh", "Facture"] },
+      { cells: ["Gazole", "Combustion du gazole, FM6E v17", "litre", "Relevé"] },
+      { cells: ["Gaz naturel", "Combustion et amont, FM6E v17", "kWh PCI", "Facture"] },
+      { cells: ["Fluide frigorigène", "PRG du fluide, GIEC", "kg", "Rapport"] },
     ],
   },
   plan: {
