@@ -138,9 +138,12 @@ export const legalPages: EditorialPage[] = [
         body: [
           "Le principe retenu est de limiter les informations au besoin exprimé et de les conserver pendant la durée nécessaire au traitement et au suivi de la demande. Si l’échange aboutit à une mission, les informations nécessaires à cette relation relèvent de son cadre contractuel et des obligations applicables.",
           ...(direct
-            ? ["Les demandes envoyées depuis le site restent dans la base de la plateforme le temps de leur traitement et de leur suivi ; l’équipe n’en modifie pas le contenu, seulement le statut. L’empreinte de l’adresse IP utilisée contre les envois abusifs est effacée au bout de 24 heures."]
+            ? [
+                "Les demandes envoyées depuis le site restent dans la base de la plateforme le temps de leur traitement et de leur suivi ; l’équipe n’en modifie pas le contenu, seulement le statut. Une demande close est supprimée 12 mois après sa clôture ; une demande qui n’a pas été close l’est 24 mois après son dernier changement de statut, ou après sa réception si son statut n’a pas changé. Cette suppression est faite automatiquement par la base elle-même.",
+                "Le journal interne de l’équipe garde le numéro de la demande, le nom de l’entreprise s’il est indiqué et les changements de statut, jamais le nom de la personne. L’empreinte de l’adresse IP utilisée contre les envois abusifs est effacée au bout de 24 heures.",
+              ]
             : []),
-          "Les durées et règles de suppression des demandes sans suite, des courriels et des sauvegardes sont en cours de définition, avec les accès autorisés et les mesures de protection. Elles seront reflétées dans cette page et dans les formalités applicables.",
+          "Les durées de conservation des courriels échangés et des sauvegardes techniques sont en cours de définition, avec les accès autorisés et les mesures de protection. Elles seront reflétées dans cette page et dans les formalités applicables.",
         ],
       },
       {
