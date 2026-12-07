@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { company } from "@/lib/company";
+import { cabinetContact } from "@/lib/cabinet";
 import { canSend, deliver } from "@/lib/deliver";
 
 // Indexes are used in links (?sujet=N): keep the order, append new subjects at the end.
@@ -50,7 +51,6 @@ export function ContactForm() {
   });
   const [stage, setStage] = useState<"reason" | "details" | "review" | "sent">("reason");
   const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
   const trap = useRef<HTMLInputElement>(null);
   const sentHeading = useRef<HTMLHeadingElement>(null);
   const emailInput = useRef<HTMLInputElement>(null);
@@ -140,10 +140,8 @@ export function ContactForm() {
       // The confirmation heading takes the focus and is read out; no echo below.
       setStatus("");
     } else {
-      // Nothing is lost: the same message becomes a draft to send by e-mail.
-      setFailed(true);
-      setStage("review");
-      setStatus("L’envoi n’a pas abouti. Votre message est conservé : envoyez-le depuis votre messagerie.");
+      // Nothing is lost: the message stays here, ready to send again.
+      setStatus(`L’envoi n’a pas abouti. Votre message est conservé : réessayez dans un instant, ou appelez-nous au ${cabinetContact.phone}.`);
     }
     setSending(false);
   }
@@ -168,7 +166,7 @@ export function ContactForm() {
       emailInput.current?.focus();
       return;
     }
-    if (direct && !failed) {
+    if (direct) {
       void send();
       return;
     }
@@ -200,7 +198,7 @@ export function ContactForm() {
   return (
     <div className="contact-form">
       <ol className="form-progress" aria-hidden="true">
-        {(direct && !failed ? ["Votre besoin", "Vos coordonnées", "Envoi"] : ["Votre besoin", "Vos informations", "Relecture"]).map((label, n) => {
+        {(direct ? ["Votre besoin", "Vos coordonnées", "Envoi"] : ["Votre besoin", "Vos informations", "Relecture"]).map((label, n) => {
           const at = stage === "sent" ? 3 : ["reason", "details", "review"].indexOf(stage);
           return (
             <li key={label} className={n < at ? "is-done" : n === at ? "is-current" : ""}>
@@ -384,7 +382,7 @@ export function ContactForm() {
             </label>
           )}
           <p className="form-notice" id="contact-privacy">
-            {direct && !failed ? (
+            {direct ? (
               <>
                 Vos informations servent uniquement à répondre à votre demande. Elles sont
                 enregistrées pour l’équipe de {company.name.replace(" SARL AU", "")} dans
@@ -401,7 +399,7 @@ export function ContactForm() {
             Consultez notre <Link href="/confidentialite">politique de confidentialité</Link>.
           </p>
           <button className="btn" type="submit" disabled={sending} aria-busy={sending}>
-            {direct && !failed ? (sending ? "Envoi en cours…" : "Envoyer ma demande") : "Préparer mon message"}
+            {direct ? (sending ? "Envoi en cours…" : "Envoyer ma demande") : "Préparer mon message"}
           </button>
         </form>
       ) : stage === "sent" ? (
@@ -412,7 +410,7 @@ export function ContactForm() {
           </h2>
           <p>
             Nous vous répondons à <strong>{fields.email.trim()}</strong>. Pour compléter votre
-            demande, écrivez à <a href={`mailto:${company.email}`}>{company.email}</a>.
+            demande, appelez-nous au <a href={cabinetContact.phoneHref}>{cabinetContact.phone}</a>.
           </p>
           <dl className="draft-meta">
             <div>

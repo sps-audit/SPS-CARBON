@@ -5,8 +5,8 @@ import { company } from "./company";
  * platform's database: site_request_submit (platform migration 0010) stores it
  * for the SafePerform console, « Demandes du site ». Only the publishable key
  * travels, and that function is all it can reach. Returns false when sending
- * is off or fails, so the caller falls back to an e-mail draft and the request
- * is never lost.
+ * is off or fails: the caller keeps the message on the page to send again
+ * (an e-mail draft only when sending is off).
  */
 export const canSend = Boolean(company.requests.url && company.requests.key);
 

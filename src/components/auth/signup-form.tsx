@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { company } from "@/lib/company";
+import { cabinetContact } from "@/lib/cabinet";
 import { canSend, deliver, mailDraft } from "@/lib/deliver";
 import { useAuthTabs } from "./auth-shell";
 
@@ -103,6 +104,7 @@ export function SignupForm() {
   // The tabs belong to the first screen only, as before; later steps fold them away.
   useAuthTabs(step === 0 && (state === "form" || state === "sending"));
   const [copied, setCopied] = useState("");
+  const [failure, setFailure] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const trap = useRef<HTMLInputElement>(null);
@@ -173,6 +175,7 @@ export function SignupForm() {
     if (step < 3) return go(step + 1);
 
     setState("sending");
+    setFailure("");
     const sent = await deliver(
       {
         kind: "espace",
@@ -201,6 +204,11 @@ export function SignupForm() {
         /* ignore */
       }
       setState("sent");
+    } else if (canSend) {
+      // Nothing is lost: the request stays here, ready to send again.
+      setState("form");
+      setFailure(`L’envoi n’a pas abouti. Votre demande est conservée : réessayez dans un instant, ou appelez-nous au ${cabinetContact.phone}.`);
+      return;
     } else {
       setState("draft");
     }
@@ -445,6 +453,11 @@ export function SignupForm() {
           </>
         )}
 
+        {failure && (
+          <p className="field-error" role="alert">
+            {failure}
+          </p>
+        )}
         <div className="auth-actions">
           {step > 0 && (
             <button type="button" className="btn btn-quiet" onClick={() => go(step - 1)}>

@@ -243,7 +243,7 @@ export const legalPages: EditorialPage[] = [
         title: "Préparer et envoyer une demande",
         body: direct
           ? [
-              "Le parcours de contact enregistre votre demande auprès de SAFEPERFORM SOLUTIONS lorsque vous choisissez « Envoyer ma demande ». Une confirmation s’affiche lorsque l’envoi a abouti ; si ce n’est pas le cas, la page vous propose d’envoyer le même message depuis votre messagerie.",
+              "Le parcours de contact enregistre votre demande auprès de SAFEPERFORM SOLUTIONS lorsque vous choisissez « Envoyer ma demande ». Une confirmation s’affiche lorsque l’envoi a abouti ; si ce n’est pas le cas, votre message reste sur la page et vous pouvez l’envoyer de nouveau ou nous appeler.",
               `Vous pouvez aussi écrire directement à ${company.email}. Une demande de contact ne vaut pas confirmation de rendez-vous ou acceptation d’une prestation.`,
             ]
           : [

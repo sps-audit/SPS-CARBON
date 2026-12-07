@@ -60,13 +60,13 @@ export function LoginForm() {
             </Link>
           </li>
           <li>
-            <a href={`mailto:${company.email}?subject=${encodeURIComponent("[SPS-CARBON] Invitation à mon espace")}`} className="auth-path">
+            <Link href="/contact" className="auth-path">
               <Icon name="enter" />
               <span>
                 <strong>J’attends mon invitation</strong>
-                <small>Écrivez-nous depuis l’adresse prévue pour votre espace.</small>
+                <small>Écrivez-nous avec l’adresse prévue pour votre espace.</small>
               </span>
-            </a>
+            </Link>
           </li>
         </ul>
         <div className="auth-alt">

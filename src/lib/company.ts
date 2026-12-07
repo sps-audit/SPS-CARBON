@@ -1,7 +1,10 @@
+import { cabinetContact } from "./cabinet";
+
 export const company = {
   name: "SAFEPERFORM SOLUTIONS SARL AU",
   brand: "SPS-CARBON",
-  email: "contact@sps-carbon.ma",
+  // The firm's own address (safe-perform.com), one source with « Le cabinet ».
+  email: cabinetContact.email,
   address: "Lotissement BREIJA, lot 11, Bureau 6, étage 2, 24000 El Jadida, Maroc",
   activity: "Cabinet d’audit, de conseil et de formation en management QHSE et RSE",
   // Identifiers transcribed from the user-supplied company card. Bank details intentionally not included.
@@ -12,7 +15,9 @@ export const company = {
   // project sps-carbon, Paris), read in the SafePerform console, « Demandes du
   // site » (lib/deliver.ts). The key is the publishable one, public by design:
   // it can only call site_request_submit. Empty: the forms prepare an e-mail
-  // draft for the visitor's own mail app instead.
+  // draft for the visitor's own mail app instead. When sending fails, the
+  // message stays on the page to retry, with the firm's phone: requests reach
+  // the team through the console only (the user, 7 Dec 2026).
   requests: {
     url: "https://ikjsucqodjknphjhsbuz.supabase.co",
     key: "sb_publishable_iuxn6H9zf9qximhrAcAlnQ_2pcC2J0W",
