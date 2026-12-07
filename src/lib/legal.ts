@@ -1,10 +1,12 @@
 import { company } from "./company";
+import { canSend } from "./deliver";
 import type { EditorialPage } from "./editorial";
 
-const revised = "Dernière révision : 29 octobre 2026.";
+const revised = "Dernière révision : 7 décembre 2026.";
 const host = "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis";
-// The texts follow how the contact form actually works (see company.formKey).
-const direct = Boolean(company.formKey);
+// The texts follow how the forms actually work (see company.requests).
+const direct = canSend;
+const store = "la base de données de la plateforme SPS-CARBON, exploitée par SAFEPERFORM SOLUTIONS chez Supabase et hébergée à Paris (Union européenne)";
 
 export const legalPages: EditorialPage[] = [
   {
@@ -89,12 +91,13 @@ export const legalPages: EditorialPage[] = [
       },
       {
         id: "contact",
-        title: direct ? "Votre demande, de la page de contact à notre boîte" : "De votre brouillon à l’envoi du courriel",
+        title: direct ? "Votre demande, de la page de contact à notre équipe" : "De votre brouillon à l’envoi du courriel",
         body: direct
           ? [
-              `Lorsque vous choisissez « Envoyer ma demande », les informations saisies (nom, e-mail, téléphone et entreprise s’ils sont indiqués, besoin, sites, échéance et message) sont transmises par le service d’acheminement de formulaires ${company.formService}, qui les remet par e-mail à SAFEPERFORM SOLUTIONS. Le site lui-même ne les enregistre pas dans une base de données.`,
+              `Lorsque vous choisissez « Envoyer ma demande », les informations saisies (nom, e-mail, téléphone et entreprise s’ils sont indiqués, besoin, sites, échéance et message) sont enregistrées dans ${store}. Seules les personnes de SAFEPERFORM SOLUTIONS habilitées à traiter ces demandes peuvent les lire.`,
+              "La demande est accompagnée de la page du site depuis laquelle vous écrivez et de la page consultée juste avant, pour comprendre ce qui vous amène. Pour limiter les envois abusifs, une empreinte de votre adresse IP, calculée de façon irréversible, est conservée 24 heures ; l’adresse elle-même n’est pas enregistrée.",
               "Si l’envoi n’aboutit pas, le message est conservé dans la page sous forme de brouillon : vous pouvez alors l’ouvrir dans votre messagerie ou le copier, et décidez vous-même de son envoi.",
-              `${company.formService} intervient comme prestataire technique pour l’acheminement et peut traiter ces données hors du Maroc, dans les conditions prévues par la loi n° 09-08 pour les transferts à l’étranger.`,
+              "Supabase intervient comme prestataire technique d’hébergement. Les données étant hébergées hors du Maroc, ce transfert s’effectue dans les conditions prévues par la loi n° 09-08 pour les transferts à l’étranger.",
             ]
           : [
           "Les champs de la page de contact servent à composer un brouillon localement dans votre navigateur. Vous pouvez relire le message avant de choisir « Ouvrir ma messagerie ». Ce lien confie le brouillon à votre application de messagerie ; vous décidez ensuite de l’envoyer. Le site ne l’envoie pas automatiquement et ne peut pas confirmer sa réception.",
@@ -113,7 +116,7 @@ export const legalPages: EditorialPage[] = [
         body: [
           "La page « Créer un espace entreprise » recueille les informations nécessaires à l’étude d’une demande d’ouverture d’espace pendant le programme pilote : raison sociale, ICE s’il est indiqué, secteur, nombre de sites et ville ; nom, fonction, e-mail professionnel et téléphone s’il est indiqué de la personne qui fait la demande ; objectif de la démarche et précisions éventuelles ; acceptation des conditions d’utilisation.",
           direct
-            ? `La demande est transmise par ${company.formService} à SAFEPERFORM SOLUTIONS lorsque vous choisissez « Envoyer ma demande ». Si l’envoi n’aboutit pas, elle vous est proposée sous forme de courriel à envoyer depuis votre messagerie.`
+            ? `La demande est enregistrée dans ${store} lorsque vous choisissez « Envoyer ma demande », dans les mêmes conditions que la page de contact. Si l’envoi n’aboutit pas, elle vous est proposée sous forme de courriel à envoyer depuis votre messagerie.`
             : "La demande est rédigée dans la page, puis envoyée depuis votre messagerie lorsque vous le décidez ; le site ne la transmet pas lui-même.",
           "Elle sert à vérifier l’entreprise, à préparer un échange de cadrage et, si la demande est retenue, à ouvrir l’espace et à adresser une invitation. Aucun mot de passe n’est demandé sur le site : il est créé à partir du lien d’invitation.",
           "Pendant la saisie, les réponses sont conservées dans le stockage de session de l’onglet (clé « sps-signup ») pour ne pas être perdues en cas de rechargement ; elles sont effacées après l’envoi ou à la fermeture de l’onglet. Les cases d’acceptation ne sont jamais conservées.",
@@ -123,8 +126,10 @@ export const legalPages: EditorialPage[] = [
         id: "destinataires",
         title: "Destinataires et services techniques",
         body: [
-          `Les demandes sont destinées aux personnes habilitées à y répondre au sein de SAFEPERFORM SOLUTIONS. Les fournisseurs nécessaires à la messagerie et à l’hébergement${direct ? `, ainsi que ${company.formService} pour l’acheminement du formulaire,` : ""} peuvent également intervenir dans le traitement selon les services retenus.`,
-          "L’absence de base de données dans le site ne signifie pas l’absence de tout traitement : les courriels reçus et les journaux techniques de l’hébergeur sont aussi concernés. Vercel Inc. étant établie aux États-Unis, ces journaux peuvent être traités hors du Maroc, dans les conditions prévues par la loi n° 09-08 pour les transferts à l’étranger.",
+          `Les demandes sont destinées aux personnes habilitées à y répondre au sein de SAFEPERFORM SOLUTIONS. Les fournisseurs nécessaires à la messagerie et à l’hébergement${direct ? ", ainsi que Supabase pour l’enregistrement des demandes," : ""} peuvent également intervenir dans le traitement selon les services retenus.`,
+          direct
+            ? "Outre les demandes enregistrées, les courriels échangés et les journaux techniques de l’hébergeur du site sont aussi concernés. Vercel Inc. étant établie aux États-Unis, ces journaux peuvent être traités hors du Maroc, dans les conditions prévues par la loi n° 09-08 pour les transferts à l’étranger."
+            : "L’absence de base de données dans le site ne signifie pas l’absence de tout traitement : les courriels reçus et les journaux techniques de l’hébergeur sont aussi concernés. Vercel Inc. étant établie aux États-Unis, ces journaux peuvent être traités hors du Maroc, dans les conditions prévues par la loi n° 09-08 pour les transferts à l’étranger.",
         ],
       },
       {
@@ -132,6 +137,9 @@ export const legalPages: EditorialPage[] = [
         title: "Conservation et protection des échanges",
         body: [
           "Le principe retenu est de limiter les informations au besoin exprimé et de les conserver pendant la durée nécessaire au traitement et au suivi de la demande. Si l’échange aboutit à une mission, les informations nécessaires à cette relation relèvent de son cadre contractuel et des obligations applicables.",
+          ...(direct
+            ? ["Les demandes envoyées depuis le site restent dans la base de la plateforme le temps de leur traitement et de leur suivi ; l’équipe n’en modifie pas le contenu, seulement le statut. L’empreinte de l’adresse IP utilisée contre les envois abusifs est effacée au bout de 24 heures."]
+            : []),
           "Les durées et règles de suppression des demandes sans suite, des courriels et des sauvegardes sont en cours de définition, avec les accès autorisés et les mesures de protection. Elles seront reflétées dans cette page et dans les formalités applicables.",
         ],
       },
@@ -177,7 +185,7 @@ export const legalPages: EditorialPage[] = [
         body: [
           "Le code du site n’ajoute pas de cookie publicitaire ou analytique.",
           direct
-            ? `Le formulaire de contact envoie votre demande par ${company.formService} lorsque vous le choisissez ; il ne dépose pas de cookie publicitaire ou analytique. Ces actions ne constituent pas un outil de suivi publicitaire.`
+            ? "Le formulaire de contact et la demande d’espace entreprise envoient votre demande à la base de données de la plateforme lorsque vous le choisissez ; ils ne déposent pas de cookie. La page consultée juste avant n’est gardée qu’en mémoire, le temps de la visite, pour accompagner une demande que vous choisissez d’envoyer. Ces actions ne constituent pas un outil de suivi publicitaire."
             : "Les champs de contact servent à préparer un brouillon dans la page. La copie du message utilise votre presse-papiers à votre demande ; l’ouverture de la messagerie vous laisse décider de l’envoi. Ces actions ne constituent pas un outil de suivi publicitaire.",
         ],
       },
@@ -235,7 +243,7 @@ export const legalPages: EditorialPage[] = [
         title: "Préparer et envoyer une demande",
         body: direct
           ? [
-              `Le parcours de contact envoie votre demande à SAFEPERFORM SOLUTIONS par ${company.formService}. Une confirmation s’affiche lorsque l’envoi a abouti ; si ce n’est pas le cas, la page vous propose d’envoyer le même message depuis votre messagerie.`,
+              "Le parcours de contact enregistre votre demande auprès de SAFEPERFORM SOLUTIONS lorsque vous choisissez « Envoyer ma demande ». Une confirmation s’affiche lorsque l’envoi a abouti ; si ce n’est pas le cas, la page vous propose d’envoyer le même message depuis votre messagerie.",
               `Vous pouvez aussi écrire directement à ${company.email}. Une demande de contact ne vaut pas confirmation de rendez-vous ou acceptation d’une prestation.`,
             ]
           : [

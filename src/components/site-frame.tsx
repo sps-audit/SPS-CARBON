@@ -14,6 +14,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { Closing } from "./closing";
 import { onScrollFrame } from "./scroll-store";
 import { company } from "@/lib/company";
+import { notePage } from "@/lib/deliver";
 import { SafeperformLogo } from "@/components/safeperform-logo";
 
 // Pages that end with their own call to action: the footer skips its closing call there.
@@ -51,6 +52,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setMenu(false);
+    notePage(pathname);
   }, [pathname]);
 
   useEffect(() => {

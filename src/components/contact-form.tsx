@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { company } from "@/lib/company";
 import { platformDemo } from "@/lib/demo-case";
-import { deliver } from "@/lib/deliver";
+import { canSend, deliver } from "@/lib/deliver";
 
 // Indexes are used in links (?sujet=N): keep the order, append new subjects at the end.
 const subjects = [
@@ -32,10 +32,10 @@ const reasons = [
 const siteOptions = ["Un seul site", "2 à 5 sites", "Plus de 5 sites", "Je ne sais pas encore"];
 const deadlineOptions = ["Moins de 3 mois", "3 à 6 mois", "Plus de 6 mois", "Pas d’échéance précise"];
 
-// With a delivery key the request is sent from the page; without one (or if
-// sending fails) the visitor gets a draft for their own mail app, so a request
-// is never lost.
-const direct = Boolean(company.formKey);
+// The request is sent from the page to the platform's database; with sending
+// off (or if it fails) the visitor gets a draft for their own mail app, so a
+// request is never lost.
+const direct = canSend;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function ContactForm() {
@@ -121,16 +121,18 @@ export function ContactForm() {
     setSending(true);
     setStatus("Envoi de votre demande…");
     const sent = await deliver(
-      fields.subject,
       {
+        kind: "cadrage",
+        subject: fields.subject,
         name: fields.name.trim(),
         email: fields.email.trim(),
-        "Téléphone": fields.phone.trim() || "Non indiqué",
-        Entreprise: fields.organisation.trim() || "Non indiquée",
-        Besoin: fields.subject,
-        "Sites concernés": fields.sites || "Non indiqué",
-        "Échéance": fields.deadline || "Non indiquée",
+        phone: fields.phone.trim(),
+        company: fields.organisation.trim(),
         message: fields.message.trim(),
+        details: {
+          ...(fields.sites ? { "Sites concernés": fields.sites } : {}),
+          ...(fields.deadline ? { "Échéance": fields.deadline } : {}),
+        },
       },
       trap.current?.checked ?? false,
     );
@@ -386,8 +388,8 @@ export function ContactForm() {
             {direct && !failed ? (
               <>
                 Vos informations servent uniquement à répondre à votre demande. Elles sont
-                transmises par e-mail à {company.name.replace(" SARL AU", "")} par
-                l’intermédiaire du service d’envoi {company.formService}.
+                enregistrées pour l’équipe de {company.name.replace(" SARL AU", "")} dans
+                la base de données de la plateforme, hébergée à Paris.
               </>
             ) : (
               <>

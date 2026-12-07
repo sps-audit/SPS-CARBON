@@ -8,12 +8,15 @@ export const company = {
   rc: "21613",
   ice: "003437542000008",
   fiscal: "60212218",
-  // Contact form delivery. Empty: the form prepares an e-mail draft for the
-  // visitor's own mail app. Filled with a Web3Forms access key (public by
-  // design, created at web3forms.com with the address that receives the
-  // requests): the form sends the request directly.
-  formKey: "",
-  formService: "Web3Forms",
+  // Where the forms send (7 Dec 2026): the platform's database (Supabase
+  // project sps-carbon, Paris), read in the SafePerform console, « Demandes du
+  // site » (lib/deliver.ts). The key is the publishable one, public by design:
+  // it can only call site_request_submit. Empty: the forms prepare an e-mail
+  // draft for the visitor's own mail app instead.
+  requests: {
+    url: "https://ikjsucqodjknphjhsbuz.supabase.co",
+    key: "sb_publishable_iuxn6H9zf9qximhrAcAlnQ_2pcC2J0W",
+  },
   // Optional booking page (Cal.com, Calendly, Google Agenda…). Empty: hidden.
   bookingUrl: "",
   // Address of the client application (1 Dec 2026). The platform has its own

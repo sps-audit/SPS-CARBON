@@ -1,32 +1,68 @@
 import { company } from "./company";
 
 /*
- * Sends a request from the site to SAFEPERFORM SOLUTIONS through the form
- * delivery service (company.formKey). Returns false when no key is set or
- * when sending fails, so the caller can fall back to an e-mail draft and the
- * request is never lost.
+ * Sends a request from the site's forms (contact, espace entreprise) to the
+ * platform's database: site_request_submit (platform migration 0010) stores it
+ * for the SafePerform console, « Demandes du site ». Only the publishable key
+ * travels, and that function is all it can reach. Returns false when sending
+ * is off or fails, so the caller falls back to an e-mail draft and the request
+ * is never lost.
  */
-export const canSend = Boolean(company.formKey);
+export const canSend = Boolean(company.requests.url && company.requests.key);
 
-export async function deliver(subject: string, fields: Record<string, string>, robot = false): Promise<boolean> {
+export type SiteRequest = {
+  kind: "cadrage" | "espace";
+  subject: string;
+  name: string;
+  email: string;
+  company?: string;
+  phone?: string;
+  message?: string;
+  /** A few named answers (« Sites concernés », « Échéance »…), shown as they are. */
+  details?: Record<string, string>;
+};
+
+// The site page seen just before the one that sends, kept in memory for the
+// visit only (SiteFrame notes each page): it tells the team what led there.
+let here = "";
+let before = "";
+export function notePage(path: string) {
+  if (path === here) return;
+  if (here) before = here;
+  else {
+    try {
+      const referrer = new URL(document.referrer);
+      if (referrer.origin === window.location.origin) before = referrer.pathname;
+    } catch {
+      /* arrived from outside or typed the address */
+    }
+  }
+  here = path;
+}
+
+export async function deliver(request: SiteRequest, robot = false): Promise<boolean> {
   if (!canSend) return false;
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 15000);
+  const page = window.location.pathname;
+  const sujet = new URLSearchParams(window.location.search).get("sujet");
   try {
-    const response = await fetch("https://api.web3forms.com/submit", {
+    const response = await fetch(`${company.requests.url}/rest/v1/rpc/site_request_submit`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: { "Content-Type": "application/json", Accept: "application/json", apikey: company.requests.key },
+      credentials: "omit",
       signal: controller.signal,
       body: JSON.stringify({
-        access_key: company.formKey,
-        subject: `[SPS-CARBON] ${subject}`,
-        from_name: "Site SPS-CARBON",
-        botcheck: robot,
-        ...fields,
+        p_request: {
+          ...request,
+          page: sujet ? `${page}?sujet=${encodeURIComponent(sujet)}` : page,
+          from: before === page ? "" : before,
+          trap: robot,
+        },
       }),
     });
-    const result = (await response.json().catch(() => ({}))) as { success?: boolean };
-    return response.ok && Boolean(result.success);
+    const result = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+    return response.ok && result?.ok === true;
   } catch {
     return false;
   } finally {

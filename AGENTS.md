@@ -51,6 +51,11 @@ hosted on Vercel: no server code, no secrets, no runtime API of our own.
   service (form delivery, booking, analytics) must be added to `connect-src` /
   `form-action` there, and to the legal pages.
 - No secret in the code: only public keys (`NEXT_PUBLIC_*`) may reach the browser.
+- The forms (contact, espace entreprise) send to the platform's database through
+  `lib/deliver.ts` → `site_request_submit` (platform migration 0010), with the
+  publishable key only (`company.requests`); the team reads them in the console,
+  « Demandes du site ». `connect-src` carries that Supabase project URL. If sending
+  fails, the visitor keeps an e-mail draft: never lose a request.
 
 ## Git
 

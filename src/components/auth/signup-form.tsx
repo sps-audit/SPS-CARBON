@@ -174,20 +174,23 @@ export function SignupForm() {
 
     setState("sending");
     const sent = await deliver(
-      `Demande d’espace entreprise : ${f.company.trim()}`,
       {
+        kind: "espace",
+        subject: `Demande d’espace entreprise : ${f.company.trim()}`.slice(0, 160),
         name: f.name.trim(),
         email: f.email.trim(),
-        Fonction: f.role.trim(),
-        "Téléphone": f.phone.trim() || "Non indiqué",
-        Entreprise: f.company.trim(),
-        ICE: f.ice.replace(/\s/g, "") || "Non indiqué",
-        Secteur: f.sector,
-        Sites: f.sites,
-        Ville: f.city.trim() || "Non indiquée",
-        Objectif: f.goal,
-        message: f.message.trim() || "Aucun message",
-        Acceptation: "Conditions d’utilisation acceptées ; politique de confidentialité lue",
+        phone: f.phone.trim(),
+        company: f.company.trim(),
+        message: f.message.trim(),
+        details: {
+          Fonction: f.role.trim(),
+          ...(f.ice.trim() ? { ICE: f.ice.replace(/\s/g, "") } : {}),
+          Secteur: f.sector,
+          Sites: f.sites,
+          ...(f.city.trim() ? { Ville: f.city.trim() } : {}),
+          Objectif: f.goal,
+          Acceptation: "Conditions d’utilisation acceptées ; politique de confidentialité lue",
+        },
       },
       trap.current?.checked ?? false,
     );
