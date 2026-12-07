@@ -122,7 +122,8 @@ export const screenLedgers = {
     title: "Parcours",
     kind: "screen",
     columns: ["Parcours", "Périmètre", "Pour qui"],
-    rows: plans.map((plan) => ({ cells: [plan.name, plan.scope, plan.forWho] })),
+    /* The scope never breaks inside its cell ("Scopes 1 et 2" on one line). */
+    rows: plans.map((plan) => ({ cells: [plan.name, plan.scope.replace(/ /g, "\u00a0"), plan.forWho] })),
   },
   methode: {
     title: "Méthode de calcul",
