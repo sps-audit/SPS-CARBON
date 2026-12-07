@@ -4,27 +4,24 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import Link from "next/link";
 import { Focus } from "./focus";
 import { Reading } from "./reading";
-import { demoCase, demoChecks, demoLine, demoActions, platformDemo } from "@/lib/demo-case";
 
 /*
  * Home hero, "Instrument de précision": the product is the hero. A glass
  * dashboard is read by a scan line as the page opens, then settles flat as the
  * page scrolls (--hp). Three glass cards float above it and drift with the
  * pointer (fine pointers only, never under reduced motion). The reduction goal
- * is a real control: the 2030 projection, the curve and the example plan
- * follow it, and the figures settle like a meter needle. Hovering the chart
- * reads any year. The company and its figures are the platform's own
- * demonstration (Conserverie Atlas, src/lib/demo-case.ts), labelled as fictional.
+ * is a real control: the 2030 index and the curve follow it, and the figure
+ * settles like a meter needle. Hovering the chart reads any year.
+ * No company and no tonnes (7 Dec 2026, no fictitious data on the site): the
+ * trajectory is an index, the reference year counting for 100, so every
+ * figure on it is the visitor's own goal and nothing else.
  */
 
-/* The goal is set against the reference year (2024); the curve starts from the 2025 bilan. */
-const BASE = demoCase.base.total;
-const START = demoCase.current.total;
+/* The reference year counts for 100; the curve goes from there to the 2030 goal. */
+const BASE = 100;
 const YEARS = [2025, 2026, 2027, 2028, 2029, 2030];
-const ACTIONS = demoActions;
 
-const nf = new Intl.NumberFormat("fr-FR");
-const y = (t: number) => 22 + ((9800 - t) / 5000) * 176;
+const y = (v: number) => 22 + ((105 - v) / 55) * 176;
 const line = (pts: number[][]) => pts.map((p, i) => `${i ? "L" : "M"} ${p[0]} ${p[1].toFixed(1)}`).join(" ");
 const XS = [12, 167, 322, 477, 632, 788];
 
@@ -60,13 +57,10 @@ export function HeroInstrument() {
     };
   }, []);
 
-  const target = BASE * (1 - goal / 100);
-  const value = (i: number) => START + (target - START) * Math.pow(i / 5, 1.25);
-  const trendValue = (i: number) => START * Math.pow(1.005, i);
-  const trend = XS.map((x, i) => [x, y(trendValue(i))]);
+  const target = BASE - goal;
+  const value = (i: number) => BASE + (target - BASE) * Math.pow(i / 5, 1.25);
   const plan = XS.map((x, i) => [x, y(value(i))]);
   const planD = line(plan);
-  const t2030 = Math.round(target);
   const progress = { ["--p" as string]: `${((goal / 45) * 100).toFixed(1)}%` } as CSSProperties;
 
   function onChart(event: PointerEvent<SVGSVGElement>) {
@@ -94,10 +88,9 @@ export function HeroInstrument() {
             <Link className="btn btn-signal" href="/contact">
               Parlons de votre projet
             </Link>
-            <a className="btn btn-quiet" href={platformDemo.url} target="_blank" rel="noopener">
-              Essayer la démonstration
-              <span className="sr-only"> (nouvel onglet)</span>
-            </a>
+            <Link className="btn btn-quiet" href="/inscription">
+              Demander un accès
+            </Link>
           </div>
         </div>
         <div
@@ -120,10 +113,7 @@ export function HeroInstrument() {
         <div className="hero-deck" aria-hidden="true">
           <div className="hero-deck-glass" data-reveal="scan" style={{ ["--scan-delay" as string]: "380ms" }}>
             <div className="hd-side">
-              <p className="hd-org">
-                <span>{demoCase.initials}</span>
-                {demoCase.name}
-              </p>
+              <p className="hd-org">SPS-CARBON</p>
               <span className="is-on">Tableau de bord</span>
               <span>Saisir mes données</span>
               <span>Contrôle qualité</span>
@@ -133,13 +123,13 @@ export function HeroInstrument() {
             <div className="hd-main">
               <div className="hd-top">
                 <div>
-                  <p className="hd-k">Projection 2030, objectif −{goal} %</p>
+                  <p className="hd-k">Trajectoire 2030, objectif −{goal} %</p>
                   <p className="hd-total readout">
-                    <Reading value={t2030} from={START} />
-                    <small>tCO₂e</small>
+                    <Reading value={target} from={BASE} />
+                    <small>en 2030</small>
                   </p>
                 </div>
-                <span className="demo-chip">{demoCase.chip}</span>
+                <span className="hd-chip">Indice, 2025 = 100</span>
               </div>
               <div className="hd-chart-wrap">
                 <svg
@@ -156,7 +146,6 @@ export function HeroInstrument() {
                     </linearGradient>
                   </defs>
                   <path className="hd-grid" d="M0 44 H800 M0 110 H800 M0 176 H800" />
-                  <path className="hd-trend" d={line(trend)} />
                   <path className="hd-area" d={`${planD} L 788 220 L 12 220 Z`} fill="url(#hdArea)" />
                   <path className="hd-plan" d={planD} />
                   {/* Dots are zero-length round strokes: they stay round in a stretched chart. */}
@@ -176,8 +165,7 @@ export function HeroInstrument() {
                     style={{ left: `${(XS[read] / 800) * 100}%`, ["--side" as string]: read > 3 ? "-100%" : "0%" }}
                   >
                     <strong>{YEARS[read]}</strong>
-                    <span>Plan : {nf.format(Math.round(value(read)))} t</span>
-                    <span>Tendance : {nf.format(Math.round(trendValue(read)))} t</span>
+                    <span>Indice : {Math.round(value(read))}</span>
                   </p>
                 )}
               </div>
@@ -195,9 +183,9 @@ export function HeroInstrument() {
             <i className="hf-dot is-check" />
             Contrôle qualité
           </p>
-          <p className="hf-sub">2 points à vérifier avant la revue</p>
-          <span className="hf-alert">{demoChecks[0].title} : {demoChecks[0].text}</span>
-          <span className="hf-alert">{demoChecks[1].title} : {demoChecks[1].text}</span>
+          <p className="hf-sub">Relevé avant la revue</p>
+          <span className="hf-alert">Mois manquant dans une série</span>
+          <span className="hf-alert">Hausse inhabituelle à justifier</span>
         </div>
 
         <div className="hero-float hf-goal">
@@ -206,7 +194,7 @@ export function HeroInstrument() {
           </label>
           <p className="hf-value" aria-live="polite">
             <strong className="readout">−{goal} %</strong>
-            <span>{nf.format(t2030)} tCO₂e en 2030</span>
+            <span>par rapport à 2025</span>
           </p>
           <input
             id="hero-goal"
@@ -218,29 +206,21 @@ export function HeroInstrument() {
             value={goal}
             style={progress}
             onChange={(event) => setGoal(Number(event.target.value))}
-            aria-valuetext={`Réduction de ${goal} %, ${nf.format(t2030)} tonnes en 2030`}
+            aria-valuetext={`Réduction de ${goal} % en 2030 par rapport à 2025`}
           />
-          <ul className="hf-actions">
-            {ACTIONS.map((action) => (
-              <li key={action.name} className={goal >= action.from ? "is-in" : ""}>
-                <span>{action.name}</span>
-                <strong>{goal >= action.from ? "Dans le plan" : "Non retenue"}</strong>
-              </li>
-            ))}
-          </ul>
-          <p className="hf-foot">Actions du plan de démonstration ; les effets se chiffrent avec vous.</p>
+          <p className="hf-foot">Les actions et leur effet se chiffrent avec vous, au cadrage.</p>
         </div>
 
         <div className="hero-float hf-proof" aria-hidden="true">
-          <p className="hf-title">{demoLine.name}</p>
+          <p className="hf-title">Chaque ligne du bilan</p>
           <p className="hf-eq">
-            <span>{demoLine.quantity}</span>
+            <span>Quantité</span>
             <b>×</b>
-            <span>{demoLine.factor}</span>
+            <span>Facteur</span>
             <b>=</b>
-            <strong>{demoLine.result}</strong>
+            <strong>tCO₂e</strong>
           </p>
-          <p className="hf-sub">Pièce jointe, facteur {demoLine.factorSource}</p>
+          <p className="hf-sub">Pièce jointe, facteur FM6E v17 avec sa source</p>
         </div>
       </div>
     </section>

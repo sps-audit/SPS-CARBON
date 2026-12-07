@@ -2,10 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageInstrument, type InstrumentName } from "./page-instruments";
 import { SafeperformLogo } from "./safeperform-logo";
-import { Plate, Bezel } from "./plate";
-import { Screen } from "./screen";
-import { pageScreens, screens } from "@/lib/screens";
-import { plateEdge } from "@/lib/plates";
+import { Plate } from "./plate";
+import { ScreenLedger } from "./screen-ledger";
+import { ledgerCaption, pageLedgers } from "@/lib/screen-ledgers";
 
 /* The line written under each page's panel, never on it. */
 const panelNotes: Record<InstrumentName, string> = {
@@ -20,8 +19,8 @@ const panelNotes: Record<InstrumentName, string> = {
 /*
  * One header for every inner page: breadcrumb, a still title, the lead,
  * optional actions or a status line, and the page's panel. The platform,
- * solutions and method pages show a real screen of the platform there
- * (src/lib/screens.ts); the firm and contact pages keep their own fragment.
+ * solutions and method pages show a screen drawn as a ledger there
+ * (src/lib/screen-ledgers.ts); the firm and contact pages keep their own fragment.
  * Pages that pass no instrument (offers, legal pages) get a text header:
  * `wide` gives it the full measure for a page that opens on its content.
  */
@@ -40,7 +39,7 @@ export function PageHead({
   wide?: boolean;
   children?: ReactNode;
 }) {
-  const screen = instrument ? pageScreens[instrument] : undefined;
+  const ledger = instrument ? pageLedgers[instrument] : undefined;
   return (
     <header className={`page-head ${instrument ? "" : "is-plain"} ${wide ? "is-wide" : ""}`}>
       <div className="wrap page-head-grid">
@@ -61,11 +60,9 @@ export function PageHead({
         </div>
         {instrument && (
           <div className="page-head-visual">
-            {screen ? (
+            {ledger ? (
               <Plate className="head-plate is-screen">
-                <Bezel className="capture-bezel">
-                  <Screen id={screen} sizes="(max-width: 1000px) 86vw, 600px" eager />
-                </Bezel>
+                <ScreenLedger id={ledger} />
               </Plate>
             ) : (
               <Plate className="head-plate">
@@ -73,7 +70,7 @@ export function PageHead({
               </Plate>
             )}
             <p className="plate-caption">
-              {screen ? `${screens[screen].label} · capture de la plateforme, ${plateEdge.demoCase.toLowerCase()}` : panelNotes[instrument]}
+              {ledger ? ledgerCaption(ledger) : panelNotes[instrument]}
             </p>
           </div>
         )}

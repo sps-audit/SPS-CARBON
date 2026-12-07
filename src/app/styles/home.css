@@ -172,23 +172,6 @@
     font-weight: 600;
   }
 
-  .hd-org span {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 8px;
-    background: var(--petrol);
-    color: var(--viridian);
-    font-size: var(--t-micro);
-    font-weight: 700;
-  }
-
-  html[data-theme="dark"] .hd-org span {
-    background: var(--viridian);
-    color: var(--petrol);
-  }
-
   .hd-main {
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -230,14 +213,6 @@
     fill: none;
     stroke: var(--line);
     stroke-dasharray: 3 5;
-  }
-
-  .hd-trend {
-    fill: none;
-    stroke: var(--ink-3);
-    stroke-width: 1.5;
-    stroke-dasharray: 5 6;
-    vector-effect: non-scaling-stroke;
   }
 
   .hd-plan {
@@ -443,36 +418,6 @@
     text-align: right;
   }
 
-  .hf-actions {
-    display: grid;
-    gap: 0.15rem;
-    padding-top: 0.25rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .hf-actions li {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.35rem 0;
-    color: var(--ink-3);
-    font-size: var(--t-meta);
-    transition: color var(--d-3) var(--ease);
-  }
-
-  .hf-actions strong {
-    flex: none;
-    font-weight: 560;
-  }
-
-  .hf-actions li.is-in {
-    color: var(--ink);
-  }
-
-  .hf-actions li.is-in strong {
-    color: var(--signal);
-  }
-
   .hf-foot {
     color: var(--ink-3);
     font-size: var(--t-micro);
@@ -553,7 +498,7 @@
       font-size: 2.6rem;
     }
 
-    .hd-top .demo-chip {
+    .hd-top .hd-chip {
       display: none;
     }
 

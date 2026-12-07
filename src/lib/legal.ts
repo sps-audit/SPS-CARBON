@@ -52,7 +52,7 @@ export const legalPages: EditorialPage[] = [
         id: "objet",
         title: "Objet du site",
         body: [
-          "Le site présente la plateforme SPS-CARBON, ses offres et le cabinet qui la porte. Il permet de préparer une demande de contact et d’ouvrir la démonstration de la plateforme.",
+          "Le site présente la plateforme SPS-CARBON, ses offres et le cabinet qui la porte. Il permet d’envoyer une demande de contact ou une demande d’accès à la plateforme.",
           "Le site ne permet pas de créer un compte client, de souscrire un abonnement, de commander ou de payer en ligne. Le périmètre, les livrables, les délais et les conditions d’une mission sont à préciser dans une proposition adaptée au besoin exprimé.",
         ],
       },
@@ -212,7 +212,7 @@ export const legalPages: EditorialPage[] = [
     kicker: "Conditions d’utilisation",
     title: "Le cadre d’utilisation de cette présentation",
     description:
-      "Des repères pour consulter les contenus et comprendre les limites de la démonstration.",
+      "Des repères pour consulter les contenus et comprendre leurs limites.",
     sections: [
       {
         id: "version",
@@ -231,11 +231,11 @@ export const legalPages: EditorialPage[] = [
         ],
       },
       {
-        id: "demonstration",
-        title: "Le statut de la démonstration",
+        id: "illustrations",
+        title: "Les écrans présentés",
         body: [
-          "La démonstration illustre un parcours de travail avec des données et des facteurs d’exemple. Ses résultats ne doivent pas être utilisés pour un inventaire réel, une déclaration réglementaire, une communication environnementale ou une décision reposant sur des émissions vérifiées.",
-          "La plateforme est en programme pilote, avec un accès ouvert sur invitation : toutes les fonctionnalités présentées en démonstration ne sont pas encore des services ouverts. La démonstration ne doit pas recevoir de documents confidentiels ni de données réelles nécessitant un espace sécurisé.",
+          "Les écrans et documents montrés sur le site en présentent la structure : colonnes, étapes et états. Ils ne contiennent aucune donnée d’entreprise et ne constituent ni un inventaire, ni un résultat.",
+          "La plateforme est en programme pilote, avec un accès ouvert sur invitation : toutes les fonctionnalités présentées ne sont pas encore des services ouverts.",
         ],
       },
       {

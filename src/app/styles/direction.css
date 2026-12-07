@@ -31,7 +31,6 @@
   .t-h3,
   .specimen h3,
   .phase-title,
-  .gallery figcaption,
   .board-legend strong {
     font-family: var(--font-display);
   }
@@ -143,29 +142,7 @@
     max-width: 66rem;
   }
 
-  /* ---------- Real screens ---------- */
-  .screen {
-    display: block;
-  }
-
-  .screen img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* The 4K captures exist in light only: in the dark version they are dimmed a
-     step so they sit in the page instead of glaring (dark captures to come). */
-  html[data-theme="dark"] .screen img {
-    filter: brightness(0.84) contrast(1.04);
-  }
-
-  /* A screen under the bezel: no inner padding, the capture fills the card. */
-  .capture-bezel .bezel-card {
-    line-height: 0;
-  }
-
-  /* Home, the five modules: the module's screen centred on its plate. */
+  /* Home, the five modules: the module's ledger on its plate. */
   .showcase-plate .plate-body {
     display: grid;
     place-items: center;
@@ -180,7 +157,7 @@
     min-height: clamp(24rem, 18rem + 12vw, 32rem);
   }
 
-  /* Inner page heads: a real screen on the page's plate. */
+  /* Inner page heads: a drawn screen on the page's plate. */
   .head-plate.is-screen .plate-face {
     min-height: 0;
   }
@@ -204,7 +181,7 @@
     white-space: nowrap;
   }
 
-  /* "Pourquoi SPS-CARBON": the ISO report, a real screen, given the wide column. */
+  /* "Pourquoi SPS-CARBON": the ISO report's ledger, given the wide column. */
   @media (min-width: 901px) {
     .why-row.is-flip {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -215,55 +192,13 @@
     margin: 0;
   }
 
-  .why-screen-frame {
-    overflow: hidden;
-    border-radius: var(--r-l);
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -32px rgba(6, 33, 41, 0.4);
-  }
-
   .why-screen figcaption {
     margin-top: 0.8rem;
     color: var(--ink-3);
     font-size: var(--t-meta);
   }
 
-  /* The platform page: the bilan, screen by screen. */
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.5rem, 1rem + 2vw, 3rem) var(--col-gap);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .gallery figure {
-    margin: 0;
-  }
-
-  .gallery-frame {
-    overflow: hidden;
-    border-radius: var(--r-m);
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line-2), 0 24px 50px -28px rgba(6, 33, 41, 0.4);
-  }
-
-  .gallery figcaption {
-    margin-top: 0.8rem;
-    font-size: 1.05rem;
-    font-weight: 640;
-    font-stretch: 106%;
-    letter-spacing: -0.01em;
-  }
-
-  @media (max-width: 760px) {
-    .gallery {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  /* ---------- The demonstration: the real dashboard, annotated ---------- */
+  /* ---------- Access by invitation: the path, then the bilan's steps ---------- */
   .board-grid {
     display: grid;
     grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
@@ -279,32 +214,6 @@
 
   .board-plate .plate-body {
     padding: 3.25rem clamp(0.6rem, 0.1rem + 2.2vw, 2.5rem) clamp(0.6rem, 0.1rem + 2.2vw, 2.5rem);
-  }
-
-  .board-shot {
-    position: relative;
-  }
-
-  .board-marks {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .board-marks li {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    width: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
-    height: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
-    border-radius: 50%;
-    background: var(--signal-fill);
-    color: var(--petrol);
-    box-shadow: 0 0 0 3px rgba(6, 33, 41, 0.55);
-    font-size: var(--t-meta);
-    font-weight: 700;
-    line-height: 1;
-    transform: translate(-50%, -50%);
   }
 
   .board-legend {

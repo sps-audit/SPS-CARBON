@@ -40,21 +40,6 @@
     display: block;
   }
 
-  /* The "fictional company" chip becomes a caption line above the screen. */
-  .plate-edge {
-    position: static;
-    margin: 0 0 0.75rem;
-  }
-
-  .plate-edge .demo-chip {
-    padding: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    color: var(--ink-3);
-    font-size: var(--t-meta);
-  }
-
   /* A frame around a product piece: nothing but what it holds. */
   .bezel-card {
     border-radius: 0;
@@ -62,11 +47,8 @@
     box-shadow: none;
   }
 
-  /* Real screens: flat, one fine border, the corners of the platform's windows. */
-  .capture-bezel .bezel-card,
-  .why-screen-frame,
-  .gallery-frame,
-  .screens-frame {
+  /* Drawn screens: flat, one fine border, the corners of the platform's windows. */
+  .capture-bezel .bezel-card {
     overflow: hidden;
     border-radius: var(--r-s);
     background: var(--surface);
@@ -159,7 +141,7 @@
     padding-top: 0.5rem;
   }
 
-  /* ---------- The demonstration ---------- */
+  /* ---------- Access by invitation ---------- */
   .board-legend {
     border-top: 2px solid var(--ink);
   }
@@ -433,7 +415,7 @@
 /*
  * Rhythm and hierarchy (v14.1, 1 Dec 2026, after a true-size review of every page):
  * sections closer together, section titles a step smaller than page titles,
- * one quiet caption under every real screen, no empty panel behind the hero.
+ * one quiet caption under every screen, no empty panel behind the hero.
  */
 @layer direction {
   :root {
@@ -455,7 +437,7 @@
     margin-bottom: clamp(2rem, 1.5rem + 1.4vw, 3rem);
   }
 
-  /* A caption sits right under its screen, quiet, never a floating label. */
+  /* A caption sits right under its panel, quiet, never a floating label. */
   .plate-caption {
     margin-top: 0.7rem;
     padding: 0;
@@ -475,8 +457,7 @@
 
   .plate.head-plate.is-screen .plate-body,
   .plate.showcase-plate .plate-body,
-  .plate.board-plate .plate-body,
-  .plate.capture-plate .plate-body {
+  .plate.board-plate .plate-body {
     padding: 0;
   }
 
@@ -505,5 +486,107 @@
   /* The firm's map needs no label above it: its caption says it. */
   .pi-map .pi-head {
     display: none;
+  }
+}
+
+/*
+ * The platform's screens drawn as ledgers (7 Dec 2026, components/screen-ledger.tsx):
+ * the site shows no fictitious data, so a panel holds what a screen holds —
+ * named columns, kinds of rows, states — flat, with one fine border.
+ */
+@layer direction {
+  .sl .bezel-card {
+    padding: 0 clamp(0.9rem, 0.5rem + 1.2vw, 1.5rem) clamp(0.6rem, 0.4rem + 0.6vw, 1rem);
+  }
+
+  .sl-bar {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 0 calc(-1 * clamp(0.9rem, 0.5rem + 1.2vw, 1.5rem)) 1.1rem;
+    padding: 0.8rem clamp(0.9rem, 0.5rem + 1.2vw, 1.5rem);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--t-meta);
+  }
+
+  .sl-brand {
+    color: var(--ink-3);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .sl-title {
+    color: var(--ink);
+    font-weight: 640;
+  }
+
+  .sl-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid var(--ink);
+    font-size: var(--t-small);
+  }
+
+  .sl-table th,
+  .sl-table td {
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.4;
+  }
+
+  .sl-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .sl-table thead th {
+    padding-block: 0.6rem;
+    color: var(--ink-3);
+    font-size: var(--t-meta);
+    font-weight: 640;
+    letter-spacing: 0.02em;
+  }
+
+  .sl-table tbody th {
+    color: var(--ink);
+    font-weight: 620;
+  }
+
+  .sl-table td {
+    color: var(--ink-2);
+  }
+
+  .sl-table .sl-state-cell {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* States mean something: green done, amber to check, no colour while waiting. */
+  .sl-state {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--line);
+    color: var(--ink-2);
+    font-size: var(--t-meta);
+    font-weight: 620;
+  }
+
+  .sl-state.is-ok {
+    background: var(--signal-soft);
+    color: var(--signal);
+  }
+
+  .sl-state.is-check {
+    background: var(--check-soft);
+    color: var(--check);
+  }
+
+  @media (max-width: 600px) {
+    .sl-table .sl-extra {
+      display: none;
+    }
   }
 }

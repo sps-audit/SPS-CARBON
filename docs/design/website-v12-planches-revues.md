@@ -13,7 +13,7 @@ tabs, cover with pen and stamp, signed-letter close). v12 goes back to the v9 de
 | --- | --- |
 | Hero with the glass dashboard and its floating cards (goal slider) | Title set on the left, never centred (direction) |
 | Plates: atmosphere image, bezel, registration marks, plate numbers | Real 4K screens of the platform on the plates instead of drawn fragments (CEO: "no real images") |
-| Keycap showcase of the five modules | Each module shows its real screen (`lib/screens.ts`) |
+| Keycap showcase of the five modules | Each module shows its screen drawn as a ledger (`lib/screen-ledgers.ts`, 7 Dec 2026) |
 | Offers as specimen cards on their plate, mission as phase cards | Fewer words in every lead; titles without a final stop |
 | The close on the jade plate | Footer without link columns: two ruled lines of pages (direction) |
 | The floating header bar and its gliding mark | No mega menu, no frosted glass: plain links on an opaque bar (direction) |
@@ -81,8 +81,10 @@ Every page was checked in full-page screenshots at 1440 px (headless Chrome) and
 ## Files
 
 - `src/app/styles/direction.css`: the review's finish, its own layer, last.
-- `src/components/screen.tsx`, `src/lib/screens.ts`, `public/images/ecrans/*`: the real screens.
-- `src/components/annotated-board.tsx`: the annotated dashboard.
+- `src/components/screen-ledger.tsx`, `src/lib/screen-ledgers.ts`: the platform's screens drawn as ledgers.
+  Since 7 Dec 2026 the site shows no fictitious data (the user): the 4K captures of the demonstration
+  company, the annotated dashboard and the demonstration links are gone; `components/access-path.tsx`
+  shows the way in by invitation instead.
 - `src/app/fonts/Archivo-VF.woff2` (+ licence): Archivo, 82 KB, subset to French.
 - Removed: `import-demo`, `feature-tour`, `audience-picker`, `hold-button`, `import.css`, the drawn
   module fragments and their styles, the accordion styles.

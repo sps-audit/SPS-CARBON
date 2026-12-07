@@ -1,20 +1,20 @@
 import Link from "next/link";
 import { CoastMap } from "./coast-map";
-import { Screen } from "./screen";
+import { ScreenLedger } from "./screen-ledger";
 import { SafeperformLogo } from "@/components/safeperform-logo";
 
 /*
  * "Pourquoi SPS-CARBON" (home page): the three differences the firm stands
- * on, each shown with the real thing rather than an icon card: the
- * consultant's review on the demo data, the ISO report the platform writes
- * (its real screen, v12), the map of where the firm is. One sentence each.
- * Nothing is invented: demo data is named as such, the rest are facts.
+ * on, each shown with the real thing rather than an icon card: what the
+ * consultant's review checks, how the ISO report meets the firm's ISO
+ * systems, the map of where the firm is. One sentence each.
+ * Nothing is invented: no company, no person, no figure (7 Dec 2026).
  */
 
 const review = [
-  { label: "Fer blanc pour boîtes", value: "1 450 t", state: "Pièce jointe", tone: "ok" },
-  { label: "Eaux usées, écart avec 2024", value: "+32 %", state: "À justifier", tone: "check" },
-  { label: "Gazole, camions frigorifiques", value: "42 000 L", state: "Contrôlé", tone: "ok" },
+  { label: "Une pièce par ligne", value: "Facture jointe", state: "Contrôlé", tone: "ok" },
+  { label: "Écart avec l’année précédente", value: "Hausse inhabituelle", state: "À justifier", tone: "check" },
+  { label: "Unité et facteur", value: "Cohérents avec la source", state: "Contrôlé", tone: "ok" },
 ] as const;
 
 const anchors = [
@@ -46,7 +46,7 @@ export function WhyUs() {
             <figure className="why-ui" data-ui>
               <figcaption className="why-ui-head">
                 <span>Revue de la consultante</span>
-                <span className="why-ui-note">Conserverie Atlas, entreprise fictive</span>
+                <span className="why-ui-note">Ce que la revue vérifie</span>
               </figcaption>
               <ul className="why-review">
                 {review.map((row) => (
@@ -59,7 +59,7 @@ export function WhyUs() {
               </ul>
               <p className="why-review-comment">
                 <strong>Consultante SafePerform</strong>
-                Volumes d’eaux usées en hausse : justification demandée, pièce ajoutée au dossier.
+                Hausse inhabituelle : justification demandée avant le calcul, pièce ajoutée au dossier.
               </p>
             </figure>
           </article>
@@ -76,10 +76,8 @@ export function WhyUs() {
               </Link>
             </div>
             <figure className="why-screen">
-              <div className="why-screen-frame">
-                <Screen id="rapport-iso" sizes="(max-width: 1000px) 100vw, 720px" />
-              </div>
-              <figcaption>Rapport ISO 14064-1 généré par la plateforme, démonstration Conserverie Atlas</figcaption>
+              <ScreenLedger id="iso" />
+              <figcaption>Rapport ISO 14064-1 · correspondance avec vos systèmes ISO</figcaption>
             </figure>
           </article>
 

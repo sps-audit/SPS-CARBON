@@ -4,8 +4,8 @@ import { Bezel } from "./plate";
 
 /*
  * The fragment at the head of the firm's page (its map), held by the
- * double-rim bezel on the page's plate (page-head.tsx). The other inner pages
- * show a real screen of the platform there instead (v12, 30 Nov 2026).
+ * double-rim bezel on the page's plate (page-head.tsx). The platform,
+ * solutions and method pages show a screen drawn as a ledger there instead.
  * Decorative (aria-hidden): every fact it shows is also in the page text.
  */
 
@@ -34,7 +34,7 @@ function Cabinet() {
   );
 }
 
-/* Pages whose header shows a real screen (src/lib/screens.ts) have no fragment here. */
+/* Pages whose header shows a drawn screen (src/lib/screen-ledgers.ts) have no fragment here. */
 const instruments: Partial<Record<InstrumentName, () => ReactNode>> = {
   cabinet: Cabinet,
 };

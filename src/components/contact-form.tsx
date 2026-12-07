@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { company } from "@/lib/company";
-import { platformDemo } from "@/lib/demo-case";
 import { canSend, deliver } from "@/lib/deliver";
 
 // Indexes are used in links (?sujet=N): keep the order, append new subjects at the end.
@@ -433,9 +432,9 @@ export function ContactForm() {
                 Réserver un appel de 30 min
               </a>
             ) : null}
-            <a className={company.bookingUrl ? "link" : "btn"} href={platformDemo.url} target="_blank" rel="noopener">
-              Ouvrir la démonstration
-            </a>
+            <Link className={company.bookingUrl ? "link" : "btn"} href="/plateforme">
+              Découvrir la plateforme
+            </Link>
           </div>
         </section>
       ) : (

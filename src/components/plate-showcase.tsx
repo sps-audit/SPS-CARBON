@@ -2,16 +2,16 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { Plate, Bezel } from "./plate";
-import { Screen } from "./screen";
-import { plateModules, showcaseLabel, plateEdge } from "@/lib/plates";
-import { screens } from "@/lib/screens";
+import { Plate } from "./plate";
+import { ScreenLedger } from "./screen-ledger";
+import { plateModules, showcaseLabel } from "@/lib/plates";
+import { ledgerCaption } from "@/lib/screen-ledgers";
 
 /*
  * Home, the five modules: on the left, one row per module (1 to 5) and the
- * question the module answers; on the right, the module's real 4K screen,
- * shown flat with one fine border, its caption under it (the CEO asked for
- * real images; v14: no card, no photograph behind; screens in src/lib/screens.ts).
+ * question the module answers; on the right, the module's screen drawn as a
+ * ledger, flat with one fine border, its caption under it (no fictitious data
+ * since 7 Dec 2026; v14: no card, no photograph behind).
  *
  * A real tablist: arrows, Home and End move between the keycaps, and the
  * digits 1 to 5 select a module while the focus is on the keycaps. No key is
@@ -81,13 +81,9 @@ export function PlateShowcase() {
       </div>
       <div className="showcase-stage" role="tabpanel" id="module-panel" aria-labelledby={`module-tab-${m.id}`}>
         <Plate key={m.id} className={`showcase-plate is-${m.id}`}>
-          <Bezel className="showcase-screen capture-bezel">
-            <Screen id={m.screen} sizes="(max-width: 1000px) 92vw, 760px" />
-          </Bezel>
+          <ScreenLedger id={m.ledger} className="showcase-screen" />
         </Plate>
-        <p className="plate-caption">
-          {screens[m.screen].label} · capture de la plateforme, {plateEdge.demoCase.toLowerCase()}
-        </p>
+        <p className="plate-caption">{ledgerCaption(m.ledger)}</p>
       </div>
     </div>
   );

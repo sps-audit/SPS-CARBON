@@ -1,35 +1,35 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { Screen } from "./screen";
-import { screens, type ScreenId } from "@/lib/screens";
+import { ScreenLedger } from "./screen-ledger";
+import { ledgerCaption, type LedgerId } from "@/lib/screen-ledgers";
 
 /*
  * Solutions, "Ce que vous recevez" (v14, 1 Dec 2026): the four documents as a
- * ledger on the left; the one chosen shows its real screen in the platform on
- * the right (demonstration data). Replaces the fan of drawn documents.
+ * ledger on the left; the one chosen shows its contents on the right, drawn
+ * as a ledger (no fictitious data since 7 Dec 2026).
  * A real tablist: arrows, Home and End move between the documents.
  */
-const docs: { name: string; text: string; screen: ScreenId }[] = [
+const docs: { name: string; text: string; ledger: LedgerId }[] = [
   {
     name: "Rapport de bilan carbone",
     text: "Synthèse pour la direction, résultats par scope, par site et par source, avec la part estimée clairement indiquée.",
-    screen: "rapport-iso",
+    ledger: "rapport",
   },
   {
     name: "Annexe méthodologique",
     text: "Périmètre, facteurs d’émission, sources, versions, hypothèses et limites : tout ce qu’un vérificateur demandera.",
-    screen: "facteurs-emission",
+    ledger: "annexe",
   },
   {
     name: "Plan de réduction",
     text: "Les actions prioritaires, leurs responsables, leurs échéances et l’effet attendu, à suivre d’une année sur l’autre.",
-    screen: "plan-reduction",
+    ledger: "plan-document",
   },
   {
     name: "Fiche produit MACF",
     text: "Pour les exportateurs concernés : données de production et émissions intrinsèques à transmettre au client européen.",
-    screen: "macf-cbam",
+    ledger: "fiche-macf",
   },
 ];
 
@@ -79,12 +79,8 @@ export function Deliverables() {
         ))}
       </div>
       <figure className="deliv-figure" role="tabpanel" id="deliv-panel" aria-labelledby={`deliv-tab-${active}`}>
-        <div className="deliv-frame" key={doc.screen}>
-          <Screen id={doc.screen} sizes="(max-width: 1000px) 100vw, 720px" />
-        </div>
-        <figcaption>
-          {screens[doc.screen].label} · capture de la plateforme, entreprise fictive de la démonstration
-        </figcaption>
+        <ScreenLedger key={doc.ledger} id={doc.ledger} />
+        <figcaption>{ledgerCaption(doc.ledger)}</figcaption>
       </figure>
     </div>
   );

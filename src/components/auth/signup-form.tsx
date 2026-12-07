@@ -266,8 +266,8 @@ export function SignupForm() {
           </li>
         </ol>
         <div className="auth-alt">
-          <Link href="/plateforme#demonstration" className="link">
-            Essayer la démonstration
+          <Link href="/contact" className="link">
+            Demander un cadrage
           </Link>
           <Link href="/offres" className="link">
             Voir les offres

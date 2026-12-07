@@ -409,7 +409,7 @@
     background: var(--line);
   }
 
-  .demo-chip {
+  .hd-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.45em;
@@ -423,14 +423,6 @@
     background: color-mix(in srgb, var(--surface) 80%, transparent);
     box-shadow: inset 0 0 0 1px var(--line);
     white-space: nowrap;
-  }
-
-  .demo-chip::before {
-    content: "";
-    width: 0.45em;
-    height: 0.45em;
-    border-radius: 50%;
-    background: var(--check-fill);
   }
 }
 

@@ -24,7 +24,7 @@ export const editorialPages: EditorialPage[] = [
         title: "Un fil conducteur pour votre démarche carbone",
         body: [
           "Les informations nécessaires à un inventaire existent souvent déjà : factures, relevés de compteurs, achats de carburant, registres de production ou données de transport. Leur dispersion, leurs unités et leurs périodes rendent leur exploitation difficile. SPS-CARBON est conçu pour organiser ce travail autour d’un périmètre explicite et d’une méthode partagée.",
-          "La démonstration de cette page ouvre la plateforme elle-même sur une entreprise fictive, Conserverie Atlas : ses données sont d’exemple, ses calculs suivent les facteurs FM6E v17. Les missions menées avec nos consultants appliquent dès aujourd’hui la même méthode ; les espaces clients de la plateforme ouvrent progressivement.",
+          "Les missions menées avec nos consultants appliquent dès aujourd’hui cette méthode. Les espaces entreprise de la plateforme ouvrent progressivement, sur invitation, après un premier échange.",
         ],
         bullets: [
           "Une lecture simple pour la direction, avec le détail nécessaire à la revue technique.",
@@ -67,7 +67,7 @@ export const editorialPages: EditorialPage[] = [
         ],
         bullets: [
           "Conserver les hypothèses, exclusions et règles de conversion.",
-          "Séparer les facteurs de démonstration des références retenues pour une mission réelle.",
+          "Garder la version de chaque facteur retenu, pour qu’un bilan validé reste reproductible.",
           "Rendre les données et les calculs examinables sans présenter cette capacité comme une certification.",
         ],
       },
@@ -88,11 +88,11 @@ export const editorialPages: EditorialPage[] = [
         id: "trajectoire",
         title: "Un socle solide, puis des extensions",
         body: [
-          "La démonstration montre un bilan d’exemple complet, sur les Scopes 1, 2 et 3. Pour une entreprise réelle, le périmètre se fixe au cadrage : procédés, fluides frigorigènes, achats ou transport sont examinés selon l’activité.",
+          "Le périmètre de chaque entreprise se fixe au cadrage : procédés, fluides frigorigènes, achats ou transport sont examinés selon l’activité.",
           "Chaque extension se construit à partir de cas métiers et de règles validées. Les catégories du Scope 3, la préparation des données MACF et les empreintes de produits répondent à des besoins distincts ; chacun a son propre cadrage.",
         ],
         bullets: [
-          "Démonstration : une entreprise fictive, un bilan d’exemple, les facteurs FM6E v17.",
+          "Référentiel : les facteurs FM6E v17, chacun avec sa source et sa version.",
           "Socle : collecte, pièces justificatives, revue, calculs documentés et rapports versionnés.",
           "Extensions : catégories prioritaires du Scope 3, suivi des actions et parcours MACF.",
         ],
@@ -317,12 +317,12 @@ export const editorialPages: EditorialPage[] = [
         id: "engagements",
         title: "La transparence comme principe de conception",
         body: [
-          "Nous voulons que chaque résultat puisse être accompagné de ses éléments d’explication. Cela implique de montrer les données manquantes, de justifier les estimations et de distinguer une fonctionnalité visible en démonstration d’une capacité opérationnelle mise à disposition.",
+          "Nous voulons que chaque résultat puisse être accompagné de ses éléments d’explication. Cela implique de montrer les données manquantes, de justifier les estimations et de distinguer une fonctionnalité annoncée d’une capacité opérationnelle mise à disposition.",
           "La même exigence s’applique aux engagements présentés : le périmètre d’une mission, ses livrables et ses conditions doivent être explicites. Une méthode documentée aide à préparer une revue, mais ne vaut pas à elle seule reconnaissance, certification ou vérification indépendante.",
         ],
         bullets: [
           "Décrire clairement ce qui est couvert et ce qui reste à traiter.",
-          "Préserver la distinction entre donnée réelle, estimation et démonstration.",
+          "Préserver la distinction entre donnée mesurée, estimation et hypothèse.",
           "Expliquer les décisions méthodologiques et les changements de version.",
         ],
       },

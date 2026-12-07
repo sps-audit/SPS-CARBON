@@ -76,13 +76,6 @@
     margin: 0;
   }
 
-  .deliv-frame {
-    overflow: hidden;
-    border-radius: var(--r-s);
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line-2);
-  }
-
   .deliv-figure figcaption {
     margin-top: 0.75rem;
     color: var(--ink-3);

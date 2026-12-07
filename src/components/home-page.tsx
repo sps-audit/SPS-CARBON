@@ -2,19 +2,19 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { HeroInstrument } from "./hero-instrument";
 import { PlateShowcase } from "./plate-showcase";
-import { AnnotatedBoard, boardNotes } from "./annotated-board";
+import { AccessPath } from "./access-path";
 import { PlanColumns } from "./plan-columns";
 import { PhasePlate } from "./phase-plate";
 import { WhyUs } from "./why-us";
 import { offerPlate, phasePlate } from "@/lib/plates";
-import { demoCase, platformDemo } from "@/lib/demo-case";
 
 /*
  * Home (v12, 30 Nov 2026): the "planches" design of v9, with what the
  * direction and the CEO asked for in their reviews: petrol as the dominant
- * surface (hero, demonstration, mission, close), headlines in Archivo, the
- * product on its real 4K screens, fewer words, still headings, questions as
- * Q./R. instead of an accordion, nothing given away for free.
+ * surface (hero, access, mission, close), headlines in Archivo, the
+ * product's screens drawn as ledgers (no fictitious data since 7 Dec 2026),
+ * fewer words, still headings, questions as Q./R. instead of an accordion,
+ * nothing given away for free.
  * Map: docs/design/website-v12-planches-revues.md.
  */
 
@@ -57,57 +57,13 @@ export function HomePage() {
             <h2 className="t-h2" id="bento-title">
               Cinq modules, de la collecte à l’envoi du bilan
             </h2>
-            <p className="t-lead">
-              Les vrais écrans de SPS-CARBON, sur le bilan {demoCase.current.year} de {demoCase.name}, l’entreprise fictive de la
-              démonstration.
-            </p>
+            <p className="t-lead">Chaque module tient sur un écran : ce qu’il range, ce qu’il signale, ce qu’il reste à faire.</p>
           </div>
           <PlateShowcase />
         </div>
       </section>
 
-      <section className="chapter board-chapter" id="demonstration" aria-labelledby="demo-title">
-        <div className="wrap board-grid">
-          <div className="board-copy">
-            <h2 className="t-h2" id="demo-title">
-              Ouvrez la vraie plateforme
-            </h2>
-            <ol className="board-legend">
-              {boardNotes.map((note, n) => (
-                <li key={note.title}>
-                  <span className="board-legend-n" aria-hidden="true">
-                    {n + 1}
-                  </span>
-                  <strong>{note.title}</strong>
-                  <span>{note.text}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="section-cta">
-              <a href={platformDemo.url} className="btn btn-signal" target="_blank" rel="noopener">
-                {platformDemo.cta}
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
-              <span className="t-meta">{platformDemo.note}</span>
-            </div>
-          </div>
-          <AnnotatedBoard />
-        </div>
-        <ul className="wrap board-roles">
-          <li>
-            <strong>Cliente</strong>
-            Saisir, contrôler, suivre le plan
-          </li>
-          <li>
-            <strong>Consultante SafePerform</strong>
-            Revoir, commenter, valider
-          </li>
-          <li>
-            <strong>Vérificateur indépendant</strong>
-            Échantillonner, rendre un avis
-          </li>
-        </ul>
-      </section>
+      <AccessPath />
 
       <WhyUs />
 

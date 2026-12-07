@@ -73,8 +73,8 @@ export function LoginForm() {
           <button type="button" className="link" onClick={() => setStage("email")}>
             Utiliser une autre adresse
           </button>
-          <Link href="/plateforme#demonstration" className="link">
-            Essayer la démonstration
+          <Link href="/contact" className="link">
+            Demander un cadrage
           </Link>
         </div>
       </section>
@@ -122,7 +122,7 @@ export function LoginForm() {
 
       <nav className="auth-links" aria-label="Liens utiles">
         <Link href="/plateforme">Découvrir la plateforme</Link>
-        <Link href="/plateforme#demonstration">Voir la démonstration</Link>
+        <Link href="/inscription">Demander un accès</Link>
         <Link href="/offres">Offres</Link>
         <Link href="/contact">Aide et contact</Link>
       </nav>

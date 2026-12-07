@@ -385,9 +385,8 @@
     box-shadow: 0 0 0 1px var(--line-2);
   }
 
-  .mega-visual .screen img {
-    display: block;
-    width: 100%;
+  .mega-visual.is-logo img {
+    width: 52%;
     height: auto;
   }
 

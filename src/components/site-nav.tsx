@@ -2,15 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Screen } from "./screen";
 import { SafeperformLogo } from "./safeperform-logo";
-import type { ScreenId } from "@/lib/screens";
 
 /*
  * Desktop navigation: a gliding indicator and a panel that drops from the
  * header bar for each section (the user asked for it back on 1 Dec 2026), with
- * its contents and a featured entry that shows the real thing: a screen of the
- * platform, or the firm's logo. Keyboard: focusing a top link opens its panel;
+ * its contents and a featured entry under the product's or the firm's logo
+ * (no screen of fictitious data since 7 Dec 2026). Keyboard: focusing a top link opens its panel;
  * Tab continues into the panel; Escape closes.
  */
 
@@ -22,8 +20,8 @@ type Section = {
   intro: string;
   numbered?: boolean;
   entries: Entry[];
-  /** The featured entry: a real screen of the platform, or the firm's logo. */
-  feature: { kicker: string; title: string; href: string; cta: string; visual: ScreenId | "cabinet" };
+  /** The featured entry, under the product's logo or the firm's. */
+  feature: { kicker: string; title: string; href: string; cta: string; visual: "produit" | "cabinet" };
 };
 
 export const navSections: Section[] = [
@@ -39,7 +37,7 @@ export const navSections: Section[] = [
       { label: "Pilotage et plan d’action", href: "/plateforme#pilotage", note: "Des priorités, pas seulement un total" },
       { label: "Méthodologie", href: "/methodologie", note: "Six étapes, GHG Protocol et ISO 14064-1" },
     ],
-    feature: { kicker: "Démonstration", title: "Explorez l’espace client avec des données fictives", href: "/plateforme#demonstration", cta: "Essayer la démonstration", visual: "tableau-de-bord" },
+    feature: { kicker: "Accès sur invitation", title: "Un espace ouvert par notre équipe, après un premier échange", href: "/inscription", cta: "Demander un accès", visual: "produit" },
   },
   {
     href: "/solutions",
@@ -53,7 +51,7 @@ export const navSections: Section[] = [
       { label: "Selon votre secteur", href: "/solutions#entreprises", note: "Industrie, services, commerce, export" },
       { label: "Livrables et cadrage", href: "/solutions#livrables", note: "Ce que vous recevez, et quand" },
     ],
-    feature: { kicker: "Livrables", title: "Un rapport, un plan d’action, un dossier prêt à être relu", href: "/solutions#livrables", cta: "Voir les livrables", visual: "rapport-iso" },
+    feature: { kicker: "Livrables", title: "Un rapport, un plan d’action, un dossier prêt à être relu", href: "/solutions#livrables", cta: "Voir les livrables", visual: "produit" },
   },
   {
     href: "/offres",
@@ -66,7 +64,7 @@ export const navSections: Section[] = [
       { label: "Options", href: "/offres#options", note: "Sites, formation, vérification…" },
       { label: "Comment est fixé le prix", href: "/offres#prix", note: "Quatre éléments, aucun abonnement" },
     ],
-    feature: { kicker: "Configurateur", title: "Composez votre périmètre en trois questions", href: "/offres#composer", cta: "Composer mon périmètre", visual: "plan-reduction" },
+    feature: { kicker: "Configurateur", title: "Composez votre périmètre en trois questions", href: "/offres#composer", cta: "Composer mon périmètre", visual: "produit" },
   },
   {
     href: "/cabinet",
@@ -92,8 +90,9 @@ function Visual({ kind }: { kind: Section["feature"]["visual"] }) {
       </span>
     );
   return (
-    <span className="mega-visual" aria-hidden="true">
-      <Screen id={kind} sizes="320px" />
+    <span className="mega-visual is-logo" aria-hidden="true">
+      <img className="logo-on-dark" src="/brand/logo-light.svg" width="200" height="25" alt="" />
+      <img className="logo-on-light" src="/brand/logo-dark.svg" width="200" height="25" alt="" />
     </span>
   );
 }
