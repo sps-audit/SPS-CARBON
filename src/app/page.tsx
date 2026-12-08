@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { HomePage } from "@/components/home-page";
+import { JsonLd } from "@/components/json-ld";
+import { homeStructuredData } from "@/lib/structured-data";
 
 // Title, description and share card come from the layout.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
-  return <HomePage />;
+  return (
+    <>
+      <JsonLd data={homeStructuredData} />
+      <HomePage />
+    </>
+  );
 }
