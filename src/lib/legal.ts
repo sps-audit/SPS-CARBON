@@ -96,7 +96,7 @@ export const legalPages: EditorialPage[] = [
           ? [
               `Lorsque vous choisissez « Envoyer ma demande », les informations saisies (nom, e-mail, téléphone et entreprise s’ils sont indiqués, besoin, sites, échéance et message) sont enregistrées dans ${store}. Seules les personnes de SAFEPERFORM SOLUTIONS habilitées à traiter ces demandes peuvent les lire.`,
               "La demande est accompagnée de la page du site depuis laquelle vous écrivez et de la page consultée juste avant, pour comprendre ce qui vous amène. Pour limiter les envois abusifs, une empreinte de votre adresse IP, calculée de façon irréversible, est conservée 24 heures ; l’adresse elle-même n’est pas enregistrée.",
-              "Si l’envoi n’aboutit pas, le message est conservé dans la page sous forme de brouillon : vous pouvez alors l’ouvrir dans votre messagerie ou le copier, et décidez vous-même de son envoi.",
+              "Si l’envoi n’aboutit pas, votre message reste dans la page pour que vous puissiez réessayer un peu plus tard ; le numéro de téléphone du cabinet y est aussi indiqué.",
               "Supabase intervient comme prestataire technique d’hébergement. Les données étant hébergées hors du Maroc, ce transfert s’effectue dans les conditions prévues par la loi n° 09-08 pour les transferts à l’étranger.",
             ]
           : [
@@ -116,7 +116,7 @@ export const legalPages: EditorialPage[] = [
         body: [
           "La page « Créer un espace entreprise » recueille les informations nécessaires à l’étude d’une demande d’ouverture d’espace pendant le programme pilote : raison sociale, ICE s’il est indiqué, secteur, nombre de sites et ville ; nom, fonction, e-mail professionnel et téléphone s’il est indiqué de la personne qui fait la demande ; objectif de la démarche et précisions éventuelles ; acceptation des conditions d’utilisation.",
           direct
-            ? `La demande est enregistrée dans ${store} lorsque vous choisissez « Envoyer ma demande », dans les mêmes conditions que la page de contact. Si l’envoi n’aboutit pas, elle vous est proposée sous forme de courriel à envoyer depuis votre messagerie.`
+            ? `La demande est enregistrée dans ${store} lorsque vous choisissez « Envoyer ma demande », dans les mêmes conditions que la page de contact. Si l’envoi n’aboutit pas, elle reste dans la page pour que vous puissiez réessayer, ou appeler le cabinet au numéro indiqué.`
             : "La demande est rédigée dans la page, puis envoyée depuis votre messagerie lorsque vous le décidez ; le site ne la transmet pas lui-même.",
           "Elle sert à vérifier l’entreprise, à préparer un échange de cadrage et, si la demande est retenue, à ouvrir l’espace et à adresser une invitation. Aucun mot de passe n’est demandé sur le site : il est créé à partir du lien d’invitation.",
           "Pendant la saisie, les réponses sont conservées dans le stockage de session de l’onglet (clé « sps-signup ») pour ne pas être perdues en cas de rechargement ; elles sont effacées après l’envoi ou à la fermeture de l’onglet. Les cases d’acceptation ne sont jamais conservées.",
