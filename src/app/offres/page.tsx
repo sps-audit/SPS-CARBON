@@ -12,7 +12,12 @@ const title = "Offres | SPS-CARBON";
 const description =
   "Bilan essentiel (Scopes 1 et 2), bilan complet (Scopes 1, 2 et 3) ou accompagnement MACF : ce que chaque formule vous apporte, ce qui est inclus partout, et comment se fixe le prix.";
 
-export const metadata: Metadata = { title, description, ...shareMetadata(title, description, "offres") };
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/offres" },
+  ...shareMetadata(title, description, "offres"),
+};
 
 /*
  * /offres (v13, 30 Nov 2026): the page answers a buyer's questions in the

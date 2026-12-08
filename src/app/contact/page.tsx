@@ -9,7 +9,12 @@ const title = "Parlons de votre projet | SPS-CARBON";
 const description =
   "Contactez SAFEPERFORM SOLUTIONS à El Jadida pour échanger sur votre inventaire carbone, vos données et vos objectifs QHSE et RSE.";
 
-export const metadata: Metadata = { title, description, ...shareMetadata(title, description, "contact") };
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/contact" },
+  ...shareMetadata(title, description, "contact"),
+};
 
 export default function ContactPage() {
   return (

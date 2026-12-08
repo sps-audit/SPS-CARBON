@@ -80,6 +80,7 @@ export async function generateMetadata({
   return {
     title,
     description: page.description,
+    alternates: { canonical: `/${slug}` },
     ...shareMetadata(title, page.description, (shareCards as readonly string[]).includes(slug) ? (slug as ShareCard) : "accueil"),
   };
 }

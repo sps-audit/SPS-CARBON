@@ -17,7 +17,7 @@ import "./styles/phone.css";
 import "./styles/direction.css";
 import "./styles/ledger.css";
 import { SiteFrame } from "@/components/site-frame";
-import { publicOrigin, shareMetadata } from "@/lib/share";
+import { shareMetadata, siteOrigin } from "@/lib/share";
 import { THEME_BOOT, THEME_COLORS } from "@/lib/theme";
 
 // Mona Sans (SIL Open Font License 1.1, github.com/github/mona-sans), one
@@ -44,7 +44,9 @@ const archivo = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: publicOrigin ? new URL(publicOrigin) : undefined,
+  // Canonical links are set page by page, never here: a page without its own
+  // `alternates` would inherit the layout's and point at the home page.
+  metadataBase: new URL(siteOrigin),
   title: "SPS-CARBON | Comptabilité carbone pour les entreprises au Maroc",
   description:
     "Mesurez, pilotez et réduisez vos émissions. SPS-CARBON réunit vos données d’énergie, de carburant, d’achats et de transport et calcule vos Scopes 1, 2 et 3 avec une méthode traçable, accompagné par un cabinet QHSE et RSE marocain.",

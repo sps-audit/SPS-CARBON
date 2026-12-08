@@ -46,7 +46,7 @@ The legal pages describe the local preview and flag deployment-specific informat
 
 Use this directory as the project root. Import the repository into an authorized Vercel account, select the Next.js framework preset, and use `npm run build`. The static export is configured in `next.config.ts`. No secrets are needed for the website itself.
 
-For social sharing, Vercel's `VERCEL_PROJECT_PRODUCTION_URL` is used when available. Set `NEXT_PUBLIC_SITE_URL` to an actual canonical HTTPS domain when one is chosen, then rebuild. Local builds intentionally omit the social image URL instead of inventing a public domain.
+The public address is fixed in the code: `siteOrigin` in `src/lib/share.ts` (`https://carbone.safe-perform.com`). Canonical links, `robots.txt`, `sitemap.xml`, the share cards and the structured data all name it, so the copy served on `sps-carbon.vercel.app` never competes with the domain. Changing the domain means changing that one constant, then rebuilding.
 
 No Vercel deployment has been created by this build: an authenticated Vercel account is not available in the current environment. The existing product decision to use Vercel is preserved; no alternative hosting account has been registered.
 
