@@ -651,7 +651,26 @@
     font-size: var(--t-small);
   }
 
+  .form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  /* Honeypot for robots: never seen, never focused. */
+  .form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
   @media (max-width: 600px) {
+    .form-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .auth-back {
       display: none;
     }

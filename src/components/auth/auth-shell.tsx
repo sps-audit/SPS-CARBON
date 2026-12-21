@@ -3,7 +3,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ThemeToggle } from "../theme-toggle";
 import { AuthBackdrop } from "./auth-backdrop";
 import { AuthTabs, type AuthRoute } from "./auth-tabs";
 
@@ -71,7 +70,6 @@ export function AuthShell({ children }: { children: ReactNode }) {
             <Link href="/" className="auth-back">
               Retour au site
             </Link>
-            <ThemeToggle />
           </div>
         </header>
 

@@ -1,63 +1,22 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact-form";
-import { PageHead } from "@/components/page-head";
-import { company } from "@/lib/company";
-import { firstExchange } from "@/lib/plates";
+import { DemoRequest } from "@/components/site/demo-request";
 import { shareMetadata } from "@/lib/share";
 
-const title = "Parlons de votre projet | SPS-CARBON";
+const title = "Demander une démo | SPS-CARBON";
 const description =
-  "Contactez SAFEPERFORM SOLUTIONS à El Jadida pour échanger sur votre inventaire carbone, vos données et vos objectifs QHSE et RSE.";
+  "Écrivez au cabinet SafePerform : votre activité, vos sites, votre échéance. Un consultant vous rappelle et précise le périmètre avec vous.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/contact" },
-  ...shareMetadata(title, description, "contact"),
+  ...shareMetadata(title, description),
 };
 
 export default function ContactPage() {
   return (
-    <main id="main" className="page">
-      <PageHead
-        crumb="Contact"
-        title="Votre démarche commence par une conversation"
-        lead="Un premier inventaire, une demande client ou des données à structurer : parlons de votre activité et des décisions que vous souhaitez éclairer."
-        wide
-      />
-
-      <div className="chapter is-tight contact-body s-tint">
-        <div className="wrap contact-layout">
-          <aside className="contact-info" aria-labelledby="contact-info-title">
-            <h2 id="contact-info-title">SAFEPERFORM SOLUTIONS</h2>
-            <p>{company.activity}.</p>
-            <p>
-              Nous commençons par votre contexte : les sites concernés, les données disponibles et le résultat attendu. Cet
-              échange permet de préciser le périmètre d’un accompagnement.
-            </p>
-            <a className="contact-mail" href={`mailto:${company.email}`}>
-              {company.email}
-            </a>
-            <address>{company.address}</address>
-            {company.bookingUrl ? (
-              <a className="btn btn-quiet btn-small contact-book" href={company.bookingUrl} target="_blank" rel="noopener noreferrer">
-                Réserver un appel de 30 min
-              </a>
-            ) : null}
-            <h3>{firstExchange.kicker}</h3>
-            <ul className="dash-list">
-              {firstExchange.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="form-notice">
-              Quelques lignes suffisent pour ce premier contact. Les justificatifs et les informations détaillées pourront
-              être précisés lors du cadrage.
-            </p>
-          </aside>
-          <ContactForm />
-        </div>
-      </div>
+    <main id="main" className="alone">
+      <DemoRequest first />
     </main>
   );
 }

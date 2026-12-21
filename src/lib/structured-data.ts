@@ -1,30 +1,15 @@
 import { cabinetContact } from "./cabinet";
 import { company } from "./company";
-import { plans } from "./offers";
 import { siteOrigin } from "./share";
 
 /*
  * Structured data (schema.org, JSON-LD) read by search engines: who publishes
- * the site, the site's name, and the three formulas. Built only from the facts
- * the site already states (company.ts, cabinet.ts, offers.ts): nothing here is
+ * the site, the site's name, and what it offers. Built only from the facts
+ * the site already states (company.ts, cabinet.ts): nothing here is
  * written twice, and no price is given since none is published.
  */
 
 const organizationId = `${siteOrigin}/#organization`;
-
-// "Lotissement BREIJA, lot 11, Bureau 6, étage 2, 24000 El Jadida, Maroc"
-// split into its parts: street, then postal code and town.
-function postalAddress() {
-  const parts = company.address.split(", ");
-  const [postalCode, ...town] = (parts.at(-2) ?? "").split(" ");
-  return {
-    "@type": "PostalAddress",
-    streetAddress: parts.slice(0, -2).join(", "),
-    postalCode,
-    addressLocality: town.join(" "),
-    addressCountry: "MA",
-  };
-}
 
 const organization = {
   "@type": "Organization",
@@ -36,7 +21,7 @@ const organization = {
   logo: { "@type": "ImageObject", url: `${siteOrigin}/brand/email/safeperform.png`, width: 144, height: 126 },
   email: cabinetContact.email,
   telephone: cabinetContact.phoneHref.replace(/^tel:/, ""),
-  address: postalAddress(),
+  areaServed: { "@type": "Country", name: "Maroc" },
   taxID: company.fiscal,
   identifier: [
     { "@type": "PropertyValue", propertyID: "ICE", value: company.ice },
@@ -61,20 +46,3 @@ export const homeStructuredData = {
   ],
 };
 
-/** /offres: the three formulas, each one a service of the firm. */
-export const offersStructuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    organization,
-    ...plans.map((plan) => ({
-      "@type": "Service",
-      "@id": `${siteOrigin}/offres#${plan.id}`,
-      name: plan.name,
-      description: `${plan.scope}. ${plan.text}`,
-      url: `${siteOrigin}${plan.href}`,
-      provider: { "@id": organizationId },
-      brand: { "@type": "Brand", name: company.brand },
-      areaServed: { "@type": "Country", name: "Maroc" },
-    })),
-  ],
-};

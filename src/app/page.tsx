@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomePage } from "@/components/home-page";
+import { Home as HomePage } from "@/components/site/home";
 import { JsonLd } from "@/components/json-ld";
 import { homeStructuredData } from "@/lib/structured-data";
 

@@ -284,7 +284,7 @@ export const editorialPages: EditorialPage[] = [
     kicker: "Le cabinet",
     title: "SAFEPERFORM SOLUTIONS, le cabinet à l’origine de SPS-CARBON",
     description:
-      "Implanté à El Jadida, SAFEPERFORM SOLUTIONS SARL AU accompagne les entreprises dans leurs démarches de management QHSE et de responsabilité sociétale. Le cabinet associe formation, conseil et audit pour aider les équipes à comprendre leurs exigences, organiser leurs pratiques et progresser. SPS-CARBON prolonge cette démarche dans la comptabilité carbone, pour relier les données environnementales aux décisions de l’entreprise.",
+      "SAFEPERFORM SOLUTIONS SARL AU accompagne les entreprises dans leurs démarches de management QHSE et de responsabilité sociétale. Le cabinet associe formation, conseil et audit pour aider les équipes à comprendre leurs exigences, organiser leurs pratiques et progresser. SPS-CARBON prolonge cette démarche dans la comptabilité carbone, pour relier les données environnementales aux décisions de l’entreprise.",
     sections: [
       {
         id: "carbone",
@@ -330,7 +330,7 @@ export const editorialPages: EditorialPage[] = [
         id: "ancrage",
         title: "Un projet pensé depuis le contexte marocain",
         body: [
-          "Depuis El Jadida, le projet SPS-CARBON se construit autour des réalités de collecte des entreprises marocaines : factures de différents fournisseurs, sites aux pratiques variées, consommations en unités physiques et données dispersées entre plusieurs fonctions.",
+          "Le projet SPS-CARBON se construit autour des réalités de collecte des entreprises marocaines : factures de différents fournisseurs, sites aux pratiques variées, consommations en unités physiques et données dispersées entre plusieurs fonctions.",
           "Cette attention au contexte local doit s’accompagner d’une sélection rigoureuse des références de calcul. Un facteur n’est pas adapté au Maroc du seul fait qu’il figure dans une base reconnue. Sa période, sa couverture et sa pertinence pour l’activité doivent être examinées et documentées.",
         ],
         bullets: [

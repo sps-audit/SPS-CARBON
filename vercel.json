@@ -13,32 +13,82 @@
     },
     {
       "source": "/outils",
-      "destination": "/plateforme",
+      "destination": "/#plateforme",
       "permanent": true
     },
     {
       "source": "/outils/",
-      "destination": "/plateforme",
+      "destination": "/#plateforme",
       "permanent": true
     },
     {
       "source": "/ressources",
-      "destination": "/plateforme",
+      "destination": "/#plateforme",
       "permanent": true
     },
     {
       "source": "/ressources/",
-      "destination": "/plateforme",
+      "destination": "/#plateforme",
       "permanent": true
     },
     {
       "source": "/normes",
-      "destination": "/methodologie",
+      "destination": "/#plateforme",
       "permanent": true
     },
     {
       "source": "/normes/",
-      "destination": "/methodologie",
+      "destination": "/#plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/plateforme",
+      "destination": "/#plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/plateforme/",
+      "destination": "/#plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/methodologie",
+      "destination": "/#plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/methodologie/",
+      "destination": "/#plateforme",
+      "permanent": true
+    },
+    {
+      "source": "/solutions",
+      "destination": "/#offres",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/",
+      "destination": "/#offres",
+      "permanent": true
+    },
+    {
+      "source": "/offres",
+      "destination": "/#offres",
+      "permanent": true
+    },
+    {
+      "source": "/offres/",
+      "destination": "/#offres",
+      "permanent": true
+    },
+    {
+      "source": "/cabinet",
+      "destination": "/#cabinet",
+      "permanent": true
+    },
+    {
+      "source": "/cabinet/",
+      "destination": "/#cabinet",
       "permanent": true
     }
   ],

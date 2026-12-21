@@ -3,9 +3,8 @@ import { cabinetContact } from "./cabinet";
 export const company = {
   name: "SAFEPERFORM SOLUTIONS SARL AU",
   brand: "SPS-CARBON",
-  // The firm's own address (safe-perform.com), one source with « Le cabinet ».
   email: cabinetContact.email,
-  address: "Lotissement BREIJA, lot 11, Bureau 6, étage 2, 24000 El Jadida, Maroc",
+  // No address: the site never says where the cabinet is, not even in the legal pages (the user, 20 Dec 2026).
   activity: "Cabinet d’audit, de conseil et de formation en management QHSE et RSE",
   // Identifiers transcribed from the user-supplied company card. Bank details intentionally not included.
   rc: "21613",

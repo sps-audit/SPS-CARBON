@@ -1,65 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { editorialPages } from "@/lib/editorial";
 import { legalPages } from "@/lib/legal";
-import { EditorialIndex } from "@/components/editorial-index";
-import { PageHead } from "@/components/page-head";
-import type { InstrumentName } from "@/components/page-instruments";
-import { PageShowcase } from "@/components/page-showcase";
-import { CabinetEnd, CabinetShowcase } from "@/components/cabinet";
-import { Closing } from "@/components/closing";
-import { shareCards, shareMetadata, type ShareCard } from "@/lib/share";
+import { photoCredits } from "@/lib/home";
+import { shareMetadata } from "@/lib/share";
 
-type EditorialPageProps = {
-  params: Promise<{ slug: string }>;
-};
+/* The four legal pages. The presentation pages of the old site now live on the home page (vercel.json redirects them). */
 
-const pages = [...editorialPages, ...legalPages];
-const legalSlugs = new Set(legalPages.map((page) => page.slug));
-
-const instruments: Record<string, InstrumentName> = {
-  plateforme: "plateforme",
-  solutions: "solutions",
-  methodologie: "methodologie",
-  cabinet: "cabinet",
-};
-
-const contactPrompts: Record<
-  string,
-  { title: string; description: string; label: string }
-> = {
-  plateforme: {
-    title: "Partons de vos données et de vos usages",
-    description:
-      "Présentez votre activité et les difficultés rencontrées dans votre collecte. Cet échange permet de préciser les besoins auxquels la démarche SPS-CARBON doit répondre.",
-    label: "Présenter mon besoin",
-  },
-  solutions: {
-    title: "Quel parcours correspond à votre entreprise ?",
-    description:
-      "Un premier échange permet de définir votre objectif, les sites concernés, les données disponibles et les livrables attendus avant de cadrer une mission.",
-    label: "Discuter de mon projet",
-  },
-  methodologie: {
-    title: "Construisons un périmètre qui a du sens",
-    description:
-      "Votre organisation, votre activité et l’usage prévu des résultats déterminent la démarche. Décrivez votre contexte pour préparer un cadrage adapté.",
-    label: "Préparer mon cadrage",
-  },
-  cabinet: {
-    title: "Échangeons sur vos enjeux carbone",
-    description:
-      "Une première mesure, une demande client ou une démarche QHSE et RSE à structurer : présentez votre besoin à SAFEPERFORM SOLUTIONS.",
-    label: "Contacter le cabinet",
-  },
-};
-
-const sectionTitle = (title: string) =>
-  title.replace(/^\d{2} · /, "").replace(" · ", " : ");
+type LegalPageProps = { params: Promise<{ slug: string }> };
 
 function findPage(slug: string) {
-  const page = pages.find((candidate) => candidate.slug === slug);
+  const page = legalPages.find((candidate) => candidate.slug === slug);
   if (!page) notFound();
   return page;
 }
@@ -67,97 +17,44 @@ function findPage(slug: string) {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return pages.map(({ slug }) => ({ slug }));
+  return legalPages.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: EditorialPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: LegalPageProps): Promise<Metadata> {
   const { slug } = await params;
   const page = findPage(slug);
   const title = `${page.kicker} | SPS-CARBON`;
-
-  return {
-    title,
-    description: page.description,
-    alternates: { canonical: `/${slug}` },
-    ...shareMetadata(title, page.description, (shareCards as readonly string[]).includes(slug) ? (slug as ShareCard) : "accueil"),
-  };
+  return { title, description: page.description, alternates: { canonical: `/${slug}` }, ...shareMetadata(title, page.description) };
 }
 
-export default async function EditorialPage({ params }: EditorialPageProps) {
+export default async function LegalPage({ params }: LegalPageProps) {
   const { slug } = await params;
   const page = findPage(slug);
-  // The firm page ends with its own references, contacts and call (CabinetEnd).
-  const contactPrompt = slug === "cabinet" ? undefined : contactPrompts[slug];
-  const legal = legalSlugs.has(slug);
-  const numbered = slug === "methodologie";
-  const sections = page.sections.map((section) => ({
-    ...section,
-    title: sectionTitle(section.title),
-  }));
-
+  const sections =
+    slug === "mentions-legales"
+      ? [...page.sections, { id: "photographies", title: "Photographies", body: photoCredits, bullets: undefined }]
+      : page.sections;
   return (
-    <main id="main" className={legal ? "page page-legal" : "page"}>
-      <PageHead crumb={page.kicker} title={page.title} lead={page.description} instrument={legal ? undefined : instruments[slug]}>
-        {slug === "plateforme" && (
-          <div className="page-status">
-            <i aria-hidden="true" />
-            <p>
-              <strong>Programme pilote 2026.</strong> Les missions sont menées dès aujourd’hui avec la méthode SPS-CARBON ;
-              l’accès à la plateforme ouvre sur invitation, entreprise par entreprise.
-            </p>
-            <Link href="/inscription" className="btn btn-signal btn-small">
-              Créer un espace entreprise
-            </Link>
-          </div>
-        )}
-      </PageHead>
-
-      {slug === "cabinet" ? <CabinetShowcase /> : !legal && <PageShowcase slug={slug} />}
-
-      <div className={`chapter page-body ${legal ? "" : "s-tint"}`}>
-        <div className="wrap page-layout">
-          <aside className="page-aside">
-            <EditorialIndex sections={sections} numbered={numbered} />
-          </aside>
-
-          <article className="page-article" aria-label={page.kicker}>
-            {sections.map((section, index) => (
-              <section className="page-section" id={section.id} key={section.id} aria-labelledby={`${section.id}-title`} data-reveal="rise">
-                {numbered && (
-                  <span className="page-step" aria-hidden="true">
-                    Étape {index + 1}
-                  </span>
-                )}
-                <h2 id={`${section.id}-title`}>{section.title}</h2>
-                {section.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-                {section.bullets && section.bullets.length > 0 && (
-                  <ul className="dash-list">
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
-
-            {contactPrompt && (
-              <section className="page-closing" aria-labelledby="page-contact-title">
-                <Closing
-                  headingId="page-contact-title"
-                  title={contactPrompt.title}
-                  lead={contactPrompt.description}
-                  action={{ href: "/contact", label: contactPrompt.label }}
-                />
-              </section>
-            )}
-          </article>
-        </div>
-      </div>
-      {slug === "cabinet" && <CabinetEnd />}
+    <main id="main" className="legal">
+      <header className="legal-head">
+        <h1 className="headline">{page.title}</h1>
+        <p>{page.description}</p>
+      </header>
+      {sections.map((section) => (
+        <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+          <h2 id={`${section.id}-title`}>{section.title.replace(/^\d{2} · /, "").replace(" · ", " : ")}</h2>
+          {section.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {section.bullets && section.bullets.length > 0 && (
+            <ul>
+              {section.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
     </main>
   );
 }

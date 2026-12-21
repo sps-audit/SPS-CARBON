@@ -1,23 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page introuvable | SPS-CARBON",
+  robots: { index: false },
+};
 
 export default function NotFound() {
   return (
-    <main id="main" className="page not-found">
-      <div className="wrap not-found-inner">
-        <p className="not-found-code readout" aria-hidden="true">
-          404
-        </p>
-        <h1 className="t-h1">Cette page n’existe pas</h1>
-        <p className="t-lead">Le lien est peut-être incomplet, ou la page a été déplacée.</p>
-        <div className="not-found-actions">
-          <Link className="btn btn-signal" href="/">
-            Revenir à l’accueil
-          </Link>
-          <Link className="link" href="/contact">
-            Nous écrire
-          </Link>
-        </div>
-      </div>
+    <main id="main" className="lost">
+      <h1 className="headline">Cette page n’existe pas</h1>
+      <p>Le lien est peut-être incomplet, ou la page a été déplacée.</p>
+      <Link className="action" href="/">
+        Revenir à l’accueil
+      </Link>
     </main>
   );
 }

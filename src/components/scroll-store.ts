@@ -54,6 +54,25 @@ export function onScrollFrame(listener: Listener) {
   };
 }
 
+/**
+ * The page position and height of an element, measured when the layout changes
+ * (the element or its parent resizes), never inside a scroll frame.
+ */
+export function trackBox(element: HTMLElement) {
+  const box = { top: 0, height: 0, stop: () => {} };
+  const measure = () => {
+    box.top = element.getBoundingClientRect().top + window.scrollY;
+    box.height = element.offsetHeight;
+    schedule();
+  };
+  const watcher = new ResizeObserver(measure);
+  watcher.observe(element);
+  if (element.parentElement) watcher.observe(element.parentElement);
+  measure();
+  box.stop = () => watcher.disconnect();
+  return box;
+}
+
 /** The last known scroll position and viewport height. */
 export function scrollState() {
   start();
