@@ -123,6 +123,10 @@
       ]
     },
     {
+      "source": "/brand/email/(.*)",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
+    {
       "source": "/(images|brand)/(.*)",
       "headers": [
         {
