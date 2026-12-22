@@ -56,6 +56,9 @@ hosted on Vercel: no server code, no secrets, no runtime API of our own.
   publishable key only (`company.requests`); the team reads them in the console,
   « Demandes du site ». `connect-src` carries that Supabase project URL. If sending
   fails, the visitor keeps an e-mail draft: never lose a request.
+- Visits are counted by `lib/visits.ts` → `site_visit` (platform migration 0029, read in the console, « Visites du site »): the page,
+  the site that led here, no cookie, nothing kept in the browser, only on the public address. `lib/legal.ts` (Confidentialité,
+  Cookies) describes it: change them together. The migration goes live before the site, or every page logs an error.
 
 ## Git
 

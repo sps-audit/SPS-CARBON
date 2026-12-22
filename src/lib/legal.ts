@@ -3,7 +3,7 @@ import { company } from "./company";
 import { canSend } from "./deliver";
 import type { EditorialPage } from "./editorial";
 
-const revised = "Dernière révision : 21 décembre 2026.";
+const revised = "Dernière révision : 22 décembre 2026.";
 const host = "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis";
 // The texts follow how the forms actually work (see company.requests), in general terms:
 // no provider, place or mechanism is named beyond what the law asks visitors to be told.
@@ -155,9 +155,11 @@ export const legalPages: EditorialPage[] = [
       },
       {
         id: "evolution",
-        title: "Navigation et évolution du service",
+        title: "Mesure de fréquentation et évolution du service",
         body: [
-          "Le site n’intègre pas d’outil publicitaire ni de mesure d’audience. La page Cookies le précise.",
+          "Le site compte ses visites pour savoir quelles pages sont utiles : page lue, site d’où vient le visiteur et type d’appareil. Ce comptage sert au seul cabinet ; il se fait sans cookie, sans publicité et sans suivre une personne d’un jour à l’autre ou d’un site à l’autre.",
+          "Les données techniques de connexion servent à ne pas compter deux fois une même visite dans la journée. L’adresse IP n’est pas conservée, et ce qui en est tiré est effacé la nuit suivante. Seuls des totaux par jour, qui ne désignent personne, sont gardés, deux ans au plus.",
+          "Si votre navigateur demande à ne pas être suivi, votre visite n’est pas comptée. La page Cookies complète cette information.",
           "Cette politique sera mise à jour si les traitements effectués évoluent.",
         ],
       },
@@ -174,7 +176,7 @@ export const legalPages: EditorialPage[] = [
         id: "version",
         title: "Ce que le site enregistre",
         body: [
-          `${revised} Le site n’ajoute ni cookie publicitaire ni outil de mesure d’audience. Ses images, polices et ressources visuelles sont servies avec le site, sans appel à un service tiers.`,
+          `${revised} Le site n’ajoute aucun cookie, ni publicitaire ni de mesure d’audience. Ses images, polices et ressources visuelles sont servies avec le site, sans appel à un service tiers.`,
           "Le site ne garde rien dans votre navigateur d’une visite à l’autre. Pendant une demande d’espace entreprise, vos réponses en cours restent dans l’onglet pour ne pas être perdues en cas de rechargement ; elles sont effacées après l’envoi ou à la fermeture de l’onglet.",
         ],
       },
@@ -182,7 +184,7 @@ export const legalPages: EditorialPage[] = [
         id: "fonctionnement",
         title: "Ce qui se passe dans votre navigateur",
         body: [
-          "Le code du site n’ajoute pas de cookie publicitaire ou analytique.",
+          "Le site compte ses visites sans rien enregistrer dans votre navigateur et sans vous reconnaître d’un jour à l’autre. La politique de confidentialité décrit ce comptage et la manière de ne pas y figurer.",
           direct
             ? "Le formulaire de contact et la demande d’espace entreprise transmettent votre demande lorsque vous l’envoyez ; ils ne déposent pas de cookie. Ces actions ne constituent pas un outil de suivi publicitaire."
             : "Les champs de contact servent à préparer un brouillon dans la page. La copie du message utilise votre presse-papiers à votre demande ; l’ouverture de la messagerie vous laisse décider de l’envoi. Ces actions ne constituent pas un outil de suivi publicitaire.",
