@@ -602,8 +602,9 @@
       transform: scale(0.85);
     }
   }
+  /* A long title beside the mark: a step smaller, so the four trades stay in view. */
   .firm-text h2 {
-    font-size: var(--h-2);
+    font-size: clamp(2.2rem, 1.2rem + 2.1vw, 3.1rem);
     text-wrap: balance;
   }
   .firm-lead {
@@ -640,7 +641,7 @@
   }
   .firm-clients ul {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     padding: 0;
     list-style: none;
     border-top: 1px solid var(--line);
@@ -648,7 +649,7 @@
   .firm-clients li {
     display: grid;
     place-items: center;
-    height: clamp(96px, 9vw, 128px);
+    height: clamp(92px, 7.6vw, 124px);
     border-bottom: 1px solid var(--line);
   }
   .firm-clients img {
@@ -875,6 +876,13 @@
     cursor: pointer;
   }
 
+  /* Forty references: 8, 5 then 4 columns, always full rows. */
+  @media (max-width: 1240px) {
+    .firm-clients ul {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
   /* --------------------------------------------------------------- Phones */
   @media (max-width: 900px) {
     .brief {
@@ -938,7 +946,10 @@
       gap: 0.2rem;
     }
     .firm-clients ul {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .firm-clients li {
+      height: clamp(76px, 12vw, 104px);
     }
     .ask-pair {
       grid-template-columns: 1fr;

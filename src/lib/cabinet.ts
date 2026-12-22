@@ -1,8 +1,8 @@
 /*
  * "Le cabinet": SAFEPERFORM SOLUTIONS as presented on safe-perform.com,
  * rewritten for SPS-CARBON (brief of 29 October 2026). The figures announced
- * on the cabinet's site (years of experience, clients, satisfaction) are left
- * out until they are confirmed.
+ * on the cabinet's site (clients, satisfaction) are left out until they are
+ * confirmed; the « plus de 20 ans » is confirmed (22 Dec 2026, see home.ts).
  */
 
 export const trades = [
