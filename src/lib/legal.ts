@@ -81,7 +81,7 @@ export const legalPages: EditorialPage[] = [
         title: "Le périmètre de cette information",
         body: [
           `${privacyRevised} Cette politique concerne le site de présentation ${company.brand} et les demandes envoyées depuis ses pages.`,
-          "Pour la plateforme, elle présente seulement la photo de profil et l’option de connexion « Se souvenir de moi ». Le reste de son utilisation par les entreprises clientes fait l’objet d’une information propre.",
+          "Pour la plateforme, elle présente seulement la photo de profil, l’option de connexion « Se souvenir de moi » et la reconnaissance des appareils. Le reste de son utilisation par les entreprises clientes fait l’objet d’une information propre.",
         ],
       },
       {
@@ -133,6 +133,7 @@ export const legalPages: EditorialPage[] = [
           "La photo d’une personne de l’entreprise est vue par celles qui ont accès à l’espace de cette entreprise : ses collègues, l’équipe de SAFEPERFORM SOLUTIONS et, si une vérification lui est confiée, le vérificateur. Elle n’est pas visible des autres entreprises. La photo d’un membre de l’équipe de SAFEPERFORM SOLUTIONS est visible des entreprises clientes.",
           "Chacun peut changer ou retirer sa photo à tout moment, dans les paramètres de son compte. Elle est aussi retirée lorsque l’accès de la personne est désactivé.",
           "À la connexion, l’option « Se souvenir de moi sur cet appareil » garde dans le navigateur le nom, l’adresse e-mail et la photo de la personne, jamais son mot de passe. Il est conseillé de la décocher sur un appareil partagé ; « Oublier ce compte » efface ces informations de l’appareil.",
+          "Pour protéger les comptes, la plateforme retient le navigateur et le système avec lesquels chaque personne se connecte (par exemple « Chrome sur Windows ») et les oublie un an après la dernière connexion faite avec eux. Une connexion depuis un appareil nouveau déclenche un e-mail à la personne, qui en indique la date, l’appareil et l’adresse IP.",
         ],
       },
       {
