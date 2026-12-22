@@ -3,7 +3,9 @@ import { company } from "./company";
 import { canSend } from "./deliver";
 import type { EditorialPage } from "./editorial";
 
-const revised = "Dernière révision : 22 décembre 2026.";
+const revised = "Dernière révision : 21 décembre 2026.";
+// Confidentialité and Cookies: both describe how visits are counted.
+const privacyRevised = "Dernière révision : 22 décembre 2026.";
 const host = "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis";
 // The texts follow how the forms actually work (see company.requests), in general terms:
 // no provider, place or mechanism is named beyond what the law asks visitors to be told.
@@ -78,8 +80,8 @@ export const legalPages: EditorialPage[] = [
         id: "version",
         title: "Le périmètre de cette information",
         body: [
-          `${revised} Cette politique concerne le site de présentation ${company.brand} et les demandes envoyées depuis ses pages.`,
-          "Elle ne couvre pas l’utilisation de la plateforme par les entreprises clientes, qui fait l’objet d’une information propre.",
+          `${privacyRevised} Cette politique concerne le site de présentation ${company.brand} et les demandes envoyées depuis ses pages.`,
+          "Pour la plateforme, elle présente seulement la photo de profil et l’option de connexion « Se souvenir de moi ». Le reste de son utilisation par les entreprises clientes fait l’objet d’une information propre.",
         ],
       },
       {
@@ -121,6 +123,16 @@ export const legalPages: EditorialPage[] = [
             : "La demande est rédigée dans la page, puis envoyée depuis votre messagerie lorsque vous le décidez ; le site ne la transmet pas lui-même.",
           "Elle sert à vérifier l’entreprise, à préparer un échange de cadrage et, si la demande est retenue, à ouvrir l’espace et à adresser une invitation. Aucun mot de passe n’est demandé sur le site : il est créé à partir du lien d’invitation.",
           "Pendant la saisie, vos réponses restent dans l’onglet de votre navigateur pour ne pas être perdues en cas de rechargement ; elles sont effacées après l’envoi ou à la fermeture de l’onglet. Les cases d’acceptation ne sont jamais conservées.",
+        ],
+      },
+      {
+        id: "photo-de-profil",
+        title: "Photo de profil et connexion à la plateforme",
+        body: [
+          "Les personnes qui ont un compte sur la plateforme peuvent y ajouter une photo de profil. Elle est facultative et sert uniquement à reconnaître les personnes avec qui l’on travaille.",
+          "La photo d’une personne de l’entreprise est vue par celles qui ont accès à l’espace de cette entreprise : ses collègues, l’équipe de SAFEPERFORM SOLUTIONS et, si une vérification lui est confiée, le vérificateur. Elle n’est pas visible des autres entreprises. La photo d’un membre de l’équipe de SAFEPERFORM SOLUTIONS est visible des entreprises clientes.",
+          "Chacun peut changer ou retirer sa photo à tout moment, dans les paramètres de son compte. Elle est aussi retirée lorsque l’accès de la personne est désactivé.",
+          "À la connexion, l’option « Se souvenir de moi sur cet appareil » garde dans le navigateur le nom, l’adresse e-mail et la photo de la personne, jamais son mot de passe. Il est conseillé de la décocher sur un appareil partagé ; « Oublier ce compte » efface ces informations de l’appareil.",
         ],
       },
       {
@@ -177,7 +189,7 @@ export const legalPages: EditorialPage[] = [
         id: "version",
         title: "Ce que le site enregistre",
         body: [
-          `${revised} Le site n’ajoute aucun cookie, ni publicitaire ni de mesure d’audience. Ses images, polices et ressources visuelles sont servies avec le site, sans appel à un service tiers.`,
+          `${privacyRevised} Le site n’ajoute aucun cookie, ni publicitaire ni de mesure d’audience. Ses images, polices et ressources visuelles sont servies avec le site, sans appel à un service tiers.`,
           "Le site ne garde rien dans votre navigateur d’une visite à l’autre. Pendant une demande d’espace entreprise, vos réponses en cours restent dans l’onglet pour ne pas être perdues en cas de rechargement ; elles sont effacées après l’envoi ou à la fermeture de l’onglet.",
         ],
       },
