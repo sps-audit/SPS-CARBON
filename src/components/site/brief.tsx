@@ -10,6 +10,8 @@ import { Sheet } from "./sheet";
 /* The middle line of the symbol, drawn wide and cut by the symbol itself: the logo completes as the visitor advances. */
 const SPINE = "M102 66 V43.5 L64 20.5 L25.5 42.5 V85.5 L64 107.5 L103 89.5 V70";
 
+const LEAD = 0.2; // of the screen height: the steps come up while the glass turns white (--lead in parts.css)
+
 /** The platform in four steps: the words on the page, the sheet on the living field. */
 export function Brief() {
   const root = useRef<HTMLElement>(null);
@@ -27,6 +29,10 @@ export function Brief() {
     }
     const where = trackBox(section);
     const stop = onScrollFrame((y, vh) => {
+      // Held back for the first third: by then the green is gone and the words read on white.
+      const seen = Math.min(1, Math.max(0, ((y - where.top) / (vh * LEAD) - 0.35) / 0.65));
+      section.style.setProperty("--seen", seen.toFixed(3));
+      section.dataset.seen = String(seen > 0.5);
       const length = where.height - vh;
       if (length < vh) return;
       const p = Math.min(1, Math.max(0, (y - where.top) / length));
@@ -50,7 +56,10 @@ export function Brief() {
   }
 
   return (
-    <section className="brief" ref={root} aria-label="La plateforme en quatre étapes">
+    <section className="brief" id="plateforme" ref={root} aria-labelledby="brief-title">
+      <h2 className="sr-only" id="brief-title">
+        La plateforme en quatre étapes
+      </h2>
       <div className="brief-stage">
         <div className="brief-text">
           <svg className="brief-ring" viewBox="6 0 116 128" aria-hidden="true">

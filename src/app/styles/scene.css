@@ -1,9 +1,9 @@
-/* The opening (components/nature/tonne-scene.tsx). --p is the walk, 0 to 1. */
+/* The opening (components/nature/tonne-scene.tsx). --p is the walk, 0 to 0.86: the glass is crossed, the page is white. */
 
 @layer components {
   .scene {
     position: relative;
-    height: 420vh;
+    height: 375vh;
   }
   .scene-stage {
     --p: 0;
@@ -15,9 +15,12 @@
     background: #7c8f8c;
     color: #fff;
   }
-  .scene-end {
-    position: absolute;
-    bottom: 100vh;
+  /* The walk is over: nothing left but the page, so no edge of the picture shows as it scrolls away. */
+  .scene.is-live[data-step="page"] .scene-stage {
+    background: var(--page);
+  }
+  .scene.is-live[data-step="page"] :is(.scene-photo, .scene-glass, .scene-shade) {
+    visibility: hidden;
   }
   .scene-photo,
   .scene-glass,
@@ -304,41 +307,9 @@
     color: rgba(255, 255, 255, 0.8);
   }
 
-  .scene-brief {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 1.5rem;
-    padding-inline: var(--edge);
-    color: var(--petrol);
-    text-align: center;
-    opacity: calc((var(--p) - 0.79) * 14);
-    transform: scale(calc(0.9 + min(var(--p), 0.9) * 0.1111));
-  }
-  .scene:not([data-step="brief"]) .scene-brief {
-    pointer-events: none;
-  }
-  .scene-brief h2 {
-    font-family: var(--headline);
-    font-stretch: 112%;
-    font-size: clamp(2.6rem, 1rem + 6.4vw, 7rem);
-    font-weight: 480;
-    line-height: 0.96;
-    letter-spacing: -0.045em;
-  }
-  .scene-brief p {
-    max-width: 34em;
-    color: var(--ink-2);
-    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
-    line-height: 1.45;
-    text-wrap: balance;
-  }
-
   @media (max-width: 900px) {
     .scene {
-      height: 360vh;
+      height: 324vh;
     }
     .scene-shade {
       background:
@@ -401,8 +372,8 @@
   html:not([data-js]) .scene-copy h1 {
     max-width: 46rem;
   }
-  :is(.scene.is-still, html[data-calm] .scene) :is(.scene-fact, .scene-brief),
-  html:not([data-js]) .scene :is(.scene-fact, .scene-brief) {
+  :is(.scene.is-still, html[data-calm] .scene) .scene-fact,
+  html:not([data-js]) .scene .scene-fact {
     position: relative;
     inset: auto;
     visibility: visible;
@@ -432,10 +403,6 @@
   :is(.scene.is-still, html[data-calm] .scene) .scene-measures div::before,
   html:not([data-js]) .scene-measures div::before {
     background: var(--petrol);
-  }
-  :is(.scene.is-still, html[data-calm] .scene) .scene-end,
-  html:not([data-js]) .scene-end {
-    bottom: 20rem;
   }
 }
 

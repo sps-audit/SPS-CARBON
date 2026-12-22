@@ -28,7 +28,7 @@ export function Header() {
     if (!header) return;
     return onScrollFrame((y, vh) => {
       const scene = document.querySelector<HTMLElement>(".scene");
-      const end = scene ? scene.offsetTop + (scene.offsetHeight - vh) * 0.72 : -1;
+      const end = scene ? scene.offsetTop + (scene.offsetHeight - vh) * 0.84 : -1;
       const over = home && scene !== null && (scene.offsetHeight > vh * 1.5 ? y < end : y < vh * 0.8);
       header.dataset.over = over ? "photo" : "page";
       header.dataset.moved = String(y > 12);

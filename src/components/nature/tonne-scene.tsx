@@ -10,7 +10,7 @@ import { NOISE, buffer, fit, openGl, photoTexture, program, ready, softTexture, 
  * and beside them the volume of one tonne of CO2, at true scale, in glass:
  * the SPS-CARBON symbol, 10 m tall and 11.3 m deep. Scrolling walks up to it,
  * says what it is, then goes through it: its far side is the white page where
- * the platform begins.
+ * the platform begins (brief.tsx, laid over the end of the walk).
  *
  * Scale. In the photograph the riders and their mount (about 2.05 m) are
  * 3.82 % of its height, so 10 m are 18.7 % of it. Volume: the hexagon is
@@ -28,6 +28,7 @@ const HEIGHT = 10;
 const DEPTH = 11.32;
 const FAR = 60; // metres from the camera to the tonne when the page opens
 const NEAR = 2.2; // and once inside it
+const END = 0.86; // where the walk stops: the page is white, the platform's steps are there
 const HALF = (52 / 116) * HEIGHT; // half the width of the hexagon
 
 type Spot = [number, number];
@@ -57,7 +58,7 @@ const pose = (progress: number, w: number, h: number, tall: boolean, arrive: num
   // screens we step in less, so both stay clear of the menu (76 px + 16).
   const closer = tall ? 1.5 : clamp((h / 2 - 136) / 0.75 / (PHOTO.tonne * base), 0.85, 1.7);
   const near = smooth(span(progress, 0.08, 0.4));
-  const pass = span(progress, 0.46, 0.86);
+  const pass = span(progress, 0.46, END);
   const swell = mix(1, closer, near) * Math.exp(Math.pow(pass, 1.35) * Math.log(FAR / NEAR / closer));
   const zoom = mix(1, closer, near) * mix(1, 1.9, smooth(pass));
   const [ph, pw] = [base * zoom, base * zoom * PHOTO.ratio];
@@ -204,7 +205,7 @@ void main(){
   gl_FragColor = vec4(c, inside * shown);
 }`;
 
-export function TonneScene({ copy, tag, fact, brief }: { copy: ReactNode; tag: ReactNode; fact: ReactNode; brief: ReactNode }) {
+export function TonneScene({ copy, tag, fact }: { copy: ReactNode; tag: ReactNode; fact: ReactNode }) {
   const scene = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -393,7 +394,7 @@ export function TonneScene({ copy, tag, fact, brief }: { copy: ReactNode; tag: R
         };
 
         gl.enable(gl.DEPTH_TEST);
-        const whiten = smooth(span(pass, 0.8, 1));
+        const whiten = smooth(span(pass, 0.74, 0.94));
         glass.use();
         shared(glass);
         gl.uniform1f(glass.at("bend"), Math.min(0.5, (size / h) * 0.95));
@@ -456,9 +457,9 @@ export function TonneScene({ copy, tag, fact, brief }: { copy: ReactNode; tag: R
         const where = trackBox(root);
         const unwatch = onScrollFrame((y, vh) => {
           const length = where.height - vh;
-          progress = length > 0 ? clamp((y - where.top) / length) : 0;
+          progress = length > 0 ? clamp((y - where.top) / length) * END : 0;
           box.style.setProperty("--p", progress.toFixed(4));
-          const step = progress < 0.14 ? "open" : progress < 0.5 ? "fact" : progress < 0.8 ? "pass" : "brief";
+          const step = progress < 0.14 ? "open" : progress < 0.5 ? "fact" : progress < END - 0.002 ? "pass" : "page";
           if (root.dataset.step !== step) root.dataset.step = step;
         });
         unscroll = () => {
@@ -527,9 +528,7 @@ export function TonneScene({ copy, tag, fact, brief }: { copy: ReactNode; tag: R
           <span>11,3 m</span>
         </div>
         <div className="scene-fact">{fact}</div>
-        <div className="scene-brief">{brief}</div>
       </div>
-      <span className="scene-end" id="plateforme" />
     </section>
   );
 }

@@ -57,12 +57,6 @@ export function Home() {
             <p>Dans l’air, personne ne la voit. Dans votre bilan, elle a une source, une facture et un responsable.</p>
           </>
         }
-        brief={
-          <>
-            <h2>La plateforme en bref</h2>
-            <p>Elle rassemble vos factures, calcule vos émissions et prépare vos décisions. Chaque chiffre garde sa preuve.</p>
-          </>
-        }
       />
       <Brief />
       <Tiers />

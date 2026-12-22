@@ -3,8 +3,28 @@
 @layer components {
   /* ------------------------------------------------- The platform in brief */
   .brief {
+    --lead: 0px;
     position: relative;
-    height: 420vh;
+    height: calc(420vh + var(--lead));
+    /* The links to #plateforme arrive with the stage already pinned and seen. */
+    scroll-margin-top: calc(-1 * (var(--header) + 24px) - var(--lead));
+  }
+  /* After the walk through the glass, the steps come up in place on the white page (--seen, brief.tsx). */
+  html[data-js]:not([data-calm]) .scene:not(.is-still) + .brief {
+    --lead: 20vh;
+    margin-top: calc(-100vh - var(--lead));
+    margin-top: calc(-100svh - var(--lead));
+  }
+  html[data-js]:not([data-calm]) .scene:not(.is-still) + .brief .brief-stage {
+    /* Its own white: arriving here by a link before the glass is drawn, the photograph never shows through. */
+    background: var(--page);
+    opacity: var(--seen, 0);
+  }
+  html[data-js]:not([data-calm]) .scene:not(.is-still) + .brief:not([data-seen="true"]) .brief-stage {
+    pointer-events: none;
+  }
+  html[data-js] .scene + .brief .brief-stage:has(:focus-visible) {
+    opacity: 1;
   }
   .brief-stage {
     position: sticky;
@@ -858,7 +878,7 @@
   /* --------------------------------------------------------------- Phones */
   @media (max-width: 900px) {
     .brief {
-      height: 380vh;
+      height: calc(380vh + var(--lead));
     }
     .brief-stage {
       grid-template-columns: 1fr;
