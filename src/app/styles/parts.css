@@ -669,6 +669,8 @@
     left: 0;
     right: 0;
     bottom: 0;
+    /* On phones the picture is wider than the screen: it never makes the page slide sideways. */
+    overflow: clip;
   }
   .end-photo img {
     display: block;
