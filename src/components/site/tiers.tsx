@@ -38,15 +38,8 @@ export function Tiers() {
         {offers.map((offer, index) => (
           <article key={offer.id} className="tier" data-tier={offer.id}>
             <Rings count={(index + 1) as 1 | 2 | 3} />
-            <header>
-              <h3 className="headline">{offer.name}</h3>
-              <p className="tier-ia">{offer.ia}</p>
-            </header>
+            <h3 className="headline">{offer.name}</h3>
             <p className="tier-line">{offer.line}</p>
-            <p className="tier-for">
-              <span>Pour vous si</span>
-              {offer.forYou}
-            </p>
             <div className="tier-list">
               {offer.base && <p>{offer.base}</p>}
               <ul>

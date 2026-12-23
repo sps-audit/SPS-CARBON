@@ -446,46 +446,14 @@
     opacity: 0;
     transform: scale(0.55);
   }
-  .tier header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-  }
   .tier h3 {
     font-size: clamp(2.6rem, 2rem + 1.6vw, 3.6rem);
     font-weight: 500;
   }
-  .tier-ia {
-    padding: 0.3rem 0.7rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.7);
-    color: var(--ink-2);
-    font-size: 0.8125rem;
-    font-weight: 620;
-    white-space: nowrap;
-  }
-  .tier[data-tier="go"] .tier-ia {
-    box-shadow: inset 0 0 0 1px var(--line-2);
-    background: none;
-  }
   .tier-line {
-    margin-top: 0.35rem;
+    margin: 0.35rem 0 1.6rem;
     color: var(--ink-2);
     font-size: 1.125rem;
-  }
-  .tier-for {
-    margin: 1.6rem 0 1.4rem;
-    font-size: 1.0625rem;
-    font-weight: 560;
-    line-height: 1.35;
-  }
-  .tier-for span {
-    display: block;
-    margin-bottom: 0.2rem;
-    color: var(--ink-2);
-    font-size: 0.875rem;
-    font-weight: 520;
   }
   .tier-list > p {
     margin-bottom: 0.35rem;

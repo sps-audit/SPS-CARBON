@@ -3,7 +3,7 @@
 export const steps = [
   {
     title: "Vous ajoutez vos factures",
-    text: "Électricité, carburant, transport : en PDF, en photo ou depuis Excel. Avec Plus et Max, SPS IA lit le document et prépare la saisie ; vous validez.",
+    text: "Électricité, carburant, transport : en PDF, en photo ou depuis Excel. Avec Max, SPS IA lit le document et prépare la saisie ; vous validez.",
   },
   {
     title: "Les données se rangent",
@@ -15,57 +15,59 @@ export const steps = [
   },
   {
     title: "Vous décidez",
-    text: "Les plus gros postes d’abord, un plan de réduction suivi, un rapport prêt en Excel, Word ou PowerPoint.",
+    text: "Les plus gros postes d’abord, un plan de réduction suivi, un rapport prêt en Excel et en PDF.",
   },
 ];
 
 export type OfferId = "go" | "plus" | "max";
 
 /*
- * The three offers (note of the direction, 20 Dec 2026): Go, a simple
- * calculation without AI; Plus, with SPS IA; Max, the advanced one. No price is
- * published. What each one holds is to be confirmed by the direction.
+ * The three offers, in the words of the direction's slides (23 Dec 2026): Go,
+ * one site; Plus, several sites; Max, groups and exporters. Each one holds the
+ * previous one. No price is published.
  */
-export const offers: { id: OfferId; name: string; line: string; ia: string; forYou: string; base?: string; items: string[] }[] = [
+export const offers: { id: OfferId; name: string; line: string; base?: string; items: string[] }[] = [
   {
     id: "go",
     name: "Go",
-    line: "Le calcul simple",
-    ia: "0 IA",
-    forYou: "C’est votre premier bilan",
+    line: "Pour 1 site",
     items: [
-      "Vos factures ajoutées et rangées",
-      "Saisie automatique : unités converties, facteurs proposés",
+      "Vos factures et vos données au même endroit",
       "Calcul des Scopes 1 et 2",
-      "Rapport Excel et Word",
+      "Tableau de bord mensuel",
+      "Rapport Excel et PDF",
+      "1 site, 2 utilisateurs",
     ],
   },
   {
     id: "plus",
     name: "Plus",
-    line: "Le bilan avec SPS IA",
-    ia: "Avec SPS IA",
-    forYou: "Plusieurs sites ou équipes participent",
-    base: "Tout Go, et",
+    line: "Pour plusieurs sites",
+    base: "Tout Go, et\u00a0:",
     items: [
-      "SPS IA lit vos factures et prépare la saisie",
-      "SPS IA répond à vos questions",
-      "Un lien de collecte pour chaque équipe",
-      "Plan de réduction, suivi d’une année à l’autre",
+      "Scope 3\u00a0: achats, transport, déplacements, déchets…",
+      "Rapport PDF prêt pour votre CODIR",
+      "Plan d’action\u00a0: responsables, délais et avancement",
+      "Alertes réglementaires avec SPS-REGLO",
+      "Bilan relu par un consultant SPS",
+      "5 sites, 10 utilisateurs",
     ],
   },
   {
     id: "max",
     name: "Max",
-    line: "La démarche avancée",
-    ia: "Avec SPS IA",
-    forYou: "Un client ou l’Europe vous demande vos chiffres",
-    base: "Tout Plus, et",
+    line: "Pour les groupes et les exportateurs",
+    base: "Tout Plus, et\u00a0:",
     items: [
-      "Scope 3 et fournisseurs",
+      "Inventaire complet\u00a0: Scopes 1, 2 et 3",
+      "SPS IA complète\u00a0: elle lit, répond, repère les erreurs et rédige",
+      "Plan d’action chiffré sur 24 mois\u00a0: CO₂ évité, coût et priorité",
       "Empreinte produit et MACF",
+      "Vérification par un organisme tiers, organisée avec vous",
+      "Repérage des financements verts",
       "Lien avec ISO 14001 et ISO 50001",
-      "Dossier prêt pour la vérification",
+      "Consultant SPS dédié, revue chaque semestre",
+      "Sites et utilisateurs illimités",
     ],
   },
 ];
