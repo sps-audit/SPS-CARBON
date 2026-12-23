@@ -11,11 +11,11 @@ export const steps = [
   },
   {
     title: "Le calcul s’écrit devant vous",
-    text: "Quantité, facteur, résultat : rien n’est caché, la source du facteur non plus. Un consultant SafePerform relit.",
+    text: "Quantité, facteur, résultat : rien n’est caché, la source du facteur non plus. Avec Plus et Max, un consultant SPS relit le bilan.",
   },
   {
     title: "Vous décidez",
-    text: "Les plus gros postes d’abord, un plan de réduction suivi, un rapport prêt en Excel et en PDF.",
+    text: "Les plus gros postes d’abord, un rapport prêt en Excel et en PDF. Avec Plus et Max, un plan d’action suivi.",
   },
 ];
 
