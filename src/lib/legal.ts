@@ -5,7 +5,8 @@ import type { EditorialPage } from "./editorial";
 
 const revised = "Dernière révision : 21 décembre 2026.";
 // Confidentialité and Cookies: both describe how visits are counted.
-const privacyRevised = "Dernière révision : 22 décembre 2026.";
+const privacyRevised = "Dernière révision : 23 décembre 2026.";
+const cookiesRevised = "Dernière révision : 22 décembre 2026.";
 const host = "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis";
 // The texts follow how the forms actually work (see company.requests), in general terms:
 // no provider, place or mechanism is named beyond what the law asks visitors to be told.
@@ -81,7 +82,7 @@ export const legalPages: EditorialPage[] = [
         title: "Le périmètre de cette information",
         body: [
           `${privacyRevised} Cette politique concerne le site de présentation ${company.brand} et les demandes envoyées depuis ses pages.`,
-          "Pour la plateforme, elle présente seulement la photo de profil, l’option de connexion « Se souvenir de moi » et la reconnaissance des appareils. Le reste de son utilisation par les entreprises clientes fait l’objet d’une information propre.",
+          "Pour la plateforme, elle présente seulement la photo de profil, l’option de connexion « Se souvenir de moi », la reconnaissance des appareils, les sessions ouvertes et l’avis donné après une demande d’assistance. Le reste de son utilisation par les entreprises clientes fait l’objet d’une information propre.",
         ],
       },
       {
@@ -127,13 +128,15 @@ export const legalPages: EditorialPage[] = [
       },
       {
         id: "photo-de-profil",
-        title: "Photo de profil et connexion à la plateforme",
+        title: "Photo de profil, connexion et assistance sur la plateforme",
         body: [
           "Les personnes qui ont un compte sur la plateforme peuvent y ajouter une photo de profil. Elle est facultative et sert uniquement à reconnaître les personnes avec qui l’on travaille.",
           "La photo d’une personne de l’entreprise est vue par celles qui ont accès à l’espace de cette entreprise : ses collègues, l’équipe de SAFEPERFORM SOLUTIONS et, si une vérification lui est confiée, le vérificateur. Elle n’est pas visible des autres entreprises. La photo d’un membre de l’équipe de SAFEPERFORM SOLUTIONS est visible des entreprises clientes.",
           "Chacun peut changer ou retirer sa photo à tout moment, dans les paramètres de son compte. Elle est aussi retirée lorsque l’accès de la personne est désactivé.",
           "À la connexion, l’option « Se souvenir de moi sur cet appareil » garde dans le navigateur le nom, l’adresse e-mail et la photo de la personne, jamais son mot de passe. Il est conseillé de la décocher sur un appareil partagé ; « Oublier ce compte » efface ces informations de l’appareil.",
           "Pour protéger les comptes, la plateforme retient le navigateur et le système avec lesquels chaque personne se connecte (par exemple « Chrome sur Windows ») et les oublie un an après la dernière connexion faite avec eux. Une connexion depuis un appareil nouveau déclenche un e-mail à la personne, qui en indique la date, l’appareil et l’adresse IP.",
+          "Les personnes chargées des accès chez SAFEPERFORM SOLUTIONS voient les sessions ouvertes sur la plateforme : la personne, son appareil, l’heure de connexion et la dernière activité, sans l’adresse IP. Elles s’en servent uniquement pour protéger les comptes : fermer une session à distance, par exemple après la perte d’un téléphone, et retirer les accès qui ne servent plus.",
+          "Une fois sa demande d’assistance résolue, la personne qui l’a faite peut dire si la réponse l’a satisfaite et ajouter une précision. C’est facultatif. Son avis est lu par l’équipe d’assistance de SAFEPERFORM SOLUTIONS et peut l’être par la personne responsable de l’espace dans son entreprise ; il sert à la recontacter si besoin et à améliorer nos réponses.",
         ],
       },
       {
@@ -190,7 +193,7 @@ export const legalPages: EditorialPage[] = [
         id: "version",
         title: "Ce que le site enregistre",
         body: [
-          `${privacyRevised} Le site n’ajoute aucun cookie, ni publicitaire ni de mesure d’audience. Ses images, polices et ressources visuelles sont servies avec le site, sans appel à un service tiers.`,
+          `${cookiesRevised} Le site n’ajoute aucun cookie, ni publicitaire ni de mesure d’audience. Ses images, polices et ressources visuelles sont servies avec le site, sans appel à un service tiers.`,
           "Le site ne garde rien dans votre navigateur d’une visite à l’autre. Pendant une demande d’espace entreprise, vos réponses en cours restent dans l’onglet pour ne pas être perdues en cas de rechargement ; elles sont effacées après l’envoi ou à la fermeture de l’onglet.",
         ],
       },
