@@ -4,9 +4,10 @@ import { canSend } from "./deliver";
 import type { EditorialPage } from "./editorial";
 
 const revised = "Dernière révision : 21 décembre 2026.";
+const noticeRevised = "Dernière révision : 23 décembre 2026.";
 // Confidentialité and Cookies: both describe how visits are counted.
 const privacyRevised = "Dernière révision : 23 décembre 2026.";
-const cookiesRevised = "Dernière révision : 22 décembre 2026.";
+const cookiesRevised = "Dernière révision : 23 décembre 2026.";
 const host = "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis";
 // The texts follow how the forms actually work (see company.requests), in general terms:
 // no provider, place or mechanism is named beyond what the law asks visitors to be told.
@@ -25,7 +26,7 @@ export const legalPages: EditorialPage[] = [
         id: "version",
         title: "Mise à jour de ces mentions",
         body: [
-          `${revised} Ces mentions concernent le site de présentation ${company.brand}.`,
+          `${noticeRevised} Ces mentions concernent le site de présentation ${company.brand}.`,
           "Les pages juridiques décrivent le périmètre actuellement prévu. Leur présence ne constitue pas une attestation de conformité ni une autorisation délivrée par une autorité.",
         ],
       },
@@ -56,7 +57,7 @@ export const legalPages: EditorialPage[] = [
         id: "objet",
         title: "Objet du site",
         body: [
-          "Le site présente la plateforme SPS-CARBON, ses offres et le cabinet qui la porte. Il permet d’envoyer une demande de contact ou une demande d’accès à la plateforme.",
+          "Le site présente la plateforme SPS-CARBON, ses offres et le cabinet qui la porte. Il permet d’envoyer une demande de contact ou de démonstration.",
           "Le site ne permet pas de créer un compte client, de souscrire un abonnement, de commander ou de payer en ligne. Le périmètre, les livrables, les délais et les conditions d’une mission sont à préciser dans une proposition adaptée au besoin exprimé.",
         ],
       },
@@ -112,18 +113,6 @@ export const legalPages: EditorialPage[] = [
           "Les champs nécessaires à la préparation du message sont indiqués dans le parcours ; les autres informations sont facultatives.",
           "Une adresse permettant de vous répondre et une description du besoin sont nécessaires au suivi de votre demande.",
           "Lors du premier contact, privilégiez une présentation générale du besoin et évitez les pièces confidentielles, les données de santé ou les numéros de pièces d’identité.",
-        ],
-      },
-      {
-        id: "espace-entreprise",
-        title: "Demande d’espace entreprise",
-        body: [
-          "La page « Créer un espace entreprise » recueille les informations nécessaires à l’étude d’une demande d’ouverture d’espace pendant le programme pilote : raison sociale, ICE s’il est indiqué, secteur, nombre de sites et ville ; nom, fonction, e-mail professionnel et téléphone s’il est indiqué de la personne qui fait la demande ; objectif de la démarche et précisions éventuelles ; acceptation des conditions d’utilisation.",
-          direct
-            ? "La demande est transmise à SAFEPERFORM SOLUTIONS lorsque vous choisissez « Envoyer ma demande », dans les mêmes conditions que la page de contact. Si l’envoi n’aboutit pas, elle reste dans la page pour que vous puissiez réessayer, ou appeler le cabinet au numéro indiqué."
-            : "La demande est rédigée dans la page, puis envoyée depuis votre messagerie lorsque vous le décidez ; le site ne la transmet pas lui-même.",
-          "Elle sert à vérifier l’entreprise, à préparer un échange de cadrage et, si la demande est retenue, à ouvrir l’espace et à adresser une invitation. Aucun mot de passe n’est demandé sur le site : il est créé à partir du lien d’invitation.",
-          "Pendant la saisie, vos réponses restent dans l’onglet de votre navigateur pour ne pas être perdues en cas de rechargement ; elles sont effacées après l’envoi ou à la fermeture de l’onglet. Les cases d’acceptation ne sont jamais conservées.",
         ],
       },
       {
@@ -194,7 +183,7 @@ export const legalPages: EditorialPage[] = [
         title: "Ce que le site enregistre",
         body: [
           `${cookiesRevised} Le site n’ajoute aucun cookie, ni publicitaire ni de mesure d’audience. Ses images, polices et ressources visuelles sont servies avec le site, sans appel à un service tiers.`,
-          "Le site ne garde rien dans votre navigateur d’une visite à l’autre. Pendant une demande d’espace entreprise, vos réponses en cours restent dans l’onglet pour ne pas être perdues en cas de rechargement ; elles sont effacées après l’envoi ou à la fermeture de l’onglet.",
+          "Le site ne garde rien dans votre navigateur d’une visite à l’autre.",
         ],
       },
       {
@@ -203,7 +192,7 @@ export const legalPages: EditorialPage[] = [
         body: [
           "Le site compte ses visites sans rien enregistrer dans votre navigateur et sans vous reconnaître d’un jour à l’autre. La politique de confidentialité décrit ce comptage et la manière de ne pas y figurer.",
           direct
-            ? "Le formulaire de contact et la demande d’espace entreprise transmettent votre demande lorsque vous l’envoyez ; ils ne déposent pas de cookie. Ces actions ne constituent pas un outil de suivi publicitaire."
+            ? "Le formulaire de contact transmet votre demande lorsque vous l’envoyez ; il ne dépose pas de cookie. Cette action ne constitue pas un outil de suivi publicitaire."
             : "Les champs de contact servent à préparer un brouillon dans la page. La copie du message utilise votre presse-papiers à votre demande ; l’ouverture de la messagerie vous laisse décider de l’envoi. Ces actions ne constituent pas un outil de suivi publicitaire.",
         ],
       },

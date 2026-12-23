@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { company } from "@/lib/company";
 import { onScrollFrame } from "../scroll-store";
 
 export const sections = [
@@ -65,9 +66,9 @@ export function Header() {
             {item.label}
           </Link>
         ))}
-        <Link href="/connexion" className="bar-space" onClick={() => setOpen(false)}>
+        <a href={company.appUrl} className="bar-space" onClick={() => setOpen(false)}>
           Espace client
-        </Link>
+        </a>
       </nav>
       <Link href={home ? "/#demo" : "/contact"} className="action bar-action">
         <span className="is-long">Demander une démo</span>

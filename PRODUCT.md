@@ -38,7 +38,7 @@ Le site de présentation a un seul objectif : faire comprendre pourquoi choisir 
 - **Aucun prix publié :** chaque mission est chiffrée après le cadrage.
 - **Aucun outil ni contenu gratuit sur le site** (décision de la direction, 27 nov. 2026) : pas de calculateur, de vérificateur, de diagnostic, de checklist ni de page de ressources ou de normes. Le site présente la plateforme, les offres et le cabinet ; le conseil se donne en mission.
 - Le formulaire de contact prépare un brouillon d'e-mail vers contact@sps-carbon.ma. Il n'y a ni API d'envoi ni backend.
-- Espace client : la connexion et l'inscription existent, mais l'accès se fait sur invitation pendant le pilote. Aucune application n'est encore ouverte.
+- Espace client : le lien ouvre directement la connexion de la plateforme, réservée aux clients et aux personnes qui ont reçu un code d'invitation. Ni création de compte ni demande de démo à cet endroit ; la demande de démo se fait sur le site.
 - Terminologie : français d'abord ; « MACF » (avec CBAM entre parenthèses si utile), Scopes 1/2/3, GHG Protocol, ISO 14064-1. Ne pas présenter la méthode comme « Bilan Carbone® » (marque de l'ABC).
 - Pages légales : hébergeur, prestataire e-mail, lieux de traitement, durées de conservation et formalités CNDP restent à finaliser.
 - **Indécis :** premier secteur cible et méthode de vérification finale.

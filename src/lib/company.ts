@@ -27,6 +27,9 @@ export const company = {
   // origin, espace.carbone.safe-perform.com (Vercel project sps-carbon-app), so
   // the site's scripts never share the browser storage that holds a session;
   // carbone.safe-perform.com/espace redirects there (vercel.json): one link.
-  // Empty: the sign-in page explains that client spaces open by invitation.
+  // « Espace client » opens the platform's own sign-in directly, for clients and
+  // for people holding an invitation code: no account or demo request there (the
+  // user, 22 Dec 2026). The site's old /connexion redirects to it, /inscription
+  // to /contact (vercel.json).
   appUrl: "https://espace.carbone.safe-perform.com/#/connexion",
 };

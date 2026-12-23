@@ -12,6 +12,26 @@
       "permanent": false
     },
     {
+      "source": "/connexion",
+      "destination": "https://espace.carbone.safe-perform.com/#/connexion",
+      "permanent": false
+    },
+    {
+      "source": "/connexion/",
+      "destination": "https://espace.carbone.safe-perform.com/#/connexion",
+      "permanent": false
+    },
+    {
+      "source": "/inscription",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/inscription/",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
       "source": "/outils",
       "destination": "/#plateforme",
       "permanent": true

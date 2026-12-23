@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cabinetContact } from "@/lib/cabinet";
+import { company } from "@/lib/company";
 import { SafeperformLogo } from "../safeperform-logo";
 import { sections } from "./header";
 
@@ -16,11 +17,12 @@ export function Footer() {
       <div className="foot-top">
         <img src="/brand/logo-dark.svg" width="208" height="26" alt="SPS-CARBON" />
         <nav aria-label="Pages du site">
-          {[...sections, { href: "/contact", label: "Contact" }, { href: "/connexion", label: "Espace client" }].map((item) => (
+          {[...sections, { href: "/contact", label: "Contact" }].map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
+          <a href={company.appUrl}>Espace client</a>
         </nav>
         <p className="foot-firm">
           <span>Une plateforme du cabinet</span>
