@@ -69,7 +69,8 @@
   .scene-copy h1 {
     font-family: var(--headline);
     font-stretch: 112%;
-    font-size: var(--h-1);
+    /* « émissions carbone » holds on one line, down to the smallest phone. */
+    font-size: min(var(--h-1) * 0.88, (100vw - 2 * var(--edge)) / 9.1);
     font-weight: 480;
     line-height: 0.98;
     letter-spacing: -0.04em;
