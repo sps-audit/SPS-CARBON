@@ -81,8 +81,8 @@ export const values = [
 export const references = ["Bank Al-Maghrib", "Savola", "Dalia", "Fromital", "Souss Agriproducts"];
 
 export const cabinetContact = {
-  phone: "06 61 21 48 49",
-  phoneHref: "tel:+212661214849",
+  phone: "06 67 06 00 55",
+  phoneHref: "tel:+212667060055",
   email: "contact@safe-perform.com",
   hours: "Du lundi au vendredi, de 9 h à 18 h",
 };
