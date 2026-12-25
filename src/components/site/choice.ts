@@ -1,6 +1,6 @@
 import type { OfferId } from "@/lib/home";
 
-/* The offer picked in the three columns reaches the form lower on the page. */
+/* The offer whose demo is asked for in the three columns reaches the form lower on the page. */
 let picked: OfferId | "" = "";
 const readers = new Set<(offer: OfferId | "") => void>();
 

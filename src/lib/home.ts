@@ -24,20 +24,23 @@ export type OfferId = "go" | "plus" | "max";
 /*
  * The three offers, in the words of the direction's slides (23 Dec 2026): Go,
  * one site; Plus, several sites; Max, groups and exporters. Each one holds the
- * previous one. No price is published.
+ * previous one. No price is published. `sites` and `users` are the limits the
+ * last line of each list says, for the subscription form; null = no limit.
  */
-export const offers: { id: OfferId; name: string; line: string; base?: string; items: string[] }[] = [
+export const offers: { id: OfferId; name: string; line: string; base?: string; items: string[]; sites: number | null; users: number | null }[] = [
   {
     id: "go",
     name: "Go",
     line: "Pour 1 site",
     items: [
-      "Vos factures et vos données au même endroit",
+      "Évaluez vos données et vos factures",
       "Calcul des Scopes 1 et 2",
       "Tableau de bord mensuel",
       "Rapport Excel et PDF",
       "1 site, 2 utilisateurs",
     ],
+    sites: 1,
+    users: 2,
   },
   {
     id: "plus",
@@ -52,6 +55,8 @@ export const offers: { id: OfferId; name: string; line: string; base?: string; i
       "Bilan relu par un consultant SPS",
       "5 sites, 10 utilisateurs",
     ],
+    sites: 5,
+    users: 10,
   },
   {
     id: "max",
@@ -69,6 +74,8 @@ export const offers: { id: OfferId; name: string; line: string; base?: string; i
       "Consultant SPS dédié, revue chaque semestre",
       "Sites et utilisateurs illimités",
     ],
+    sites: null,
+    users: null,
   },
 ];
 

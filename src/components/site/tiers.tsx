@@ -32,7 +32,7 @@ export function Tiers() {
         <h2 className="headline" id="tiers-title">
           Trois offres, l’une dans l’autre
         </h2>
-        <p>Commencez simple, ajoutez le reste quand vous en avez besoin. Le prix dépend de vos sites et de vos données : nous le fixons ensemble.</p>
+        <p>Commencez simple, ajoutez le reste quand vous en avez besoin. Le prix dépend de vos sites et de vos données : vous recevez un devis avant tout engagement.</p>
       </div>
       <div className="tiers-row">
         {offers.map((offer, index) => (
@@ -48,9 +48,14 @@ export function Tiers() {
                 ))}
               </ul>
             </div>
-            <Link className="action" href="/#demo" onClick={() => pickOffer(offer.id)}>
-              Choisir {offer.name}
-            </Link>
+            <div className="tier-calls">
+              <Link className="action" href={`/souscrire?offre=${offer.id}`}>
+                Souscrire à {offer.name}
+              </Link>
+              <Link className="quiet" href="/#demo" onClick={() => pickOffer(offer.id)}>
+                Demander une démo
+              </Link>
+            </div>
           </article>
         ))}
       </div>

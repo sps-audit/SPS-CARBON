@@ -6,6 +6,6 @@ export const dynamic = "force-static";
 
 // The public pages, on the canonical address, as the host serves them. /connexion and /inscription stay out (noindex).
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/contact", ...legalPages.map(({ slug }) => `/${slug}`)];
+  const paths = ["", "/contact", "/souscrire", ...legalPages.map(({ slug }) => `/${slug}`)];
   return paths.map((path) => ({ url: `${siteOrigin}${path}` }));
 }

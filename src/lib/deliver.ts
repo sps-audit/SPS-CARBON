@@ -1,7 +1,7 @@
 import { company } from "./company";
 
 /*
- * Sends a request from the site's forms (contact, espace entreprise) to the
+ * Sends a request from the site's forms (demo, subscription) to the
  * platform's database: site_request_submit (platform migration 0010) stores it
  * for the SafePerform console, « Demandes du site ». Only the publishable key
  * travels, and that function is all it can reach. Returns false when sending
@@ -11,6 +11,7 @@ import { company } from "./company";
 export const canSend = Boolean(company.requests.url && company.requests.key);
 
 export type SiteRequest = {
+  /** The kinds the database accepts: a demo is a « cadrage », a subscription an « espace » with its « Offre » in the details. */
   kind: "cadrage" | "espace";
   subject: string;
   name: string;

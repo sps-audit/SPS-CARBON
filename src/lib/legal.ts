@@ -3,10 +3,10 @@ import { company } from "./company";
 import { canSend } from "./deliver";
 import type { EditorialPage } from "./editorial";
 
-const revised = "Dernière révision : 21 décembre 2026.";
-const noticeRevised = "Dernière révision : 23 décembre 2026.";
+const revised = "Dernière révision : 24 décembre 2026.";
+const noticeRevised = "Dernière révision : 24 décembre 2026.";
 // Confidentialité and Cookies: both describe how visits are counted.
-const privacyRevised = "Dernière révision : 23 décembre 2026.";
+const privacyRevised = "Dernière révision : 25 décembre 2026.";
 const cookiesRevised = "Dernière révision : 23 décembre 2026.";
 const host = "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis";
 // The texts follow how the forms actually work (see company.requests), in general terms:
@@ -57,8 +57,8 @@ export const legalPages: EditorialPage[] = [
         id: "objet",
         title: "Objet du site",
         body: [
-          "Le site présente la plateforme SPS-CARBON, ses offres et le cabinet qui la porte. Il permet d’envoyer une demande de contact ou de démonstration.",
-          "Le site ne permet pas de créer un compte client, de souscrire un abonnement, de commander ou de payer en ligne. Le périmètre, les livrables, les délais et les conditions d’une mission sont à préciser dans une proposition adaptée au besoin exprimé.",
+          "Le site présente la plateforme SPS-CARBON, ses offres et le cabinet qui la porte. Il permet d’envoyer une demande de démonstration ou de souscription.",
+          "Une demande de souscription sert à établir un devis : elle ne vaut ni commande, ni contrat. Le site ne permet pas de créer un compte client, de signer ou de payer en ligne. Le périmètre, les livrables, les délais et les conditions sont précisés dans le devis.",
         ],
       },
       {
@@ -91,7 +91,7 @@ export const legalPages: EditorialPage[] = [
         title: "Votre interlocuteur",
         body: [
           `${company.name} est responsable du traitement des demandes qu’elle reçoit pour ${company.brand}. Vous pouvez lui écrire à ${company.email} ou appeler le ${cabinetContact.phone}.`,
-          "Les informations contenues dans une demande servent à comprendre le besoin, à répondre et, si la personne le souhaite, à préparer un échange ou une proposition. Une prise de contact ne constitue pas une inscription à une newsletter.",
+          "Les informations contenues dans une demande servent à comprendre le besoin, à répondre et, si la personne le souhaite, à préparer un échange, une proposition ou un devis. Une prise de contact ne constitue pas une inscription à une newsletter.",
         ],
       },
       {
@@ -99,7 +99,8 @@ export const legalPages: EditorialPage[] = [
         title: direct ? "Votre demande, de la page de contact à notre équipe" : "De votre brouillon à l’envoi du courriel",
         body: direct
           ? [
-              "Lorsque vous envoyez une demande, les informations saisies (nom, e-mail, entreprise et téléphone s’ils sont indiqués, offre choisie et message) sont transmises à SAFEPERFORM SOLUTIONS. Seules les personnes habilitées à traiter ces demandes peuvent les lire.",
+              "Lorsque vous envoyez une demande, les informations saisies (nom, e-mail, entreprise et téléphone s’ils sont indiqués, offre choisie et message ; pour une souscription, aussi la fonction de la personne, l’ICE, le secteur, l’activité, la ville, le nombre de sites et d’utilisateurs) sont transmises à SAFEPERFORM SOLUTIONS. Seules les personnes habilitées à traiter ces demandes peuvent les lire.",
+              "Après une demande de souscription, un e-mail est envoyé automatiquement à l’adresse indiquée : il confirme la réception, reprend les informations utiles au devis et annonce la suite. Le devis arrive ensuite dans un second e-mail.",
               "La demande indique aussi la page du site d’où elle est envoyée, pour comprendre ce qui vous amène. Des données techniques de connexion servent brièvement à limiter les envois abusifs.",
               "Si l’envoi n’aboutit pas, votre message reste dans la page pour que vous puissiez réessayer un peu plus tard ; le numéro de téléphone du cabinet y est aussi indiqué.",
               `Les demandes sont conservées par un prestataire technique établi hors du Maroc, ${abroad}.`,
@@ -111,7 +112,7 @@ export const legalPages: EditorialPage[] = [
         ],
         bullets: [
           "Les champs nécessaires à la préparation du message sont indiqués dans le parcours ; les autres informations sont facultatives.",
-          "Une adresse permettant de vous répondre et une description du besoin sont nécessaires au suivi de votre demande.",
+          "Une adresse permettant de vous répondre est nécessaire au suivi de votre demande ; une souscription demande aussi ce qui figure sur le devis.",
           "Lors du premier contact, privilégiez une présentation générale du besoin et évitez les pièces confidentielles, les données de santé ou les numéros de pièces d’identité.",
         ],
       },
@@ -226,7 +227,7 @@ export const legalPages: EditorialPage[] = [
         title: "Le périmètre de ces conditions",
         body: [
           `${revised} Ces conditions concernent le site ${company.brand}, porté par ${company.name}. Elles évoluent avec les services effectivement proposés.`,
-          "La visite du site ne crée pas de compte client, d’abonnement ou de commande. Les conditions d’une mission éventuelle sont définies dans les documents contractuels propres à cette mission.",
+          "La visite du site et l’envoi d’une demande ne créent pas de compte client, d’abonnement ou de commande : une souscription prend effet après l’acceptation du devis. Les conditions d’une mission éventuelle sont définies dans les documents contractuels propres à cette mission.",
         ],
       },
       {
@@ -262,8 +263,8 @@ export const legalPages: EditorialPage[] = [
         id: "espace-entreprise",
         title: "Espace entreprise et programme pilote",
         body: [
-          "Pendant le programme pilote, les espaces entreprise de la plateforme sont ouverts par SAFEPERFORM SOLUTIONS, sur invitation, après l’étude de la demande et un échange de cadrage. Une demande ne vaut ni ouverture d’espace, ni acceptation d’une prestation, ni engagement financier.",
-          "La personne qui fait la demande déclare agir pour le compte de l’entreprise indiquée et fournir des informations exactes. Les conditions propres à l’utilisation de l’espace et à l’accompagnement sont communiquées avec l’invitation ou la proposition ; elles complètent les présentes conditions.",
+          "Pendant le programme pilote, les espaces entreprise de la plateforme sont ouverts par SAFEPERFORM SOLUTIONS, sur invitation, après l’étude de la demande et un accord sur la prestation. Une demande ne vaut ni ouverture d’espace, ni acceptation d’une prestation, ni engagement financier.",
+          "La personne qui fait la demande déclare agir pour le compte de l’entreprise indiquée et fournir des informations exactes. Les conditions propres à l’utilisation de l’espace et à l’accompagnement sont communiquées avec l’invitation, la proposition ou le devis ; elles complètent les présentes conditions.",
         ],
       },
       {
