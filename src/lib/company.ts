@@ -8,7 +8,7 @@ export const company = {
   activity: "Cabinet d’audit, de conseil et de formation en management QHSE et RSE",
   // Identifiers transcribed from the user-supplied company card. Bank details intentionally not included.
   rc: "21613",
-  ice: "003437542000008",
+  ice: "003437342000008",
   fiscal: "60212218",
   // Where the forms send (7 Dec 2026): the platform's database (Supabase
   // project sps-carbon, Paris), read in the SafePerform console, « Demandes du
