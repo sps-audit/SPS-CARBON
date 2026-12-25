@@ -489,6 +489,13 @@ export function TonneScene({ copy, tag, fact }: { copy: ReactNode; tag: ReactNod
     <section className="scene" ref={scene} data-step="open" aria-label="SPS-CARBON">
       <div className="scene-stage" ref={stage}>
         <picture>
+          {/* On a phone the height decides, and three screen pixels per point would fetch the 3000 px file: 2000 is enough, half the weight. */}
+          <source
+            media="(max-width: 900px)"
+            type="image/avif"
+            srcSet="/images/nature/plateau-1300.avif 1300w, /images/nature/plateau-2000.avif 2000w"
+            sizes="max(125vw, 156vh)"
+          />
           <source
             type="image/avif"
             srcSet="/images/nature/plateau-1300.avif 1300w, /images/nature/plateau-2000.avif 2000w, /images/nature/plateau-3000.avif 3000w"
