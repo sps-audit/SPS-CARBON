@@ -1,7 +1,19 @@
 import { cabinetContact } from "./cabinet";
 import { company } from "./company";
 import { canSend } from "./deliver";
-import type { EditorialPage } from "./editorial";
+
+type LegalPage = {
+  slug: string;
+  kicker: string;
+  title: string;
+  description: string;
+  sections: {
+    id: string;
+    title: string;
+    body: string[];
+    bullets?: string[];
+  }[];
+};
 
 const revised = "Dernière révision : 24 décembre 2026.";
 const noticeRevised = "Dernière révision : 24 décembre 2026.";
@@ -14,7 +26,7 @@ const host = "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Un
 const direct = canSend;
 const abroad = "dans les conditions prévues par la loi n° 09-08 pour les transferts à l’étranger";
 
-export const legalPages: EditorialPage[] = [
+export const legalPages: LegalPage[] = [
   {
     slug: "mentions-legales",
     kicker: "Informations légales",

@@ -24,7 +24,7 @@ hosted on Vercel: no server code, no secrets, no runtime API of our own.
 ## Structure
 
 - Pages in `src/app`, components in `src/components`, content and data in `src/lib`
-  (texts in `editorial.ts`, legal texts in `legal.ts`, company facts in `company.ts`).
+  (home texts in `home.ts`, legal texts in `legal.ts`, company facts in `company.ts`).
   Content changes go to `src/lib`, not into components.
 - The site never says how SPS-CARBON calculates (the direction, 27 Dec 2026): no calculation
   method, no emission factor or coefficient (name, value or source), no formula, nowhere a
