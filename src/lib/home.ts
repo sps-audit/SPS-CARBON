@@ -10,8 +10,8 @@ export const steps = [
     text: "Chaque ligne trouve son poste, son unité et son mois. Le document reste attaché comme preuve.",
   },
   {
-    title: "Le calcul s’écrit devant vous",
-    text: "Quantité, facteur, résultat : rien n’est caché, la source du facteur non plus. Avec Plus et Max, un consultant SPS relit le bilan.",
+    title: "Votre bilan s’établit",
+    text: "Chaque poste reçoit ses émissions. Un cabinet d’audit répond de la plateforme ; avec Plus et Max, un consultant SPS relit le bilan.",
   },
   {
     title: "Vous décidez",
@@ -135,8 +135,8 @@ export const firm = {
       text: "Nous développons les compétences de vos équipes pour les rendre autonomes dans la réalisation de leur bilan carbone.",
     },
     {
-      name: "Méthodologie",
-      text: "Nous adoptons une démarche rigoureuse et traçable, adaptée aux réalités marocaines et aux exigences des experts.",
+      name: "Exigence",
+      text: "Nous adoptons une démarche rigoureuse et traçable, adaptée aux réalités marocaines et aux attentes des experts.",
     },
   ],
   references: "Références du cabinet SAFEPERFORM SOLUTIONS",

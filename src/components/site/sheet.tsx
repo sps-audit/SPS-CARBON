@@ -3,8 +3,9 @@ import type { CSSProperties } from "react";
 /*
  * The sheet: one drawing, four moments. The six lines of three documents are
  * the same six elements all along: they leave the papers, line up in the
- * register, are multiplied by their factor, then sort themselves by weight.
- * Bars only, no figure: it shows how the platform works, not a company.
+ * register, receive their emissions, then sort themselves by weight.
+ * Bars only, no figure, and nothing on how an emission is obtained (the
+ * direction, 27 Dec 2026): it shows what the platform gives, not a company.
  * Positions are in hundredths of the drawing's width (cqw).
  */
 const papers = [
@@ -43,7 +44,7 @@ function place(index: number): CSSProperties {
 
 export function Sheet({ step }: { step: number }) {
   return (
-    <div className="sheet" data-step={step} role="img" aria-label="Schéma : des factures deviennent un registre, puis un calcul, puis des priorités de réduction">
+    <div className="sheet" data-step={step} role="img" aria-label="Schéma : des factures deviennent un registre, puis un bilan, puis des priorités de réduction">
       <div className="sheet-page" />
       <div className="sheet-head" data-at="1">
         <b>Poste</b>
@@ -54,7 +55,6 @@ export function Sheet({ step }: { step: number }) {
       <div className="sheet-head" data-at="2">
         <b>Poste</b>
         <b>Quantité</b>
-        <b>Facteur</b>
         <b>Émissions</b>
       </div>
       <div className="sheet-head" data-at="3">
@@ -76,7 +76,6 @@ export function Sheet({ step }: { step: number }) {
           <i className="l-quantity" />
           <span className="l-unit">{line.unit}</span>
           <span className="l-proof">{papers[line.from].kind}</span>
-          <span className="l-factor">× facteur =</span>
           <i className="l-result" />
         </div>
       ))}

@@ -254,19 +254,13 @@
     clip-path: inset(0 calc((1 - var(--q) * 0.92) * 100%) 0 0 round 0.75cqw);
     transform: translate(0, 4.3cqw);
   }
-  .l-unit,
-  .l-factor {
+  .l-unit {
+    left: 58cqw;
     color: var(--ink-2);
     font-size: calc(2cqw * var(--s));
     line-height: 4.4cqw;
     white-space: nowrap;
     opacity: 0;
-  }
-  .l-unit {
-    left: 58cqw;
-  }
-  .l-factor {
-    left: 43cqw;
   }
   .l-proof {
     left: 73cqw;
@@ -290,11 +284,8 @@
     transform: translate(26cqw, 0);
   }
   .sheet[data-step="1"] :is(.l-unit, .l-proof),
-  .sheet[data-step="2"] :is(.l-factor, .l-result) {
+  .sheet[data-step="2"] .l-result {
     opacity: 1;
-  }
-  .sheet[data-step="2"] .l-quantity {
-    clip-path: inset(0 calc((1 - var(--q) * 0.56) * 100%) 0 0 round 0.75cqw);
   }
   .sheet[data-step="3"] .l-quantity {
     opacity: 0;
@@ -325,7 +316,7 @@
     font-weight: 600;
   }
   .sheet-head[data-at="2"] {
-    grid-template-columns: 26cqw 17cqw 17cqw 1fr;
+    grid-template-columns: 26cqw 34cqw 1fr;
   }
   .sheet[data-step="1"] [data-at="1"],
   .sheet[data-step="2"] [data-at="2"],
