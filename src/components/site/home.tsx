@@ -18,7 +18,7 @@ export function Home() {
           <>
             <h1>Mesurez les émissions&nbsp;carbone de votre entreprise</h1>
             <p>
-              SPS-CARBON calcule vos émissions à partir de vos factures, avec les consultants du cabinet SafePerform.
+              SPS-CARBON évalue vos émissions à partir de vos données, avec les consultants du cabinet SAFEPERFORM SOLUTIONS.
             </p>
             <div className="scene-actions">
               <Link href="/#demo" className="action">
