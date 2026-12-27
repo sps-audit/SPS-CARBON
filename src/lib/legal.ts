@@ -65,7 +65,7 @@ export const legalPages: EditorialPage[] = [
         id: "contenus",
         title: "Contenus et droits de réutilisation",
         body: [
-          "Les textes, visuels, marques et autres éléments du site restent soumis aux droits de leurs titulaires respectifs. Les références à des méthodes ou à des organismes ne constituent pas une affiliation, une certification ou une approbation du projet.",
+          "Les textes, visuels, marques et autres éléments du site restent soumis aux droits de leurs titulaires respectifs. Les références à des normes ou à des organismes ne constituent pas une affiliation, une certification ou une approbation du projet.",
           `Pour signaler une erreur ou demander une autorisation de réutilisation, vous pouvez écrire à ${company.email}.`,
         ],
       },
@@ -233,10 +233,10 @@ export const legalPages: EditorialPage[] = [
       },
       {
         id: "informations",
-        title: "Contenus et méthode",
+        title: "Contenus",
         body: [
-          "Les contenus présentent la plateforme, la méthode et les offres de SPS-CARBON. Ils ne remplacent pas l’analyse de votre situation, menée lors du cadrage d’une mission.",
-          "Un exemple ou une description méthodologique ne constitue pas à lui seul un audit, une certification ou une vérification indépendante des émissions. Les caractéristiques et livrables d’un accompagnement doivent être convenus avant son exécution.",
+          "Les contenus présentent la plateforme et les offres de SPS-CARBON. Ils ne remplacent pas l’analyse de votre situation, menée lors du cadrage d’une mission.",
+          "Une description de la plateforme ou d’une offre ne constitue pas à elle seule un audit, une certification ou une vérification indépendante des émissions. Les caractéristiques et livrables d’un accompagnement doivent être convenus avant son exécution.",
         ],
       },
       {
