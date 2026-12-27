@@ -3,14 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { canSend, deliver } from "@/lib/deliver";
-import { offers, type OfferId } from "@/lib/home";
+import { offers, request, type OfferId } from "@/lib/home";
 import { AskField, AskInput, emailPattern, fieldProps, notSent, RequestFrame } from "./request";
-
-const steps = [
-  { title: "Vous décrivez votre entreprise", text: "L’offre choisie, votre activité, vos sites et votre ICE." },
-  { title: "Vous recevez votre devis", text: "Nous l’établissons pour votre entreprise et vous l’envoyons par e-mail." },
-  { title: "Nous ouvrons votre espace", text: "Une fois le devis accepté, votre invitation arrive par e-mail." },
-];
 
 const sectors = [
   "Industrie manufacturière",
@@ -154,7 +148,7 @@ export function SubscribeRequest() {
       id="souscrire"
       title="Souscrire à une offre"
       first
-      steps={steps}
+      steps={request.ways.souscrire.steps}
       aside={
         <>
           Vous voulez d’abord voir la plateforme ? <Link href="/contact">Demander une démo</Link>

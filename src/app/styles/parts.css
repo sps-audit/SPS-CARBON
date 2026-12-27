@@ -1103,3 +1103,544 @@
     padding-left: 1.2rem;
   }
 }
+
+/*
+ * The request, one sheet with two positions (27 Dec 2026).
+ * The switch names the two requests by where the visitor stands. A viridian
+ * line leaves the chosen position and becomes the route of what happens next;
+ * the working area follows it: the short demo form, or the three offers.
+ * Viridian = where you are and the route you are on; petrol = the actions.
+ */
+@layer components {
+  /* The section itself is `.end`: its padding, and the meadow that closes the page, are the subscription page's too. */
+  .fork-in {
+    max-width: 82.5rem;
+    margin-inline: auto;
+  }
+  .fork-head {
+    display: grid;
+    gap: 1rem 3rem;
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+  .fork-head :is(h1, h2) {
+    font-size: var(--h-2);
+  }
+  .fork-head p {
+    max-width: 31rem;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .fork-sheet {
+    --trunk: 6px; /* where the route runs, from the sheet's left */
+    --indent: 2.25rem;
+    --col: 27.5rem;
+    --gutter: clamp(2.25rem, 4vw, 3.5rem);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "pick" "points" "route" "stage" "call";
+    width: min(100% - 2 * clamp(0px, 5vw - 1.5rem, 4.5rem), 46rem);
+    margin-inline: auto;
+    padding: clamp(1.4rem, 3vw, 2.5rem);
+    border-radius: var(--corner-l);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  /* The switch */
+  .fork-pick {
+    grid-area: pick;
+    max-width: var(--col);
+  }
+  .fork-pick > p {
+    margin-bottom: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .fork-switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    border-radius: var(--corner);
+    background: var(--mist);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .fork-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--viridian-deep);
+    transition: transform 320ms var(--ease-out);
+  }
+  .fork-sheet[data-way="souscrire"] .fork-thumb {
+    transform: translateX(100%);
+  }
+  .fork-switch label {
+    position: relative;
+    display: grid;
+  }
+  .fork-switch input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .fork-switch label > span {
+    display: grid;
+    align-content: center;
+    gap: 0.15rem;
+    min-height: 4.25rem;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    color: var(--ink-2);
+    transition: color 200ms ease-out;
+  }
+  .fork-switch b {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .fork-switch small {
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .fork-switch input:checked + span {
+    color: var(--ink);
+  }
+  .fork-switch input:checked + span small {
+    color: var(--ink-2);
+  }
+  .fork-switch input:focus-visible + span {
+    outline: 2px solid var(--viridian-deep);
+    outline-offset: 2px;
+  }
+
+  /* The points: a track leaves each position, both join the route. Grey is the track not taken. */
+  .fork-points {
+    grid-area: points;
+    position: relative;
+    height: calc(3.25rem + 4px);
+    max-width: var(--col);
+    margin-top: -4px;
+    pointer-events: none;
+  }
+  .fork-points i,
+  .fork-points b {
+    position: absolute;
+    display: block;
+  }
+  .fork-points i {
+    top: 0;
+    bottom: 0;
+    left: var(--trunk);
+    color: color-mix(in srgb, var(--ink) 20%, #fff);
+  }
+  .fork-points i[data-way="demo"] {
+    width: calc(25% + 3px - var(--trunk));
+  }
+  .fork-points i[data-way="souscrire"] {
+    width: calc(75% - 1px - var(--trunk));
+  }
+  .fork-points b {
+    inset: 0;
+    z-index: 1;
+    color: var(--viridian-deep);
+    opacity: 0;
+    transition: opacity 280ms var(--ease);
+  }
+  .fork-sheet[data-way="demo"] .fork-points i[data-way="demo"] b,
+  .fork-sheet[data-way="souscrire"] .fork-points i[data-way="souscrire"] b {
+    opacity: 1;
+  }
+  .fork-points i::before,
+  .fork-points i::after,
+  .fork-points b::before,
+  .fork-points b::after {
+    content: "";
+    position: absolute;
+    border: 0 solid currentColor;
+  }
+  /* From the route, up, then along */
+  .fork-points i::before,
+  .fork-points b::before {
+    left: 0;
+    bottom: 0;
+    width: calc(100% - var(--corner));
+    height: 50%;
+    border-left-width: 2px;
+    border-top-width: 2px;
+    border-top-left-radius: var(--corner);
+  }
+  /* then up into the position */
+  .fork-points i::after,
+  .fork-points b::after {
+    top: 0;
+    right: 0;
+    width: var(--corner);
+    height: calc(50% + 2px);
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-bottom-right-radius: var(--corner);
+  }
+
+  /* The route: three stops */
+  .fork-route {
+    grid-area: route;
+    max-width: var(--col);
+  }
+  .fork-route > p {
+    position: relative;
+    padding: 0.1rem 0 1.1rem var(--indent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .fork-route > p::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--trunk);
+    width: 2px;
+    background: var(--viridian-deep);
+  }
+  /* Both routes share one place, so the sheet keeps its height when the position turns. */
+  .fork-stops {
+    display: grid;
+  }
+  .fork-stops ol {
+    grid-area: 1 / 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transition: opacity 240ms var(--ease);
+  }
+  .fork-stops ol[aria-hidden="true"] {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 240ms var(--ease), visibility 0s linear 240ms;
+  }
+  .fork-stops li {
+    position: relative;
+    min-height: 6rem;
+    padding: 0 0 1.25rem var(--indent);
+  }
+  .fork-stops li:last-child {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .fork-stops li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--trunk);
+    width: 2px;
+    background: var(--viridian-deep);
+  }
+  .fork-stops li:last-child::after {
+    bottom: auto;
+    height: calc(1.45rem / 2);
+  }
+  .fork-stops li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc((1.45rem - 14px) / 2);
+    left: calc(var(--trunk) - 6px);
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--viridian-deep);
+    border-radius: 50%;
+    background: #fff;
+  }
+  /* A subscription arrives somewhere: your space. */
+  .fork-stops ol[data-way="souscrire"] li:last-child::before {
+    background: var(--viridian);
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+  /* A demo stays open: the choice comes after it. */
+  .fork-stops ol[data-way="demo"] li:last-child strong::before {
+    content: "";
+    position: absolute;
+    top: calc(1.45rem / 2 + 11px);
+    left: var(--trunk);
+    height: 1.05rem;
+    border-left: 2px dotted var(--viridian-deep);
+  }
+  /* Once the demo is asked for, its first stop is the next thing that happens. */
+  .fork-sheet[data-sent="true"] ol[data-way="demo"] li:first-child::before {
+    background: var(--viridian);
+  }
+  .fork-stops strong {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.45rem;
+  }
+  .fork-stops li > span {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .fork-stops em {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--viridian-deep);
+    font-size: 0.8125rem;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* The working area */
+  .fork-stage {
+    grid-area: stage;
+    min-width: 0;
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .fork-stage > :is(h2, h3) {
+    margin-bottom: 0.75rem;
+    font-size: var(--h-3);
+    line-height: 1.1;
+  }
+  .fork-stage > :is(h2, h3):focus {
+    outline: none;
+  }
+  .fork-panel {
+    display: grid;
+    gap: 1.1rem;
+    min-width: 0;
+  }
+  .fork-sheet[data-moved="true"] .fork-panel {
+    animation: fork-in 320ms var(--ease-out) both;
+  }
+  @keyframes fork-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+  .fork-intro {
+    margin-bottom: 0.35rem;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .fork-act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.35rem;
+  }
+  .fork-panel button.quiet {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 540;
+    cursor: pointer;
+  }
+
+  /* The three offers, as three large keys */
+  .fork-keys {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fork-keys legend {
+    margin-bottom: 0.6rem;
+    padding: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .fork-keys > div {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .fork-keys label {
+    position: relative;
+    display: block;
+  }
+  .fork-keys input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .fork-keys label > span {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: 5.25rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--corner);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line-2);
+    transition: box-shadow 200ms ease-out, background-color 200ms ease-out, transform 200ms ease-out;
+  }
+  .fork-keys b {
+    font-size: 1.9rem;
+  }
+  .fork-keys label > span > span {
+    color: var(--ink-2);
+    line-height: 1.35;
+  }
+  .fork-keys i {
+    display: block;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--line-3);
+    transition: box-shadow 200ms ease-out, background-color 200ms ease-out;
+  }
+  .fork-keys input:checked + span {
+    background: var(--ice);
+    box-shadow: inset 0 0 0 2px var(--viridian-deep);
+  }
+  .fork-keys input:checked + span i {
+    background: var(--viridian);
+    box-shadow: inset 0 0 0 1.5px var(--viridian-deep), inset 0 0 0 5px var(--ice);
+  }
+  .fork-keys input:focus-visible + span {
+    outline: 2px solid var(--viridian-deep);
+    outline-offset: 2px;
+  }
+  .fork-keys label:active > span {
+    transform: scale(0.99);
+  }
+  .fork-back {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.6rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+
+  /* The third way: the phone */
+  .fork-call {
+    grid-area: call;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    margin-top: 1.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+  .fork-call p {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .fork-call a {
+    min-height: 2.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .fork-switch label:hover input:not(:checked) + span {
+      color: var(--ink);
+    }
+    .fork-keys label:hover input:not(:checked) + span {
+      box-shadow: inset 0 0 0 1px var(--line-3);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .fork-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
+      align-items: end;
+    }
+    .fork-head p {
+      padding-bottom: 0.3rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  /* Wide: the situation and its route on the left, the request on the right. */
+  @media (min-width: 1200px) {
+    .fork-sheet {
+      grid-template-columns: minmax(0, var(--col)) minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-areas: "pick stage" "points stage" "route stage" "call stage";
+      column-gap: var(--gutter);
+      width: min(100% - 2 * clamp(0px, 5vw - 1.5rem, 4.5rem), 73.75rem);
+    }
+    .fork-pick > p {
+      display: flex;
+      align-items: flex-end;
+      min-height: calc(var(--h-3) * 1.1);
+    }
+    .fork-stage {
+      margin-top: 0;
+      padding-top: 0;
+      padding-left: var(--gutter);
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+    .fork-call {
+      align-self: end;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .fork-switch label > span {
+      padding: 0.7rem 0.75rem;
+    }
+    .fork-switch b {
+      font-size: 0.9375rem;
+    }
+    .fork-keys label > span {
+      grid-template-columns: 4rem minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      min-height: 4.75rem;
+      padding: 0.8rem 1rem;
+    }
+    .fork-keys b {
+      font-size: 1.6rem;
+    }
+    .fork-act .action {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fork-thumb,
+    .fork-points b,
+    .fork-stops ol,
+    .fork-stops ol[aria-hidden="true"] {
+      transition: none;
+    }
+    .fork-sheet[data-moved="true"] .fork-panel {
+      animation: none;
+    }
+  }
+}

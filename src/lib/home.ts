@@ -79,6 +79,47 @@ export const offers: { id: OfferId; name: string; line: string; base?: string; i
   },
 ];
 
+/*
+ * The request that closes the page (27 Dec 2026, the user): one sheet, two
+ * positions, each named by where the visitor stands. A demo, to see before
+ * choosing; a subscription, once the offer is chosen. `steps` is what happens
+ * next, in the order it happens; the subscription page shows the same three.
+ */
+export type WayId = "demo" | "souscrire";
+
+export const wayIds: WayId[] = ["demo", "souscrire"];
+
+export const request: {
+  title: string;
+  lead: string;
+  ways: Record<WayId, { situation: string; name: string; intro: string; steps: { title: string; text: string }[] }>;
+} = {
+  title: "Où en êtes-vous\u00a0?",
+  lead: "Deux demandes sont possibles\u00a0: voir la plateforme avec un consultant avant de choisir, ou souscrire à l’offre que vous avez retenue.",
+  ways: {
+    demo: {
+      situation: "Je veux voir d’abord",
+      name: "Demander une démo",
+      intro: "Une demande courte, pour en savoir plus avant de choisir.",
+      steps: [
+        { title: "Un consultant SafePerform vous contacte", text: "Vous convenez ensemble d’un moment." },
+        { title: "Il vous montre la plateforme", text: "Il répond à vos questions au fil de la démonstration." },
+        { title: "Vous comparez les trois offres", text: "Go, Plus et Max, avec lui, avant de choisir." },
+      ],
+    },
+    souscrire: {
+      situation: "J’ai choisi mon offre",
+      name: "Souscrire",
+      intro: "Indiquez votre offre. La demande se poursuit sur la page suivante.",
+      steps: [
+        { title: "Vous décrivez votre entreprise", text: "L’offre choisie, votre activité, vos sites et votre ICE." },
+        { title: "Vous recevez votre devis", text: "Nous l’établissons pour votre entreprise et vous l’envoyons par e-mail." },
+        { title: "Nous ouvrons votre espace", text: "Une fois le devis accepté, votre invitation arrive par e-mail." },
+      ],
+    },
+  },
+};
+
 /** The firm, in the words of the slides given on 22 Dec 2026. */
 export const firm = {
   title: "Un cabinet d’expertise à vos côtés pour chaque bilan carbone",

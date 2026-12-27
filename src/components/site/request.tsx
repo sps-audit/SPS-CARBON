@@ -7,7 +7,26 @@ export const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const notSent = (canSend: boolean) =>
   `L’envoi n’a pas abouti. Vos réponses sont conservées ci-dessus : ${canSend ? "vous pouvez réessayer plus tard, ou nous appeler au " : "appelez-nous au "}${cabinetContact.phone}.`;
 
-/** The frame of both requests, the demo and the subscription: what happens next on the left, the form on the right, over a hill of cedars. */
+/** The meadow that closes a request, at the bottom of its `.end` section: it rises out of the white page. */
+export function EndPhoto({ first }: { first: boolean }) {
+  return (
+    <picture className="end-photo">
+      <source type="image/avif" srcSet="/images/nature/prairie-riviere-1500.avif 1500w, /images/nature/prairie-riviere-2800.avif 2800w" sizes="(max-width: 900px) 150vw, 100vw" />
+      <img
+        src="/images/nature/prairie-riviere-1500.webp"
+        srcSet="/images/nature/prairie-riviere-1500.webp 1500w, /images/nature/prairie-riviere-2800.webp 2800w"
+        sizes="(max-width: 900px) 150vw, 100vw"
+        width={2800}
+        height={1575}
+        alt=""
+        loading={first ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </picture>
+  );
+}
+
+/** The frame of the subscription page: what happens next on the left, the form on the right, over the meadow. The demo has its own sheet (demo-request.tsx) and shares the meadow and the fields below. */
 export function RequestFrame({
   id,
   title,
@@ -27,19 +46,7 @@ export function RequestFrame({
   const Title = first ? "h1" : "h2";
   return (
     <section className="end" id={id} aria-labelledby="end-title">
-      <picture className="end-photo">
-        <source type="image/avif" srcSet="/images/nature/prairie-riviere-1500.avif 1500w, /images/nature/prairie-riviere-2800.avif 2800w" sizes="(max-width: 900px) 150vw, 100vw" />
-        <img
-          src="/images/nature/prairie-riviere-1500.webp"
-          srcSet="/images/nature/prairie-riviere-1500.webp 1500w, /images/nature/prairie-riviere-2800.webp 2800w"
-          sizes="(max-width: 900px) 150vw, 100vw"
-          width={2800}
-          height={1575}
-          alt=""
-          loading={first ? "eager" : "lazy"}
-          decoding="async"
-        />
-      </picture>
+      <EndPhoto first={first} />
       <div className="end-body">
         <div className="end-text">
           <Title className="headline" id="end-title">
