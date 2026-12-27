@@ -26,6 +26,11 @@ hosted on Vercel: no server code, no secrets, no runtime API of our own.
 - Pages in `src/app`, components in `src/components`, content and data in `src/lib`
   (texts in `editorial.ts`, legal texts in `legal.ts`, company facts in `company.ts`).
   Content changes go to `src/lib`, not into components.
+- The site never says how SPS-CARBON calculates (the direction, 27 Dec 2026): no calculation
+  method, no emission factor or coefficient (name, value or source), no formula, nowhere a
+  visitor or a search engine reads (pages, descriptions, drawings, share cards). It says what
+  the client receives and that an audit firm answers for the figure. The standards a report
+  follows and the Scopes an offer counts may be named, as what the client receives.
 - Styles are split by layer in `src/app/styles/*.css` with CSS cascade layers and the
   brand tokens. No new colour, radius or font outside the tokens.
 - Scroll effects read from the one shared reader (`src/components/scroll-store.ts`);
