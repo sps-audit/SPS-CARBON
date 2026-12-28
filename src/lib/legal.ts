@@ -178,6 +178,7 @@ export const legalPages: LegalPage[] = [
         body: [
           "Le site compte ses visites pour savoir quelles pages sont utiles : page lue, site d’où vient le visiteur et type d’appareil. Ce comptage sert au seul cabinet ; il se fait sans cookie, sans publicité et sans suivre une personne d’un jour à l’autre ou d’un site à l’autre.",
           "Les données techniques de connexion servent à ne pas compter deux fois une même visite dans la journée. L’adresse IP n’est pas conservée, et ce qui en est tiré est effacé la nuit suivante. Seuls des totaux par jour, qui ne désignent personne, sont gardés, deux ans au plus.",
+          "Quand une demande nous est envoyée depuis le site, nous comptons de quel site venait la visite du jour et par quelle page elle a commencé. Ce sont des totaux : rien de cela n’est noté sur votre demande.",
           `Ce comptage passe par un prestataire technique établi hors du Maroc, ${abroad}.`,
           "Si votre navigateur demande à ne pas être suivi, votre visite n’est pas comptée. La page Cookies complète cette information.",
           "Cette politique sera mise à jour si les traitements effectués évoluent.",
