@@ -5,7 +5,8 @@ import { siteOrigin } from "./share";
  * Counts the visits of the public site for the SafePerform console, « Visites
  * du site » (site_visit, platform migration 0029): the page, the site that led
  * here, nothing about the person. No cookie, nothing kept in the browser. The
- * legal pages describe it (legal.ts): change them together. Only the public
+ * legal pages describe it (legal.ts): change them together, and with what a
+ * request says of its visit (visitSaid, below). Only the public
  * address counts, never a preview or a local copy. A visit that cannot be
  * counted is lost in silence: the page never waits for it.
  */
@@ -42,6 +43,40 @@ function source() {
 
 let arrived = false;
 
+/*
+ * What a request may say of its visit (platform migration 0046): the site that
+ * led here and the first page read, so that a request is counted under its
+ * visit even when the connection changed its public address meanwhile. Both
+ * are held in this page's memory and nowhere else: a tab closed or loaded
+ * again forgets them, and the request then says only what is still known.
+ */
+type Said = { from?: string; entry?: string };
+let said: Said | null = null;
+
+function remember(page: string) {
+  let from: string | undefined = "direct"; // address typed, a bookmark, or a site that does not say
+  let inside = false; // came from a page of this site: the visit began before this page's memory
+  try {
+    const { hostname } = new URL(document.referrer);
+    inside = hostname === window.location.hostname;
+    from = inside ? undefined : hostname;
+  } catch {
+    /* no referrer */
+  }
+  // Loaded again, or reached through the browser's history: this page may not be the first one read.
+  const [load] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  const first = !inside && (load?.type === "navigate" || load?.type === "prerender");
+  said = { from, entry: first ? page : undefined };
+}
+
+/** What a request joins about its visit: nothing when the visit is not counted, or when this page no longer knows. */
+export function visitSaid(): Said | undefined {
+  if (!said || !counts()) return undefined;
+  const { from, entry } = said;
+  if (!from && !entry) return undefined;
+  return { ...(from ? { from } : {}), ...(entry ? { entry } : {}) };
+}
+
 /** Counts a page and, while it stays on screen, says it is still being read. Returns what stops it. */
 export function countVisit(page: string): () => void {
   if (!counts()) return () => {};
@@ -55,6 +90,7 @@ export function countVisit(page: string): () => void {
   };
   const start = () => {
     const from = arrived ? "" : source();
+    if (!arrived) remember(page);
     arrived = true;
     send(from ? { page, from } : { page });
     timer = window.setInterval(beat, BEAT);

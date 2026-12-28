@@ -1,4 +1,5 @@
 import { company } from "./company";
+import { visitSaid } from "./visits";
 
 /*
  * Sends a request from the site's forms (demo, subscription) to the
@@ -58,6 +59,8 @@ export async function deliver(request: SiteRequest, robot = false): Promise<bool
           ...request,
           page: sujet ? `${page}?sujet=${encodeURIComponent(sujet)}` : page,
           from: before === page ? "" : before,
+          // Where the visit came from and its first page, for the day's totals only: counted, never kept with the request.
+          visit: visitSaid(),
           trap: robot,
         },
       }),
