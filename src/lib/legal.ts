@@ -135,6 +135,7 @@ export const legalPages: EditorialPage[] = [
         body: [
           "Les demandes sont destinées aux personnes habilitées à y répondre au sein de SAFEPERFORM SOLUTIONS. Nos prestataires techniques d’hébergement et de messagerie peuvent intervenir dans leur traitement, pour le seul fonctionnement du service.",
           `Les courriels échangés et les journaux techniques de l’hébergeur du site sont aussi concernés. Ces prestataires pouvant être établis hors du Maroc, les données peuvent y être traitées ${abroad}.`,
+          "Pour assurer le service et vous aider, les personnes habilitées de l’équipe SafePerform peuvent ouvrir l’espace de votre entreprise, le consulter et y travailler.",
         ],
       },
       {
