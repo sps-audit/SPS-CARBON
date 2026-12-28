@@ -3,7 +3,7 @@ import { LoginForm } from "@/components/auth/login-form";
 import { shareMetadata } from "@/lib/share";
 
 const title = "Connexion à votre espace | SPS-CARBON";
-const description = "Accédez à l’espace SPS-CARBON de votre entreprise : collecte, contrôle, calcul et pilotage de vos émissions.";
+const description = "Accédez à l’espace SPS-CARBON de votre entreprise : collecte, calcul et pilotage de vos émissions.";
 
 export const metadata: Metadata = {
   title,
