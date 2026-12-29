@@ -18,7 +18,7 @@ type LegalPage = {
 const revised = "Dernière révision : 24 décembre 2026.";
 const noticeRevised = "Dernière révision : 24 décembre 2026.";
 // Confidentialité and Cookies: both describe how visits are counted.
-const privacyRevised = "Dernière révision : 28 décembre 2026.";
+const privacyRevised = "Dernière révision : 29 décembre 2026.";
 const cookiesRevised = "Dernière révision : 23 décembre 2026.";
 const host = "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis";
 // The texts follow how the forms actually work (see company.requests), in general terms:
@@ -111,7 +111,7 @@ export const legalPages: LegalPage[] = [
         title: direct ? "Votre demande, de la page de contact à notre équipe" : "De votre brouillon à l’envoi du courriel",
         body: direct
           ? [
-              "Lorsque vous envoyez une demande, les informations saisies (nom, e-mail, entreprise et téléphone s’ils sont indiqués, offre choisie et message ; pour une souscription, aussi la fonction de la personne, l’ICE, le secteur, l’activité, la ville, le nombre de sites et d’utilisateurs) sont transmises à SAFEPERFORM SOLUTIONS. Seules les personnes habilitées à traiter ces demandes peuvent les lire.",
+              "Lorsque vous envoyez une demande, les informations saisies (nom, entreprise, e-mail, téléphone, offre choisie et message ; pour une souscription, aussi la fonction de la personne, l’ICE, le secteur, l’activité, la ville, le nombre de sites et d’utilisateurs) sont transmises à SAFEPERFORM SOLUTIONS. Seules les personnes habilitées à traiter ces demandes peuvent les lire.",
               "Après une demande de souscription, un e-mail est envoyé automatiquement à l’adresse indiquée : il confirme la réception, reprend les informations utiles au devis et annonce la suite. Le devis arrive ensuite dans un second e-mail.",
               "La demande indique aussi la page du site d’où elle est envoyée, pour comprendre ce qui vous amène. Des données techniques de connexion servent brièvement à limiter les envois abusifs.",
               "Si l’envoi n’aboutit pas, votre message reste dans la page pour que vous puissiez réessayer un peu plus tard ; le numéro de téléphone du cabinet y est aussi indiqué.",
@@ -123,7 +123,7 @@ export const legalPages: LegalPage[] = [
           "Lorsque vous envoyez l’e-mail, l’entreprise reçoit votre adresse d’expédition, le contenu et les informations habituelles du message. Cet échange relève alors du fonctionnement des services de messagerie utilisés par vous et par l’entreprise.",
         ],
         bullets: [
-          "Les champs nécessaires à la préparation du message sont indiqués dans le parcours ; les autres informations sont facultatives.",
+          "Tous les champs d’une demande sont obligatoires ; seules les précisions jointes à une souscription sont facultatives.",
           "Une adresse permettant de vous répondre est nécessaire au suivi de votre demande ; une souscription demande aussi ce qui figure sur le devis.",
           "Lors du premier contact, privilégiez une présentation générale du besoin et évitez les pièces confidentielles, les données de santé ou les numéros de pièces d’identité.",
         ],

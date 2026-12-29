@@ -6,7 +6,7 @@ import { cabinetContact } from "@/lib/cabinet";
 import { canSend, deliver } from "@/lib/deliver";
 import { offers, request, wayIds, type OfferId, type WayId } from "@/lib/home";
 import { onOffer } from "./choice";
-import { AskField, AskInput, emailPattern, EndPhoto, fieldProps, notSent } from "./request";
+import { AskField, AskInput, emailPattern, EndPhoto, fieldProps, notSent, phoneWrong } from "./request";
 
 type Field = "name" | "email" | "company" | "phone" | "message";
 const blank: Record<Field, string> = { name: "", email: "", company: "", phone: "", message: "" };
@@ -66,10 +66,15 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
     event.preventDefault();
     if (state === "sending") return;
     const email = fields.email.trim();
+    // Every field is required. They are checked in the order of the page: the first one wrong takes the cursor.
     const missing: Partial<Record<Field, string>> = {};
     if (!fields.name.trim()) missing.name = "Indiquez votre nom.";
+    if (!fields.company.trim()) missing.company = "Indiquez votre entreprise.";
     if (!email) missing.email = "Indiquez votre e-mail, pour vous répondre.";
     else if (!emailPattern.test(email)) missing.email = "Cette adresse semble incomplète.";
+    const phone = phoneWrong(fields.phone);
+    if (phone) missing.phone = phone;
+    if (!fields.message.trim()) missing.message = "Écrivez votre message, une phrase suffit.";
     setWrong(missing);
     const [firstWrong] = Object.keys(missing);
     if (firstWrong) {
@@ -86,8 +91,7 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
         email,
         company: fields.company.trim(),
         phone: fields.phone.trim(),
-        // The database wants a message with this kind of request; the visitor may leave none.
-        message: fields.message.trim() || "Aucun message laissé avec cette demande de démo.",
+        message: fields.message.trim(),
         details: { Offre: chosen?.name ?? "À définir ensemble" },
       },
       trap.current?.checked ?? false,
@@ -218,14 +222,14 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
                 </fieldset>
                 <div className="ask-pair">
                   <AskInput name="name" label="Votre nom" autoComplete="name" max={120} value={fields.name} onWrite={write("name")} wrong={wrong.name} />
-                  <AskInput name="company" label="Votre entreprise" autoComplete="organization" max={180} optional value={fields.company} onWrite={write("company")} />
+                  <AskInput name="company" label="Votre entreprise" autoComplete="organization" max={180} value={fields.company} onWrite={write("company")} wrong={wrong.company} />
                 </div>
                 <div className="ask-pair">
                   <AskInput name="email" label="Votre e-mail" type="email" inputMode="email" autoComplete="email" max={180} value={fields.email} onWrite={write("email")} wrong={wrong.email} />
-                  <AskInput name="phone" label="Votre téléphone" type="tel" inputMode="tel" autoComplete="tel" max={40} optional value={fields.phone} onWrite={write("phone")} />
+                  <AskInput name="phone" label="Votre téléphone" type="tel" inputMode="tel" autoComplete="tel" max={40} value={fields.phone} onWrite={write("phone")} wrong={wrong.phone} />
                 </div>
-                <AskField name="message" label="Votre message" hint="facultatif">
-                  <textarea {...fieldProps("message")} rows={3} maxLength={4000} value={fields.message} onChange={(event) => write("message")(event.target.value)} />
+                <AskField name="message" label="Votre message" wrong={wrong.message}>
+                  <textarea {...fieldProps("message", wrong.message)} required rows={3} maxLength={4000} value={fields.message} onChange={(event) => write("message")(event.target.value)} />
                 </AskField>
                 <label className="ask-trap" aria-hidden="true">
                   <input ref={trap} type="checkbox" name="website" tabIndex={-1} autoComplete="off" />

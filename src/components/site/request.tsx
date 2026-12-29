@@ -3,6 +3,12 @@ import { cabinetContact } from "@/lib/cabinet";
 
 export const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+export const digits = (value: string) => value.replace(/\D/g, "");
+
+/** What is wrong with a phone number: none given, or too short to be called. */
+export const phoneWrong = (phone: string) =>
+  digits(phone).length >= 8 ? undefined : phone.trim() ? "Ce numéro semble incomplet." : "Indiquez un numéro où vous joindre.";
+
 /** What the form says when sending fails: nothing is lost, and the phone is there. */
 export const notSent = (canSend: boolean) =>
   `L’envoi n’a pas abouti. Vos réponses sont conservées ci-dessus : ${canSend ? "vous pouvez réessayer plus tard, ou nous appeler au " : "appelez-nous au "}${cabinetContact.phone}.`;
@@ -104,7 +110,6 @@ export function AskInput({
   type = "text",
   inputMode,
   autoComplete,
-  optional = false,
 }: {
   name: string;
   label: string;
@@ -116,17 +121,16 @@ export function AskInput({
   type?: "text" | "email" | "tel";
   inputMode?: "email" | "tel" | "numeric";
   autoComplete: HTMLInputAutoCompleteAttribute;
-  optional?: boolean;
 }) {
   return (
-    <AskField name={name} label={label} hint={hint ?? (optional ? "facultatif" : undefined)} wrong={wrong}>
+    <AskField name={name} label={label} hint={hint} wrong={wrong}>
       <input
         {...fieldProps(name, wrong)}
         type={type}
         inputMode={inputMode}
         autoComplete={autoComplete}
         maxLength={max}
-        required={!optional}
+        required
         value={value}
         onChange={(event) => onWrite(event.target.value)}
       />

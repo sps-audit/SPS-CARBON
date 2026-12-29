@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { canSend, deliver } from "@/lib/deliver";
 import { offers, request, type OfferId } from "@/lib/home";
-import { AskField, AskInput, emailPattern, fieldProps, notSent, RequestFrame } from "./request";
+import { AskField, AskInput, digits, emailPattern, fieldProps, notSent, phoneWrong, RequestFrame } from "./request";
 
 const sectors = [
   "Industrie manufacturière",
@@ -34,7 +34,6 @@ const blank: Record<Exclude<Field, "offer" | "agreed">, string> = {
 };
 type Written = keyof typeof blank;
 
-const digits = (value: string) => value.replace(/\D/g, "");
 const count = (n: number, one: string) => `${n} ${one}${n > 1 ? "s" : ""}`;
 
 /** /souscrire: a company that has chosen. Its answers are what the quote needs; the team sends it back. Nothing is signed or paid here. */
@@ -97,7 +96,8 @@ export function SubscribeRequest() {
     const email = fields.email.trim();
     if (!email) missing.email = "Indiquez votre e-mail, pour recevoir le devis.";
     else if (!emailPattern.test(email)) missing.email = "Cette adresse semble incomplète.";
-    if (digits(fields.phone).length < 8) missing.phone = fields.phone.trim() ? "Ce numéro semble incomplet." : "Indiquez un numéro où vous joindre.";
+    const phone = phoneWrong(fields.phone);
+    if (phone) missing.phone = phone;
     if (!agreed) missing.agreed = "Cochez cette case pour envoyer la demande.";
     return missing;
   }
