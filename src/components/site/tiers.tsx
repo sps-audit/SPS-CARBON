@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { offers } from "@/lib/home";
+import { offers, offersNote } from "@/lib/home";
 import { pickOffer } from "./choice";
 import { Rings } from "./mark";
 
@@ -50,7 +50,7 @@ export function Tiers() {
             </div>
             <div className="tier-calls">
               <Link className="action" href={`/souscrire?offre=${offer.id}`}>
-                Souscrire à {offer.name}
+                {offer.call}
               </Link>
               <Link className="quiet" href="/#demo" onClick={() => pickOffer(offer.id)}>
                 Demander une démo
@@ -59,6 +59,10 @@ export function Tiers() {
           </article>
         ))}
       </div>
+      <p className="tiers-note">
+        <strong>{offersNote.lead}</strong>
+        {offersNote.text}
+      </p>
     </section>
   );
 }

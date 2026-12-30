@@ -175,7 +175,7 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
                 </fieldset>
                 <div className="fork-act">
                   <Link className="action" href={chosen ? `/souscrire?offre=${chosen.id}` : "/souscrire"}>
-                    {chosen ? `Souscrire à ${chosen.name}` : "Souscrire"}
+                    {chosen ? chosen.call : "Souscrire"}
                   </Link>
                 </div>
                 <p className="fork-back">

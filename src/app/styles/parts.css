@@ -397,16 +397,14 @@
   .tier {
     display: flex;
     flex-direction: column;
-    padding: 2rem clamp(1.4rem, 2.2vw, 2.25rem) clamp(1.4rem, 2.2vw, 2.25rem);
+    padding: 2rem clamp(1.4rem, 1.75vw, 2.25rem) clamp(1.4rem, 2.2vw, 2.25rem);
     border-radius: var(--corner-l);
     background: #f2f7f5;
   }
   .tier[data-tier="plus"] {
-    padding-top: 4.5rem;
     background: #e2f1ea;
   }
   .tier[data-tier="max"] {
-    padding-top: 7rem;
     background: #cdeadc;
   }
   .rings {
@@ -459,14 +457,15 @@
     position: relative;
     padding: 0.62rem 0 0.62rem 1.55rem;
     border-top: 1px solid rgba(6, 33, 41, 0.1);
-    font-size: 1rem;
+    /* Follows the width of the card, so a line stays on one row. */
+    font-size: clamp(0.875rem, 0.5625rem + 0.3125vw, 0.9375rem);
     line-height: 1.4;
   }
   .tier-list li::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 0.95rem;
+    top: calc(0.23rem + 0.7em);
     width: 0.7rem;
     height: 0.78rem;
     background: var(--viridian-deep);
@@ -478,6 +477,20 @@
     justify-items: start;
     gap: 0.3rem;
     margin-top: 1.8rem;
+  }
+
+  .tiers-note {
+    margin-top: 2.25rem;
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .tiers-note strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
   }
 
   /* ------------------------------------------------------------ The firm */
@@ -980,8 +993,8 @@
     .tiers-row {
       grid-template-columns: 1fr;
     }
-    .tier[data-tier] {
-      padding-top: 1.8rem;
+    .tier-list li {
+      font-size: 1rem;
     }
     .firm-mark {
       width: min(100%, 26rem);

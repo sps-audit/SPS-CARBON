@@ -22,23 +22,35 @@ export const steps = [
 export type OfferId = "go" | "plus" | "max";
 
 /*
- * The three offers, in the words of the direction's slides (23 Dec 2026): Go,
- * one site; Plus, several sites; Max, groups and exporters. Each one holds the
- * previous one. No price is published. `sites` and `users` are the limits the
- * last line of each list says, for the subscription form; null = no limit.
+ * The three offers (30 Dec 2026, the user's board): Go, one site; Plus, several
+ * sites; Max, groups and exporters. Each one holds the previous one. No price
+ * and no slogan. A line stands here only if the platform, or a consultant of
+ * the firm, does it under that offer (platform, src/app/plans.js). `call` is
+ * the button; `sites` and `users` are the limits the last line of each list
+ * says, for the subscription form; null = no limit.
  */
-export const offers: { id: OfferId; name: string; line: string; base?: string; items: string[]; sites: number | null; users: number | null }[] = [
+export const offers: {
+  id: OfferId;
+  name: string;
+  line: string;
+  base?: string;
+  items: string[];
+  call: string;
+  sites: number | null;
+  users: number | null;
+}[] = [
   {
     id: "go",
     name: "Go",
     line: "Pour 1 site",
     items: [
-      "Évaluez vos données et vos factures",
-      "Calcul des Scopes 1 et 2",
+      "Ajoutez vos données et vos factures",
+      "Scopes 1 et 2\u00a0: électricité, gasoil, essence, gaz",
       "Tableau de bord mensuel",
       "Rapport Excel et PDF",
       "1 site, 2 utilisateurs",
     ],
+    call: "Souscrire à Go",
     sites: 1,
     users: 2,
   },
@@ -48,13 +60,14 @@ export const offers: { id: OfferId; name: string; line: string; base?: string; i
     line: "Pour plusieurs sites",
     base: "Tout Go, et\u00a0:",
     items: [
-      "Scope 3\u00a0: achats, transport, déplacements, déchets…",
-      "Rapport PDF prêt pour votre CODIR",
+      "Scope 3 essentiel\u00a0: achats, transport, déplacements, déchets",
+      "Présentation prête pour votre CODIR",
       "Plan d’action\u00a0: responsables, délais et avancement",
       "Alertes réglementaires avec SPS-REGLO",
-      "Bilan relu par un consultant SPS",
+      "Bilan relu et expliqué en réunion par un consultant SPS",
       "5 sites, 10 utilisateurs",
     ],
+    call: "Souscrire à Plus",
     sites: 5,
     users: 10,
   },
@@ -64,20 +77,26 @@ export const offers: { id: OfferId; name: string; line: string; base?: string; i
     line: "Pour les groupes et les exportateurs",
     base: "Tout Plus, et\u00a0:",
     items: [
-      "Inventaire complet\u00a0: Scopes 1, 2 et 3",
+      "Scope 3 complet, avec vos fournisseurs",
       "SPS IA complète\u00a0: elle lit, répond, repère les erreurs et rédige",
       "Plan d’action chiffré sur 24 mois\u00a0: CO₂ évité, coût et priorité",
-      "Empreinte produit et MACF",
-      "Vérification par un organisme tiers, organisée avec vous",
-      "Repérage des financements verts",
-      "Lien avec ISO 14001 et ISO 50001",
+      "Empreinte produit et données MACF\u00a0: acier, aluminium, ciment, engrais",
+      "Dossier prêt pour la vérification par un organisme tiers",
+      "Données utiles pour vos certifications ISO 14001 et ISO 50001",
       "Consultant SPS dédié, revue chaque semestre",
-      "Sites et utilisateurs illimités",
+      "Sites et utilisateurs selon vos besoins",
     ],
+    call: "Demander un devis",
     sites: null,
     users: null,
   },
 ];
+
+/** Under the three offers. */
+export const offersNote = {
+  lead: "Premier échange gratuit de 30\u00a0minutes, sans engagement.",
+  text: "Calculs basés sur l’ISO\u00a014064-1 et le GHG Protocol.",
+};
 
 /*
  * The request that closes the page (27 Dec 2026, the user): one sheet, two
