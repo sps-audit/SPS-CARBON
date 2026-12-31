@@ -35,6 +35,12 @@ hosted on Vercel: no server code, no secrets, no runtime API of our own.
   name, company, e-mail and phone (`lib/carry.ts`, the page's memory only). Its music asks for the credit line under it: keep it.
 - Styles are split by layer in `src/app/styles/*.css` with CSS cascade layers and the
   brand tokens. No new colour, radius or font outside the tokens.
+- Colour (31 Dec 2026, the user): the seven `--cat-*` hues are the platform's own; change them on both sides. A hue always
+  stands for the same thing: Go lagon, Plus iris, Max framboise; Collecter océan, Calculer iris, Analyser et agir safran,
+  Restituer émeraude; Scopes 1, 2, 3 océan, émeraude, safran. An element says what it is (`data-offer`, `data-stage`,
+  `data-scope`) and uses `--hue`, `--hue-soft`, `--hue-text`, `--hue-line`.
+  Yes: offer cards and choices, steps, the drawn register, what follows a subscription. Never: running text, titles, main buttons,
+  photographs, wide bands, footer, sign-in, legal pages. Never colour alone, four hues at most on a screen, plain safran only on white.
 - Scroll effects read from the one shared reader (`src/components/scroll-store.ts`);
   never add another scroll listener that forces layout.
 

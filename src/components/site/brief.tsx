@@ -71,7 +71,7 @@ export function Brief() {
           </svg>
           <ol className="brief-steps">
             {steps.map((item, index) => (
-              <li key={item.title} data-on={index === step}>
+              <li key={item.title} data-on={index === step} data-stage={item.stage}>
                 <h3>
                   <button type="button" onClick={() => go(index)} aria-current={index === step ? "step" : undefined}>
                     {item.title}

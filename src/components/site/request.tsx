@@ -1,5 +1,6 @@
 import type { HTMLInputAutoCompleteAttribute, ReactNode } from "react";
 import { cabinetContact } from "@/lib/cabinet";
+import type { OfferId } from "@/lib/home";
 
 export const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -37,6 +38,7 @@ export function RequestFrame({
   id,
   title,
   first,
+  offer,
   steps,
   aside,
   children,
@@ -45,13 +47,15 @@ export function RequestFrame({
   title: string;
   /** The request is the whole page: its title is the page's. */
   first: boolean;
+  /** The offer chosen in the form: what happens next is numbered in its colour. */
+  offer?: OfferId;
   steps: { title: string; text: string }[];
   aside: ReactNode;
   children: ReactNode;
 }) {
   const Title = first ? "h1" : "h2";
   return (
-    <section className="end" id={id} aria-labelledby="end-title">
+    <section className="end" id={id} data-offer={offer} aria-labelledby="end-title">
       <EndPhoto first={first} />
       <div className="end-body">
         <div className="end-text">

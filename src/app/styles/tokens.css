@@ -43,6 +43,19 @@
     --danger: #a3352b;
     --focus: #087754;
 
+    /*
+     * The palette shared with the platform (31 Dec 2026, the user): seven hues that tell families apart, never a state
+     * (good, to check, problem stay --signal, --check, --danger). Plain: a mark, a bar. -soft: a pastel ground.
+     * -text: words, on it or on the page. -line: a hairline. Plain safran only on white: elsewhere its -text.
+     */
+    --cat-ocean: #2076c9; --cat-ocean-soft: #e6f2ff; --cat-ocean-text: #035397; --cat-ocean-line: #a7cefb;
+    --cat-safran: #c38908; --cat-safran-soft: #fbeedc; --cat-safran-text: #6d4b04; --cat-safran-line: #e6c593;
+    --cat-iris: #704ec0; --cat-iris-soft: #f0eefe; --cat-iris-text: #574092; --cat-iris-line: #ccc2f8;
+    --cat-emeraude: #0f976c; --cat-emeraude-soft: #e0f6eb; --cat-emeraude-text: #026244; --cat-emeraude-line: #9ddbbe;
+    --cat-corail: #dc5b37; --cat-corail-soft: #feebe6; --cat-corail-text: #8c3016; --cat-corail-line: #f7baa9;
+    --cat-lagon: #0090a8; --cat-lagon-soft: #dcf5fc; --cat-lagon-text: #065d6d; --cat-lagon-line: #90d8e9;
+    --cat-framboise: #bf3469; --cat-framboise-soft: #feeaef; --cat-framboise-text: #892b4d; --cat-framboise-line: #f5b7c7;
+
     /* Instrument glass */
     --glass: rgba(255, 255, 255, 0.72);
     --glass-strong: rgba(255, 255, 255, 0.9);
@@ -131,6 +144,14 @@
     --danger: #f08a7e;
     --focus: #45dca7;
 
+    --cat-ocean: #5296df; --cat-ocean-soft: #1a2d41; --cat-ocean-text: #99c8ff; --cat-ocean-line: #325780;
+    --cat-safran: #c6902c; --cat-safran-soft: #38280f; --cat-safran-text: #e8bc78; --cat-safran-line: #6d4f19;
+    --cat-iris: #9680df; --cat-iris-soft: #2c2740; --cat-iris-text: #c6b9fe; --cat-iris-line: #574c7e;
+    --cat-emeraude: #3ab788; --cat-emeraude-soft: #133225; --cat-emeraude-text: #83d9b3; --cat-emeraude-line: #206349;
+    --cat-corail: #df6544; --cat-corail-soft: #3f231b; --cat-corail-text: #fdad97; --cat-corail-line: #7b4435;
+    --cat-lagon: #35afc9; --cat-lagon-soft: #093139; --cat-lagon-text: #70d5ed; --cat-lagon-line: #056070;
+    --cat-framboise: #de698e; --cat-framboise-soft: #3e212a; --cat-framboise-text: #fba9bf; --cat-framboise-line: #794152;
+
     --glass: rgba(12, 40, 48, 0.7);
     --glass-strong: rgba(13, 42, 50, 0.94);
     --glass-rim: rgba(245, 250, 248, 0.12);
@@ -145,6 +166,50 @@
     --night-lamp: radial-gradient(120% 70% at 50% -10%, rgba(37, 198, 145, 0.12), transparent 62%);
 
     color-scheme: dark;
+  }
+
+  /*
+   * What a hue stands for, the same on every page and in the platform: the offer, the step of the work, the scope of a line.
+   * An element says what it is (data-offer, data-stage, data-scope); its colours follow.
+   */
+  [data-offer="go"] {
+    --hue: var(--cat-lagon);
+    --hue-soft: var(--cat-lagon-soft);
+    --hue-text: var(--cat-lagon-text);
+    --hue-line: var(--cat-lagon-line);
+  }
+  [data-offer="plus"],
+  [data-stage="calculer"] {
+    --hue: var(--cat-iris);
+    --hue-soft: var(--cat-iris-soft);
+    --hue-text: var(--cat-iris-text);
+    --hue-line: var(--cat-iris-line);
+  }
+  [data-offer="max"] {
+    --hue: var(--cat-framboise);
+    --hue-soft: var(--cat-framboise-soft);
+    --hue-text: var(--cat-framboise-text);
+    --hue-line: var(--cat-framboise-line);
+  }
+  [data-stage="collecter"],
+  [data-scope="1"] {
+    --hue: var(--cat-ocean);
+    --hue-soft: var(--cat-ocean-soft);
+    --hue-text: var(--cat-ocean-text);
+    --hue-line: var(--cat-ocean-line);
+  }
+  [data-scope="2"] {
+    --hue: var(--cat-emeraude);
+    --hue-soft: var(--cat-emeraude-soft);
+    --hue-text: var(--cat-emeraude-text);
+    --hue-line: var(--cat-emeraude-line);
+  }
+  [data-stage="agir"],
+  [data-scope="3"] {
+    --hue: var(--cat-safran);
+    --hue-soft: var(--cat-safran-soft);
+    --hue-text: var(--cat-safran-text);
+    --hue-line: var(--cat-safran-line);
   }
 
   /* Big screens: the whole system scales in rem, so it stays proportional on 2K, 4K and beyond. */

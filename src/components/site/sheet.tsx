@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
  * register, receive their emissions, then sort themselves by weight.
  * Bars only, no figure, and nothing on how an emission is obtained (the
  * direction, 27 Dec 2026): it shows what the platform gives, not a company.
+ * From the register on, a bar takes the colour of its scope, and keeps it when the lines are sorted.
  * Positions are in hundredths of the drawing's width (cqw).
  */
 const papers = [
@@ -15,12 +16,12 @@ const papers = [
 ];
 
 const lines = [
-  { name: "Électricité", unit: "kWh", from: 0, quantity: 0.92, result: 0.62 },
-  { name: "Gazole", unit: "litres", from: 1, quantity: 0.5, result: 0.94 },
-  { name: "Transport", unit: "t.km", from: 2, quantity: 0.72, result: 0.76 },
-  { name: "Propane", unit: "kg", from: 0, quantity: 0.36, result: 0.4 },
-  { name: "Déplacements", unit: "km", from: 1, quantity: 0.58, result: 0.22 },
-  { name: "Emballages", unit: "kg", from: 2, quantity: 0.44, result: 0.31 },
+  { name: "Électricité", scope: 2, unit: "kWh", from: 0, quantity: 0.92, result: 0.62 },
+  { name: "Gazole", scope: 1, unit: "litres", from: 1, quantity: 0.5, result: 0.94 },
+  { name: "Transport", scope: 3, unit: "t.km", from: 2, quantity: 0.72, result: 0.76 },
+  { name: "Propane", scope: 1, unit: "kg", from: 0, quantity: 0.36, result: 0.4 },
+  { name: "Déplacements", scope: 3, unit: "km", from: 1, quantity: 0.58, result: 0.22 },
+  { name: "Emballages", scope: 3, unit: "kg", from: 2, quantity: 0.44, result: 0.31 },
 ];
 
 const ranks = lines.map((line) => lines.filter((other) => other.result > line.result).length);
@@ -71,7 +72,7 @@ export function Sheet({ step }: { step: number }) {
         </div>
       ))}
       {lines.map((line, index) => (
-        <div key={line.name} className="sheet-line" data-first={ranks[index] < 2} style={place(index)}>
+        <div key={line.name} className="sheet-line" data-scope={line.scope} data-first={ranks[index] < 2} style={place(index)}>
           <span className="l-name">{line.name}</span>
           <i className="l-quantity" />
           <span className="l-unit">{line.unit}</span>

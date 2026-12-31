@@ -120,7 +120,7 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
           </Title>
           <p>{request.lead}</p>
         </header>
-        <div className="fork-sheet" data-way={way} data-moved={moved} data-sent={sent}>
+        <div className="fork-sheet" data-way={way} data-offer={offer || undefined} data-moved={moved} data-sent={sent}>
           <div className="fork-pick">
             <p id="fork-pick">Votre situation</p>
             <div className="fork-switch" role="radiogroup" aria-labelledby="fork-pick" ref={pick}>
@@ -171,7 +171,7 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
                   <legend>Votre offre</legend>
                   <div>
                     {offers.map((item) => (
-                      <label key={item.id}>
+                      <label key={item.id} data-offer={item.id}>
                         <input type="radio" name="plan" value={item.id} checked={offer === item.id} onChange={() => setOffer(item.id)} />
                         <span>
                           <b className="headline">{item.name}</b>
@@ -231,7 +231,7 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
                 <fieldset className="ask-offer">
                   <legend>Offre qui vous intéresse</legend>
                   {[{ id: "" as const, name: "À voir ensemble" }, ...offers].map((item) => (
-                    <label key={item.id || "open"}>
+                    <label key={item.id || "open"} data-offer={item.id || undefined}>
                       <input type="radio" name="offer" value={item.id} checked={offer === item.id} onChange={() => setOffer(item.id)} />
                       <span>{item.name}</span>
                     </label>

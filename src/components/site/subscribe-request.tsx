@@ -152,6 +152,7 @@ export function SubscribeRequest() {
       id="souscrire"
       title="Souscrire à une offre"
       first
+      offer={offer || undefined}
       steps={request.ways.souscrire.steps}
       aside={
         <>
@@ -174,7 +175,7 @@ export function SubscribeRequest() {
           <fieldset className="ask-offer" aria-describedby={wrong.offer ? "ask-offer-wrong" : undefined}>
             <legend>Votre offre</legend>
             {offers.map((item) => (
-              <label key={item.id}>
+              <label key={item.id} data-offer={item.id}>
                 <input type="radio" name="offer" value={item.id} checked={offer === item.id} onChange={() => choose(item.id)} />
                 <span>{item.name}</span>
               </label>

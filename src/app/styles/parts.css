@@ -58,7 +58,23 @@
     list-style: none;
   }
   .brief-steps li {
+    position: relative;
     border-top: 1px solid var(--line);
+    transition: border-color 400ms ease-out;
+  }
+  /* The step's colour sits on its hairline, which takes it whole while the step is read. */
+  .brief-steps li::before {
+    content: "";
+    position: absolute;
+    top: calc(-0.5px - 0.44rem);
+    right: 0;
+    width: 0.78rem;
+    height: 0.88rem;
+    background: var(--hue);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .brief-steps li[data-on="true"] {
+    border-top-color: var(--hue);
   }
   .brief-steps li:last-child {
     border-bottom: 1px solid var(--line);
@@ -276,12 +292,17 @@
   .l-result {
     left: 60cqw;
     width: 56cqw;
-    background: var(--viridian-deep);
+    background: var(--hue);
     clip-path: inset(0 calc((1 - var(--e) * 0.46) * 100%) 0 0 round 0.75cqw);
     opacity: 0;
   }
   .sheet:not([data-step="0"]) .l-quantity {
+    background: var(--hue);
     transform: translate(26cqw, 0);
+  }
+  /* The emissions arrive in the full colour: the quantity steps back. */
+  .sheet[data-step="2"] .l-quantity {
+    background: var(--hue-line);
   }
   .sheet[data-step="1"] :is(.l-unit, .l-proof),
   .sheet[data-step="2"] .l-result {
@@ -296,7 +317,7 @@
     transform: translate(-34cqw, 0);
   }
   .sheet[data-step="3"] [data-first="false"] .l-result {
-    background: #b9dccd;
+    background: var(--hue-line);
   }
 
   .sheet-head {
@@ -399,13 +420,8 @@
     flex-direction: column;
     padding: 2rem clamp(1.4rem, 1.75vw, 2.25rem) clamp(1.4rem, 2.2vw, 2.25rem);
     border-radius: var(--corner-l);
-    background: #f2f7f5;
-  }
-  .tier[data-tier="plus"] {
-    background: #e2f1ea;
-  }
-  .tier[data-tier="max"] {
-    background: #cdeadc;
+    /* Calmed by the page's own grey-green: a whole card in the plain pastel would shout. */
+    background: color-mix(in srgb, var(--hue-soft) 58%, var(--mist-2));
   }
   .rings {
     width: 72px;
@@ -420,10 +436,10 @@
     stroke: rgba(6, 33, 41, 0.14);
   }
   .rings .is-on path {
-    stroke: color-mix(in srgb, var(--viridian-deep) 55%, transparent);
+    stroke: var(--hue);
   }
   .rings .is-new path {
-    stroke: var(--viridian-deep);
+    stroke: var(--hue);
     stroke-width: 3.5px;
   }
   .rings g {
@@ -456,7 +472,7 @@
   .tier-list li {
     position: relative;
     padding: 0.62rem 0 0.62rem 1.55rem;
-    border-top: 1px solid rgba(6, 33, 41, 0.1);
+    border-top: 1px solid var(--hue-line);
     /* Follows the width of the card, so a line stays on one row. */
     font-size: clamp(0.875rem, 0.5625rem + 0.3125vw, 0.9375rem);
     line-height: 1.4;
@@ -468,7 +484,7 @@
     top: calc(0.23rem + 0.7em);
     width: 0.7rem;
     height: 0.78rem;
-    background: var(--viridian-deep);
+    background: var(--hue);
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   }
   /* One under the other in the three columns: side by side, they would wrap in some only. */
@@ -693,7 +709,8 @@
     font-size: 1.35rem;
     font-weight: 500;
     line-height: 1.2;
-    color: var(--viridian-deep);
+    color: var(--hue-text, var(--viridian-deep));
+    transition: color 200ms ease-out;
   }
   .end-text li b {
     font-weight: 620;
@@ -760,6 +777,17 @@
   }
   .ask-offer input:checked + span {
     background: var(--petrol);
+    box-shadow: none;
+    color: #fff;
+  }
+  /* An offer keeps its colour from its card to its request; « À voir ensemble » has none. */
+  .ask-offer [data-offer] span {
+    background: color-mix(in srgb, var(--hue-soft) 58%, #fff);
+    box-shadow: inset 0 0 0 1px var(--hue-line);
+    color: var(--hue-text);
+  }
+  .ask-offer [data-offer] input:checked + span {
+    background: var(--hue-text);
     box-shadow: none;
     color: #fff;
   }
@@ -972,6 +1000,12 @@
     .brief-steps li:last-child {
       border: 0;
     }
+    /* No hairline here: the step's colour stands under the symbol, clear of the title. */
+    .brief-steps li::before {
+      top: calc(0.2rem + 49px + 0.8rem);
+      right: auto;
+      left: calc(-0.9rem - 22px - 0.39rem);
+    }
     .brief-steps li:not([data-on="true"]) {
       display: none;
     }
@@ -1114,6 +1148,7 @@
  * line leaves the chosen position and becomes the route of what happens next;
  * the working area follows it: the short demo form, or the three offers.
  * Viridian = where you are and the route you are on; petrol = the actions.
+ * The offer chosen gives its colour to its key and to the stops of its subscription.
  */
 @layer components {
   /* The section itself is `.end`: its padding, and the meadow that closes the page, are the subscription page's too. */
@@ -1369,19 +1404,26 @@
     border-radius: 50%;
     background: #fff;
   }
-  /* A subscription arrives somewhere: your space. */
+  /* A subscription follows the offer chosen, in its colour, and arrives somewhere: your space. */
+  .fork-stops ol[data-way="souscrire"] li::before {
+    border-color: var(--hue, var(--viridian-deep));
+    transition: border-color 200ms ease-out;
+  }
   .fork-stops ol[data-way="souscrire"] li:last-child::before {
-    background: var(--viridian);
+    background: var(--hue, var(--viridian));
     box-shadow: inset 0 0 0 2px #fff;
   }
-  /* A demo stays open: the choice comes after it. */
+  /* A demo stays open: the choice comes after it, between three offers, one dot each. */
   .fork-stops ol[data-way="demo"] li:last-child strong::before {
     content: "";
     position: absolute;
-    top: calc(1.45rem / 2 + 11px);
-    left: var(--trunk);
-    height: 1.05rem;
-    border-left: 2px dotted var(--viridian-deep);
+    top: calc(1.45rem / 2 + 12px);
+    left: calc(var(--trunk) - 1px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--cat-lagon);
+    box-shadow: 0 7px var(--cat-iris), 0 14px var(--cat-framboise);
   }
   /* Once the demo is asked for, its first stop is the next thing that happens. */
   .fork-sheet[data-sent="true"] ol[data-way="demo"] li:first-child::before {
@@ -1517,16 +1559,16 @@
     width: 1.125rem;
     height: 1.125rem;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px var(--line-3);
+    box-shadow: inset 0 0 0 2px var(--hue);
     transition: box-shadow 200ms ease-out, background-color 200ms ease-out;
   }
   .fork-keys input:checked + span {
-    background: var(--ice);
-    box-shadow: inset 0 0 0 2px var(--viridian-deep);
+    background: color-mix(in srgb, var(--hue-soft) 58%, #fff);
+    box-shadow: inset 0 0 0 2px var(--hue);
   }
   .fork-keys input:checked + span i {
-    background: var(--viridian);
-    box-shadow: inset 0 0 0 1.5px var(--viridian-deep), inset 0 0 0 5px var(--ice);
+    background: var(--hue);
+    box-shadow: inset 0 0 0 2px var(--hue), inset 0 0 0 5px #fff;
   }
   .fork-keys input:focus-visible + span {
     outline: 2px solid var(--viridian-deep);

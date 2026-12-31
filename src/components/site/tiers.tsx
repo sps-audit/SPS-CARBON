@@ -36,7 +36,7 @@ export function Tiers() {
       </div>
       <div className="tiers-row">
         {offers.map((offer, index) => (
-          <article key={offer.id} className="tier" data-tier={offer.id}>
+          <article key={offer.id} className="tier" data-offer={offer.id}>
             <Rings count={(index + 1) as 1 | 2 | 3} />
             <h3 className="headline">{offer.name}</h3>
             <p className="tier-line">{offer.line}</p>

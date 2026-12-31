@@ -1,19 +1,24 @@
 /* The words of the home page: the platform in four steps, the three offers, the firm's references. */
 
-export const steps = [
+/** `stage` is the step of the platform each one belongs to: it gives its colour (tokens.css), never its place in the list. */
+export const steps: { stage: "collecter" | "calculer" | "agir"; title: string; text: string }[] = [
   {
+    stage: "collecter",
     title: "Vous ajoutez vos factures",
     text: "Électricité, carburant, transport : en PDF, en photo ou depuis Excel. Avec Max, SPS IA lit le document et prépare la saisie ; vous validez.",
   },
   {
+    stage: "collecter",
     title: "Les données se rangent",
     text: "Chaque ligne trouve son poste, son unité et son mois. Le document reste attaché comme preuve.",
   },
   {
+    stage: "calculer",
     title: "Votre bilan s’établit",
     text: "Chaque poste reçoit ses émissions. Un cabinet d’audit répond de la plateforme ; avec Plus et Max, un consultant SPS relit le bilan.",
   },
   {
+    stage: "agir",
     title: "Vous décidez",
     text: "Les plus gros postes d’abord, un rapport prêt en Excel et en PDF. Avec Plus et Max, un plan d’action suivi.",
   },
