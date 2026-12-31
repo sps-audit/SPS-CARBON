@@ -157,7 +157,7 @@ export const legalPages: LegalPage[] = [
           "Le principe retenu est de limiter les informations au besoin exprimé et de les conserver pendant la durée nécessaire au traitement et au suivi de la demande. Si l’échange aboutit à une mission, les informations nécessaires à cette relation relèvent de son cadre contractuel et des obligations applicables.",
           ...(direct
             ? [
-                "Les demandes envoyées depuis le site sont conservées le temps de leur traitement et de leur suivi. Une demande close est supprimée 12 mois après sa clôture ; une demande qui n’a pas été close l’est 24 mois après son dernier changement de statut, ou après sa réception si son statut n’a pas changé.",
+                "Les demandes envoyées depuis le site sont conservées le temps de leur traitement et de leur suivi. Une demande close est supprimée au plus tard 12 mois après sa clôture ; une demande qui n’a pas été close l’est au plus tard 24 mois après son dernier changement de statut, ou après sa réception si son statut n’a pas changé.",
               ]
             : []),
           "L’accès à ces informations est réservé aux personnes habilitées.",
