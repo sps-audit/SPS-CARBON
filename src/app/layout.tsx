@@ -7,6 +7,7 @@ import "./styles/auth.css";
 import "./styles/site.css";
 import "./styles/scene.css";
 import "./styles/parts.css";
+import "./styles/film.css";
 import { SiteFrame } from "@/components/site-frame";
 import { shareMetadata, siteOrigin } from "@/lib/share";
 import { THEME_BOOT, THEME_COLORS } from "@/lib/theme";

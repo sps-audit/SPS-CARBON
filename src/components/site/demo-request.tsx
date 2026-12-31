@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { cabinetContact } from "@/lib/cabinet";
+import { carry } from "@/lib/carry";
 import { canSend, deliver } from "@/lib/deliver";
 import { offers, request, wayIds, type OfferId, type WayId } from "@/lib/home";
 import { onOffer } from "./choice";
+import { DemoFilm } from "./demo-film";
 import { AskField, AskInput, emailPattern, EndPhoto, fieldProps, notSent, phoneWrong } from "./request";
 
 type Field = "name" | "email" | "company" | "phone" | "message";
@@ -15,6 +17,7 @@ const blank: Record<Field, string> = { name: "", email: "", company: "", phone: 
  * The end of the home page, and the whole of /contact: one sheet with two positions. « Je veux voir d’abord » asks for a
  * demo here; « J’ai choisi mon offre » takes the offer to the subscription page. The route beside the switch says what
  * happens next, and the offer chosen is the same one in both positions. The meadow closes the page under the sheet.
+ * A demo request that has arrived opens the film (demo-film.tsx), which leads to the subscription page.
  */
 export function DemoRequest({ first = false }: { first?: boolean }) {
   const [way, setWay] = useState<WayId>("demo");
@@ -25,6 +28,8 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
   const [wrong, setWrong] = useState<Partial<Record<Field, string>>>({});
   const [notice, setNotice] = useState("");
   const [state, setState] = useState<"writing" | "sending" | "sent">("writing");
+  // The film opens by itself once per visit; the confirmation offers it again.
+  const [film, setFilm] = useState<"new" | "open" | "seen">("new");
   // Sending waits for the script: before it, Enter would send the form natively.
   const [ready, setReady] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -35,6 +40,7 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
   const Head = first ? "h2" : "h3";
   const sent = state === "sent";
   const chosen = offers.find((item) => item.id === offer);
+  const subscribe = chosen ? `/souscrire?offre=${chosen.id}` : "/souscrire";
 
   useEffect(() => {
     setReady(true);
@@ -49,8 +55,8 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (state === "sent") head.current?.focus();
-  }, [state]);
+    if (state === "sent" && film !== "open") head.current?.focus();
+  }, [state, film]);
 
   const turn = (next: WayId) => {
     setWay(next);
@@ -97,8 +103,11 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
       trap.current?.checked ?? false,
     );
     setState(delivered ? "sent" : "writing");
-    if (delivered) setMoved(true);
-    else setNotice(notSent(canSend));
+    if (delivered) {
+      setMoved(true);
+      carry({ name: fields.name.trim(), email, company: fields.company.trim(), phone: fields.phone.trim() });
+      setFilm((now) => (now === "new" ? "open" : now));
+    } else setNotice(notSent(canSend));
   }
 
   return (
@@ -174,7 +183,7 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
                   </div>
                 </fieldset>
                 <div className="fork-act">
-                  <Link className="action" href={chosen ? `/souscrire?offre=${chosen.id}` : "/souscrire"}>
+                  <Link className="action" href={subscribe}>
                     {chosen ? chosen.call : "Souscrire"}
                   </Link>
                 </div>
@@ -197,6 +206,14 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
                 <p className="fork-intro">
                   Merci, {fields.name.trim()}. Un consultant SafePerform vous répond à l’adresse {fields.email.trim()}.
                 </p>
+                <div className="fork-act">
+                  <Link className="action" href={subscribe}>
+                    {chosen ? chosen.call : "Souscrire"}
+                  </Link>
+                  <button type="button" className="quiet" onClick={() => setFilm("open")}>
+                    Revoir la vidéo
+                  </button>
+                </div>
                 <button
                   type="button"
                   className="quiet"
@@ -254,6 +271,13 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
           </div>
         </div>
       </div>
+      {state !== "writing" && (
+        <DemoFilm open={film === "open"} to={subscribe} onClose={() => setFilm("seen")}>
+          <p>
+            Merci, {fields.name.trim()}. Un consultant SafePerform vous répond à l’adresse {fields.email.trim()}.
+          </p>
+        </DemoFilm>
+      )}
     </section>
   );
 }

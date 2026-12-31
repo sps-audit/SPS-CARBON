@@ -147,7 +147,7 @@
       "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
     },
     {
-      "source": "/(images|brand)/(.*)",
+      "source": "/(images|brand|video)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

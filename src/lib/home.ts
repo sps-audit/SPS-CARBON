@@ -139,6 +139,19 @@ export const request: {
   },
 };
 
+/**
+ * The film shown after a demo request (the user, 31 Dec 2026): how the platform is used with Go, Plus and Max. Two cuts of
+ * the same film, wide and upright for phones. It names no price and no figure. The subscription page opens at its end.
+ */
+export const film = {
+  title: "Votre demande est arrivée",
+  lead: "En attendant, voici la plateforme en 82 secondes. La page Souscrire s’ouvre à la fin.",
+  label: "Vidéo de 82 secondes, en musique et sans voix : comment utiliser SPS-CARBON avec les offres Go, Plus et Max",
+  failed: "La vidéo ne se charge pas ici. Votre demande, elle, est bien arrivée.",
+  wide: { src: "/video/mode-d-emploi.mp4", poster: "/video/mode-d-emploi.webp", width: 1920, height: 1080 },
+  tall: { src: "/video/mode-d-emploi-vertical.mp4", poster: "/video/mode-d-emploi-vertical.webp", width: 864, height: 1408 },
+};
+
 /** The firm, in the words of the slides given on 22 Dec 2026. */
 export const firm = {
   title: "Un cabinet d’expertise à vos côtés pour chaque bilan carbone",

@@ -31,6 +31,8 @@ hosted on Vercel: no server code, no secrets, no runtime API of our own.
   visitor or a search engine reads (pages, descriptions, drawings, share cards). It says what
   the client receives and that an audit firm answers for the figure. The standards a report
   follows and the Scopes an offer counts may be named, as what the client receives.
+- After a demo request the film `public/video/` opens (`components/site/demo-film.tsx`), then /souscrire with the visitor's
+  name, company, e-mail and phone (`lib/carry.ts`, the page's memory only). Its music asks for the credit line under it: keep it.
 - Styles are split by layer in `src/app/styles/*.css` with CSS cascade layers and the
   brand tokens. No new colour, radius or font outside the tokens.
 - Scroll effects read from the one shared reader (`src/components/scroll-store.ts`);

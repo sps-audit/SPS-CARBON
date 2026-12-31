@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { carried } from "@/lib/carry";
 import { canSend, deliver } from "@/lib/deliver";
 import { offers, request, type OfferId } from "@/lib/home";
 import { AskField, AskInput, digits, emailPattern, fieldProps, notSent, phoneWrong, RequestFrame } from "./request";
@@ -55,6 +56,9 @@ export function SubscribeRequest() {
     const asked = new URLSearchParams(window.location.search).get("offre");
     const known = offers.find((item) => item.id === asked);
     if (known) setOffer(known.id);
+    // Arrived from a demo request: its name, company, e-mail and phone are already here, to correct if needed.
+    const who = carried();
+    if (who) setFields((now) => ({ ...now, ...who }));
   }, []);
 
   useEffect(() => {
