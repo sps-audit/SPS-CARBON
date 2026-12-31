@@ -108,6 +108,8 @@ export const offersNote = {
  * positions, each named by where the visitor stands. A demo, to see before
  * choosing; a subscription, once the offer is chosen. `steps` is what happens
  * next, in the order it happens; the subscription page shows the same three.
+ * `title` names the section for screen readers only: nothing is printed above
+ * the lead (31 Dec 2026, the user).
  */
 export type WayId = "demo" | "souscrire";
 
@@ -118,7 +120,7 @@ export const request: {
   lead: string;
   ways: Record<WayId, { situation: string; name: string; intro: string; steps: { title: string; text: string }[] }>;
 } = {
-  title: "Où en êtes-vous\u00a0?",
+  title: "Demander une démo ou souscrire",
   lead: "Deux demandes sont possibles\u00a0: voir la plateforme avec un consultant avant de choisir, ou souscrire à l’offre que vous avez retenue.",
   ways: {
     demo: {

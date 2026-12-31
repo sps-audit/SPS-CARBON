@@ -114,12 +114,10 @@ export function DemoRequest({ first = false }: { first?: boolean }) {
     <section className="end" id="demo" aria-labelledby="fork-title">
       <EndPhoto first={first} />
       <div className="fork-in">
-        <header className="fork-head">
-          <Title className="headline" id="fork-title">
-            {request.title}
-          </Title>
-          <p>{request.lead}</p>
-        </header>
+        <Title className="sr-only" id="fork-title">
+          {request.title}
+        </Title>
+        <p className="fork-lead">{request.lead}</p>
         <div className="fork-sheet" data-way={way} data-offer={offer || undefined} data-moved={moved} data-sent={sent}>
           <div className="fork-pick">
             <p id="fork-pick">Votre situation</p>

@@ -1153,19 +1153,15 @@
 @layer components {
   /* The section itself is `.end`: its padding, and the meadow that closes the page, are the subscription page's too. */
   .fork-in {
+    --sheet: min(100% - 2 * clamp(0px, 5vw - 1.5rem, 4.5rem), 46rem);
     max-width: 82.5rem;
     margin-inline: auto;
   }
-  .fork-head {
-    display: grid;
-    gap: 1rem 3rem;
-    margin-bottom: clamp(1.75rem, 4vw, 3rem);
-  }
-  .fork-head :is(h1, h2) {
-    font-size: var(--h-2);
-  }
-  .fork-head p {
-    max-width: 31rem;
+  /* The lead starts on the sheet's left edge. */
+  .fork-lead {
+    max-width: 40rem;
+    margin-inline: calc((100% - var(--sheet)) / 2);
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
     color: var(--ink-2);
     text-wrap: pretty;
   }
@@ -1178,7 +1174,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "pick" "points" "route" "stage" "call";
-    width: min(100% - 2 * clamp(0px, 5vw - 1.5rem, 4.5rem), 46rem);
+    width: var(--sheet);
     margin-inline: auto;
     padding: clamp(1.4rem, 3vw, 2.5rem);
     border-radius: var(--corner-l);
@@ -1621,24 +1617,21 @@
   }
 
   @media (min-width: 900px) {
-    .fork-head {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
-      align-items: end;
-    }
-    .fork-head p {
-      padding-bottom: 0.3rem;
+    .fork-lead {
       font-size: 1.125rem;
     }
   }
 
   /* Wide: the situation and its route on the left, the request on the right. */
   @media (min-width: 1200px) {
+    .fork-in {
+      --sheet: min(100% - 2 * clamp(0px, 5vw - 1.5rem, 4.5rem), 73.75rem);
+    }
     .fork-sheet {
       grid-template-columns: minmax(0, var(--col)) minmax(0, 1fr);
       grid-template-rows: auto auto auto 1fr;
       grid-template-areas: "pick stage" "points stage" "route stage" "call stage";
       column-gap: var(--gutter);
-      width: min(100% - 2 * clamp(0px, 5vw - 1.5rem, 4.5rem), 73.75rem);
     }
     .fork-pick > p {
       display: flex;
